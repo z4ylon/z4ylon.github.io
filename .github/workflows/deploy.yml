@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   # Recompila a diario para que la agenda de Bandsintown esté al día aunque no haya cambios
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '0 * * * *'
 
 permissions:
   contents: read
