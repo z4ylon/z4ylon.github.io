@@ -17,7 +17,6 @@ export const site = {
   whatsapp: 'https://wa.me/34643675128',
   instagramHandle: '@z4ylon',
   bandsintown: 'https://www.bandsintown.com/a/15497266',
-  bandsintownAppId: 'WIX_app-z4ylon',
   dossierPdf: u('/press/z4ylon-dossier-2026.pdf'),
 };
 
@@ -94,6 +93,7 @@ export const highlights = [
 export const residencies = [
   { name: 'Mansión de Ikebana', place: 'Ciudad Real' },
   { name: 'Makao Street Food · Music & Dinner', place: 'Ciudad Real' },
+  { name: 'Sojo Mercado', place: 'Córdoba' },
 ];
 
 export const sharedLineup = [

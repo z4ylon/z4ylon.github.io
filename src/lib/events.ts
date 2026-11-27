@@ -64,6 +64,8 @@ function uniqueById(events: ShowEvent[]): ShowEvent[] {
  * Recupera el histórico por bloques de tres años y lo combina con el respaldo local.
  * Así una respuesta parcial de Bandsintown nunca elimina actuaciones ya archivadas.
  */
+let cache: Promise<EventsData> | undefined;
+
 export function getEvents(): Promise<EventsData> {
   const fallbackData = fallback as EventsData;
   const now = new Date();
@@ -95,7 +97,7 @@ export function getEvents(): Promise<EventsData> {
     ]);
 
     const apiPast = pastResults.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
-    const apiWorked = upcomingResult.status === 'fulfilled' || pastResults.some((result) => result.status === 'fulfilled');
+    const apiFullyWorked = upcomingResult.status === 'fulfilled' && pastResults.every((result) => result.status === 'fulfilled');
 
     const past = uniqueById([...fallbackPast, ...apiPast])
       .filter((e) => e.date.slice(0, 10) < today)
@@ -109,14 +111,12 @@ export function getEvents(): Promise<EventsData> {
     return {
       upcoming: upcoming.sort((a, b) => a.date.localeCompare(b.date)),
       past,
-      fetchedAt: apiWorked ? now.toISOString() : fallbackData.fetchedAt,
+      fetchedAt: apiFullyWorked ? now.toISOString() : fallbackData.fetchedAt,
     };
   })();
 
   return cache;
 }
-
-let cache: Promise<EventsData> | undefined;
 
 /** Los eventos privados se muestran sin datos personales, igual que en Bandsintown. */
 export const isPrivate = (e: ShowEvent) => /evento privado/i.test(e.title) || /evento privado/i.test(e.venue);
