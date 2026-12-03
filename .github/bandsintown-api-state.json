@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "source": "Baseline de la auditoría Bandsintown ejecutada el 03-12-2026",
+  "baselineNote": "Recuento real del informe diagnóstico: date=past 12 y date=upcoming 4. No se dispone de IDs en el resumen de ese informe; la primera sincronización validada guardará la lista completa.",
+  "lastSuccessfulAt": "2026-12-03T15:47:47.334Z",
+  "pastCount": 12,
+  "upcomingCount": 4,
+  "events": []
+}
