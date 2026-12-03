@@ -41,14 +41,15 @@ for (let start = 2015; start <= year; start += 3) {
   ranges.push(`${start}-01-01,${Math.min(start + 2, year)}-12-31`);
 }
 
-// Diagnóstico: consulta cada modalidad documentada de forma independiente.
-// Así sabremos si el recorte aparece en "all", "past", "upcoming" o en los rangos.
-const queryDates = ['all', 'past', 'upcoming', ...ranges];
+// Cada modalidad se consulta por separado. No damos prioridad exclusiva a "all":
+// algunas respuestas pueden estar recortadas aunque otras consultas sí devuelvan
+// el histórico. El conjunto final es la unión de todas las respuestas válidas.
+const queryDates = ['past', 'upcoming', 'all', ...ranges];
 const settled = await Promise.allSettled(queryDates.map(fetchEvents));
 const queryResults = settled.map((result, index) => {
   const date = queryDates[index];
   if (result.status === 'rejected') {
-    return { date, ok: false, error: String(result.reason) };
+    return { date, ok: false, error: String(result.reason), events: [] };
   }
   const events = result.value;
   const unique = [...new Map(events.map(e => [e.id, e])).values()];
@@ -66,15 +67,27 @@ const queryResults = settled.map((result, index) => {
   };
 });
 
-const allResult = queryResults.find(result => result.date === 'all' && result.ok);
-const upcomingResult = queryResults.find(result => result.date === 'upcoming' && result.ok);
-const rangeResults = queryResults.filter(result => ranges.includes(result.date) && result.ok);
-const preferredEvents = allResult?.events
-  ?? [...new Map([
-    ...(upcomingResult?.events ?? []),
-    ...rangeResults.flatMap(result => result.events),
-  ].map(e => [e.id, e])).values()];
-const apiEvents = [...new Map(preferredEvents.map(e => [e.id, e])).values()];
+// Consolida todos los eventos devueltos por Bandsintown, conservando las consultas
+// que devolvieron cada ID. En caso de diferencias, prioriza past y después rangos.
+const priority = date => date === 'past' ? 0
+  : ranges.includes(date) ? 1
+  : date === 'all' ? 2
+  : 3;
+const consolidated = new Map();
+for (const result of [...queryResults].sort((a, b) => priority(a.date) - priority(b.date))) {
+  if (!result.ok) continue;
+  for (const event of result.events) {
+    const existing = consolidated.get(event.id);
+    if (!existing) {
+      consolidated.set(event.id, { ...event, sources: [result.date] });
+    } else {
+      existing.sources.push(result.date);
+    }
+  }
+}
+const apiEvents = [...consolidated.values()]
+  .map(event => ({ ...event, sources: [...new Set(event.sources)] }))
+  .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 
 const localById = new Map(baseline.filter(e => e.id).map(e => [String(e.id), e]));
 const apiById = new Map(apiEvents.map(e => [e.id, e]));
@@ -97,11 +110,12 @@ for (const event of apiEvents) {
 }
 const missing = baseline.filter(e => e.id && !apiById.has(String(e.id)));
 
+const successfulQueries = queryResults.filter(result => result.ok);
 const report = {
   generatedAt: new Date().toISOString(),
   artistId: '15497266',
   source: 'Bandsintown for Artists API',
-  selectedQuery: allResult ? 'all' : 'upcoming + successful date ranges (fallback diagnostic)',
+  selectedQuery: 'union of all successful queries',
   baselineLocalCount: baseline.length,
   apiUniqueCount: apiEvents.length,
   addedCount: added.length,
@@ -110,7 +124,11 @@ const report = {
   notReturnedCount: missing.length,
   tbaVenueCount: apiEvents.filter(e => /tba/i.test(`${e.title} ${e.venue}`)).length,
   noCityCount: apiEvents.filter(e => !e.city).length,
+  successfulQueryCount: successfulQueries.length,
+  failedQueryCount: queryResults.length - successfulQueries.length,
   queries: queryResults.map(({ events, ...summary }) => summary),
+  // Respuestas completas por consulta, además del consolidado sin duplicados.
+  queryEvents: Object.fromEntries(queryResults.map(result => [result.date, result.events])),
   added,
   changed,
   unchangedIds: unchanged.map(e => e.id),
@@ -119,18 +137,21 @@ const report = {
 };
 await fs.writeFile('bandsintown-audit.json', JSON.stringify(report, null, 2) + '\n');
 
-const csvFields = ['id','date','end','title','venue','city','region','country','url','status'];
+const csvFields = ['id','date','end','title','venue','city','region','country','url','sources','status'];
 const csvCell = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
 const rows = apiEvents.map(e => [
-  e.id,e.date,e.end,e.title,e.venue,e.city,e.region,e.country,e.url,
+  e.id,e.date,e.end,e.title,e.venue,e.city,e.region,e.country,e.url,e.sources.join(';'),
   /tba/i.test(`${e.title} ${e.venue}`) ? 'TBA venue' : (!e.city ? 'no city' : 'located')
 ]);
 const csv = [csvFields, ...rows].map(row => row.map(csvCell).join(',')).join('\n') + '\n';
 await fs.writeFile('bandsintown-events.csv', csv);
+
 console.log(JSON.stringify({
   baselineLocalCount: baseline.length,
   selectedQuery: report.selectedQuery,
   apiUniqueCount: apiEvents.length,
+  successfulQueryCount: report.successfulQueryCount,
+  failedQueryCount: report.failedQueryCount,
   queries: queryResults.map(({ date, ok, rawCount, uniqueCount, minDate, maxDate, error }) => ({
     date, ok, rawCount, uniqueCount, minDate, maxDate, error,
   })),
