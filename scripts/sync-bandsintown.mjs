@@ -333,10 +333,10 @@ if (successful.length === 2) {
     const nextState = {
       schemaVersion: 1,
       source: 'Bandsintown API date=past + date=upcoming',
-      // Fecha del último cambio real de datos, no de la última auditoría.
-      lastDataChangeAt: dataChanged
+      // Marca del último cambio de datos validado; no cambia en auditorías sin novedades.
+      lastSuccessfulAt: dataChanged
         ? now.toISOString()
-        : (state.lastDataChangeAt ?? state.lastSuccessfulAt ?? now.toISOString()),
+        : (state.lastSuccessfulAt ?? now.toISOString()),
       pastCount: pastResult.events.length,
       upcomingCount: upcomingResult.events.length,
       events: nextEvents,
