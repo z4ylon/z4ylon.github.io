@@ -282,9 +282,11 @@ if (successful.length === 2) {
   report.addedCount = added.length;
   report.changedCount = changed.length;
   report.unchangedCount = unchanged.length;
-  report.notReturnedCount = localEvents.filter(event => !apiById.has(String(event.id))).length;
-  report.notReturnedIds = localEvents
-    .filter(event => !apiById.has(String(event.id)))
+  const notReturnedLocal = localEvents.filter(event => !apiById.has(String(event.id)));
+  report.notReturnedCount = notReturnedLocal.length;
+  report.notReturnedWithinWindowCount = notReturnedLocal.filter(event => String(event.date).slice(0, 10) >= cutoff).length;
+  report.notReturnedOutsideWindowCount = report.notReturnedCount - report.notReturnedWithinWindowCount;
+  report.notReturnedIds = notReturnedLocal
     .map(event => ({ id: String(event.id), date: event.date, title: event.title }));
 
   if (report.anomalies.length === 0) {
