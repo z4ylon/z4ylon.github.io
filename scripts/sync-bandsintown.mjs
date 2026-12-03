@@ -229,8 +229,14 @@ if (successful.length === 2) {
     }
   }
 
-  const previousEvents = state.events.filter(event => event?.id && event?.date);
-  const activePrevious = previousEvents.filter(event => String(event.date).slice(0, 10) >= cutoff);
+  // En el primer arranque, el histórico local actual sirve como referencia
+  // únicamente para los eventos dentro de la ventana reciente. Después se usa
+  // la última fotografía válida de la propia API.
+  const referenceEvents = state.events.length > 0
+    ? state.events.filter(event => event?.id && event?.date)
+    : localEvents.filter(event => event?.id && event?.date);
+  const referenceSource = state.events.length > 0 ? 'previous-api-snapshot' : 'current-local-history';
+  const activePrevious = referenceEvents.filter(event => String(event.date).slice(0, 10) >= cutoff);
   const missingActive = activePrevious.filter(event => !apiById.has(String(event.id)));
   const missingLimit = Math.max(2, Math.ceil(activePrevious.length * 0.35));
 
@@ -248,6 +254,7 @@ if (successful.length === 2) {
   }
 
   report.apiUniqueCount = apiById.size;
+  report.referenceSource = referenceSource;
   report.activePreviousCount = activePrevious.length;
   report.activeMissingCount = missingActive.length;
   report.activeMissingIds = missingActive.map(event => String(event.id));
