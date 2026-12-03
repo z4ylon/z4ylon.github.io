@@ -1,0 +1,338 @@
+import fs from 'node:fs/promises';
+
+const ARTIST_ID = '15497266';
+const API = 'https://rest.bandsintown.com/artists/id_' + ARTIST_ID + '/events';
+const APP_ID = process.env.BANDSINTOWN_APP_ID?.trim();
+const EVENTS_PATH = 'src/data/events.json';
+const STATE_PATH = '.github/bandsintown-api-state.json';
+const REPORT_PATH = 'bandsintown-audit.json';
+const now = new Date();
+const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(now);
+const cutoff = new Date(Date.parse(today + 'T00:00:00Z') - 365 * 86400000).toISOString().slice(0, 10);
+
+if (!APP_ID) throw new Error('Falta el secreto BANDSINTOWN_APP_ID.');
+
+const report = {
+  generatedAt: now.toISOString(),
+  artistId: ARTIST_ID,
+  source: 'Bandsintown for Artists API',
+  mode: 'safe cumulative sync',
+  status: 'running',
+  anomalies: [],
+  warnings: [],
+  queries: [],
+};
+
+function addAnomaly(message) {
+  report.anomalies.push(message);
+}
+
+function addWarning(message) {
+  report.warnings.push(message);
+}
+
+function csvCell(value) {
+  const serialized = value == null
+    ? ''
+    : typeof value === 'object'
+      ? JSON.stringify(value)
+      : String(value);
+  return '"' + serialized.replaceAll('"', '""') + '"';
+}
+
+function toCsv(events) {
+  const fields = ['id', 'datetime', 'title', 'venue_name', 'city', 'region', 'country', 'url', 'description', 'lineup'];
+  const rows = events.map(event => [
+    event.id, event.datetime, event.title, event.venue?.name, event.venue?.city,
+    event.venue?.region, event.venue?.country, event.url, event.description, event.lineup,
+  ]);
+  return [fields, ...rows].map(row => row.map(csvCell).join(',')).join('\n') + '\n';
+}
+
+function normalize(raw) {
+  return {
+    id: String(raw.id),
+    date: String(raw.datetime),
+    end: raw.ends_at ? String(raw.ends_at) : null,
+    title: String(raw.title || raw.venue?.name || '').trim(),
+    venue: String(raw.venue?.name || '').trim(),
+    city: String(raw.venue?.city || '').trim(),
+    region: String(raw.venue?.region || '').trim(),
+    country: String(raw.venue?.country || '').trim(),
+    description: String(raw.description || '').trim(),
+    lineup: Array.isArray(raw.lineup) ? raw.lineup : [],
+    url: raw.url ? String(raw.url).split('?')[0] : null,
+    soldOut: Array.isArray(raw.offers)
+      ? raw.offers.some(offer => offer?.status === 'sold out')
+      : undefined,
+  };
+}
+
+async function fetchEvents(date) {
+  const url = new URL(API);
+  url.searchParams.set('app_id', APP_ID);
+  url.searchParams.set('date', date);
+
+  const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+
+  const payload = await response.json();
+  if (!Array.isArray(payload)) throw new Error('La respuesta no es una lista de eventos.');
+
+  const invalid = payload.filter(event =>
+    !event || event.id == null || typeof event.datetime !== 'string' ||
+    Number.isNaN(Date.parse(event.datetime)),
+  );
+  const valid = payload.filter(event =>
+    event && event.id != null && typeof event.datetime === 'string' &&
+    !Number.isNaN(Date.parse(event.datetime)),
+  );
+
+  const ids = valid.map(event => String(event.id));
+  const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+
+  return {
+    date,
+    raw: payload,
+    events: valid.map(normalize),
+    rawCount: payload.length,
+    invalidCount: invalid.length,
+    duplicateIds,
+  };
+}
+
+function mergeEvent(local, remote) {
+  const merged = { ...local, ...remote };
+  for (const field of ['title', 'venue', 'city', 'region', 'country', 'description', 'url']) {
+    if (!remote[field]) merged[field] = local[field] || '';
+  }
+  if (!remote.end) merged.end = local.end ?? null;
+  if (!remote.lineup?.length) merged.lineup = local.lineup ?? [];
+  if (remote.soldOut === undefined) merged.soldOut = local.soldOut ?? false;
+  return merged;
+}
+
+function changedFields(before, after) {
+  const fields = ['date', 'end', 'title', 'venue', 'city', 'region', 'country', 'description', 'lineup', 'url', 'soldOut'];
+  return fields.filter(field => JSON.stringify(before[field] ?? null) !== JSON.stringify(after[field] ?? null));
+}
+
+function checkCountAnomaly(label, previous, current) {
+  if (!Number.isInteger(previous) || previous < 0) return;
+  if (previous > 0 && current === 0) {
+    addAnomaly('La consulta ' + label + ' ha pasado de ' + previous + ' eventos a cero.');
+    return;
+  }
+  if (previous === 0) return;
+
+  const drop = previous - current;
+  const dropRatio = drop / previous;
+  const minimumDrop = Math.max(3, Math.ceil(previous * 0.4));
+  if (drop >= minimumDrop && dropRatio >= 0.5) {
+    addAnomaly('Caída anormal en ' + label + ': ' + previous + ' → ' + current + ' eventos (' + Math.round(dropRatio * 100) + ' %).');
+    return;
+  }
+
+  const growthLimit = Math.max(previous * 3, previous + 8);
+  if (current >= growthLimit) {
+    addAnomaly('Aumento anormal en ' + label + ': ' + previous + ' → ' + current + ' eventos.');
+  }
+}
+
+async function writeReport() {
+  await fs.writeFile(REPORT_PATH, JSON.stringify(report, null, 2) + '\n');
+}
+
+let localData;
+let state;
+try {
+  localData = JSON.parse(await fs.readFile(EVENTS_PATH, 'utf8'));
+  state = JSON.parse(await fs.readFile(STATE_PATH, 'utf8'));
+} catch (error) {
+  throw new Error('No se pudo leer el histórico o el estado de auditoría: ' + String(error));
+}
+
+if (!Array.isArray(localData.past) || !Array.isArray(localData.upcoming)) {
+  throw new Error('events.json no contiene las listas past y upcoming esperadas.');
+}
+if (!Array.isArray(state.events)) {
+  throw new Error('El estado de auditoría no contiene una lista events válida.');
+}
+
+const localEvents = [...localData.past, ...localData.upcoming];
+const localIds = localEvents.map(event => String(event?.id ?? ''));
+if (localIds.some(id => !id)) addAnomaly('El histórico local contiene eventos sin identificador.');
+if (new Set(localIds).size !== localIds.length) addAnomaly('El histórico local contiene identificadores duplicados.');
+
+const results = await Promise.all(['past', 'upcoming'].map(async date => {
+  try {
+    return { ok: true, ...(await fetchEvents(date)) };
+  } catch (error) {
+    return { ok: false, date, error: String(error) };
+  }
+}));
+
+for (const result of results) {
+  if (!result.ok) {
+    addAnomaly('Falló la consulta date=' + result.date + ': ' + result.error);
+    report.queries.push({ date: result.date, ok: false, error: result.error });
+    continue;
+  }
+
+  if (result.invalidCount > 0) {
+    addAnomaly('La consulta ' + result.date + ' contiene ' + result.invalidCount + ' registros inválidos.');
+  }
+  if (result.duplicateIds.length > 0) {
+    addAnomaly('La consulta ' + result.date + ' contiene IDs duplicados: ' + result.duplicateIds.join(', '));
+  }
+
+  await fs.writeFile('events-' + result.date + '.json', JSON.stringify(result.raw, null, 2) + '\n');
+  await fs.writeFile('events-' + result.date + '.csv', toCsv(result.raw));
+
+  report.queries.push({
+    date: result.date,
+    ok: true,
+    rawCount: result.rawCount,
+    validCount: result.events.length,
+    invalidCount: result.invalidCount,
+    duplicateCount: result.duplicateIds.length,
+    minDate: result.events.map(event => event.date).sort()[0] ?? null,
+    maxDate: result.events.map(event => event.date).sort().at(-1) ?? null,
+  });
+}
+
+const successful = results.filter(result => result.ok);
+report.successfulQueryCount = successful.length;
+report.failedQueryCount = results.length - successful.length;
+
+if (successful.length === 2) {
+  const pastResult = results.find(result => result.date === 'past');
+  const upcomingResult = results.find(result => result.date === 'upcoming');
+
+  checkCountAnomaly('past', state.pastCount, pastResult.events.length);
+  checkCountAnomaly('upcoming', state.upcomingCount, upcomingResult.events.length);
+
+  const apiById = new Map();
+  for (const result of successful) {
+    for (const event of result.events) {
+      const previous = apiById.get(event.id);
+      if (previous && JSON.stringify(previous) !== JSON.stringify(event)) {
+        addAnomaly('El mismo ID aparece con datos contradictorios entre past y upcoming: ' + event.id);
+      } else {
+        apiById.set(event.id, event);
+      }
+    }
+  }
+
+  const previousEvents = state.events.filter(event => event?.id && event?.date);
+  const activePrevious = previousEvents.filter(event => String(event.date).slice(0, 10) >= cutoff);
+  const missingActive = activePrevious.filter(event => !apiById.has(String(event.id)));
+  const missingLimit = Math.max(2, Math.ceil(activePrevious.length * 0.35));
+
+  if (missingActive.length > missingLimit) {
+    addAnomaly('Han desaparecido de la API ' + missingActive.length + ' eventos todavía dentro de la ventana esperada (límite smart: ' + missingLimit + ').');
+  } else if (missingActive.length > 0) {
+    addWarning('La API ya no devuelve ' + missingActive.length + ' evento(s) recientes. Se conservarán en el histórico local.');
+  }
+
+  report.apiUniqueCount = apiById.size;
+  report.activePreviousCount = activePrevious.length;
+  report.activeMissingCount = missingActive.length;
+  report.activeMissingIds = missingActive.map(event => String(event.id));
+
+  const localById = new Map(localEvents.filter(event => event?.id != null).map(event => [String(event.id), event]));
+  const added = [];
+  const changed = [];
+  const unchanged = [];
+  const mergedById = new Map(localById);
+
+  for (const [id, remote] of apiById) {
+    const local = localById.get(id);
+    if (!local) {
+      added.push(remote);
+      mergedById.set(id, {
+        ...remote,
+        end: remote.end ?? null,
+        lineup: remote.lineup ?? [],
+        soldOut: remote.soldOut ?? false,
+      });
+      continue;
+    }
+
+    const merged = mergeEvent(local, remote);
+    const fields = changedFields(local, merged);
+    if (fields.length) changed.push({ id, fields, before: local, after: merged });
+    else unchanged.push(id);
+    mergedById.set(id, merged);
+  }
+
+  report.localBaselineCount = localEvents.length;
+  report.addedCount = added.length;
+  report.changedCount = changed.length;
+  report.unchangedCount = unchanged.length;
+  report.notReturnedCount = localEvents.filter(event => !apiById.has(String(event.id))).length;
+  report.notReturnedIds = localEvents
+    .filter(event => !apiById.has(String(event.id)))
+    .map(event => ({ id: String(event.id), date: event.date, title: event.title }));
+
+  if (report.anomalies.length === 0) {
+    const merged = [...mergedById.values()];
+    const past = merged
+      .filter(event => String(event.date).slice(0, 10) < today)
+      .sort((a, b) => b.date.localeCompare(a.date));
+    const upcoming = merged
+      .filter(event => String(event.date).slice(0, 10) >= today)
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    const nextEvents = [...apiById.values()].map(event => ({ id: event.id, date: event.date }));
+    const nextState = {
+      schemaVersion: 1,
+      source: 'Bandsintown API date=past + date=upcoming',
+      lastSuccessfulAt: now.toISOString(),
+      pastCount: pastResult.events.length,
+      upcomingCount: upcomingResult.events.length,
+      events: nextEvents,
+    };
+
+    await fs.writeFile(EVENTS_PATH, JSON.stringify({
+      fetchedAt: now.toISOString(),
+      upcoming,
+      past,
+    }, null, 2) + '\n');
+    await fs.writeFile(STATE_PATH, JSON.stringify(nextState, null, 2) + '\n');
+
+    report.status = 'synced';
+    report.finalLocalCount = merged.length;
+    report.pastCount = past.length;
+    report.upcomingCount = upcoming.length;
+    report.changedFields = changed.map(item => ({ id: item.id, fields: item.fields }));
+  }
+}
+
+if (successful.length !== 2) report.status = 'blocked';
+else if (report.anomalies.length > 0) report.status = 'blocked';
+else report.status = 'synced';
+
+if (report.status === 'blocked') {
+  report.note = 'Sin cambios en events.json ni en el estado de auditoría. El histórico local permanece intacto.';
+} else {
+  report.note = 'Sincronización validada. Los eventos ausentes en la API se han conservado; no se elimina ningún registro local.';
+}
+
+await writeReport();
+
+console.log(JSON.stringify({
+  status: report.status,
+  successfulQueries: report.successfulQueryCount,
+  failedQueries: report.failedQueryCount,
+  anomalies: report.anomalies,
+  warnings: report.warnings,
+  localBefore: report.localBaselineCount,
+  apiUnique: report.apiUniqueCount,
+  added: report.addedCount,
+  changed: report.changedCount,
+  notReturned: report.notReturnedCount,
+  finalLocalCount: report.finalLocalCount,
+}, null, 2));
+
+if (report.status === 'blocked') process.exitCode = 1;
