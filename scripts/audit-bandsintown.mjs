@@ -7,97 +7,127 @@ if (!APP_ID) throw new Error('Falta el secreto BANDSINTOWN_APP_ID');
 const fallback = JSON.parse(await fs.readFile('src/data/events.json', 'utf8'));
 const baseline = [...(fallback.past ?? []), ...(fallback.upcoming ?? [])];
 
-function normalize(e) {
-  return {
-    id: String(e.id),
-    date: String(e.datetime),
-    end: e.ends_at || null,
-    title: (e.title || e.venue?.name || '').trim(),
-    venue: (e.venue?.name || '').trim(),
-    city: e.venue?.city || '',
-    region: e.venue?.region || '',
-    country: e.venue?.country || '',
-    description: (e.description || '').trim(),
-    lineup: Array.isArray(e.lineup) ? e.lineup : [],
-    url: e.url ? String(e.url).split('?')[0] : null,
-    soldOut: Array.isArray(e.offers) && e.offers.some(o => o.status === 'sold out'),
-  };
-}
-
-async function fetchRange(date) {
+async function fetchEvents(date) {
   const url = new URL(API);
   url.searchParams.set('app_id', APP_ID);
   url.searchParams.set('date', date);
+
   const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
-  if (!response.ok) throw new Error(`Bandsintown HTTP ${response.status} al consultar ${date}`);
+  if (!response.ok) throw new Error(`Bandsintown HTTP ${response.status} al consultar date=${date}`);
+
   const data = await response.json();
-  if (!Array.isArray(data)) throw new Error(`Respuesta no válida para ${date}`);
-  return data.filter(e => e?.id != null && e.datetime).map(normalize);
+  if (!Array.isArray(data)) throw new Error(`Respuesta no válida para date=${date}: se esperaba un array`);
+  return data;
 }
 
-const year = new Date().getUTCFullYear();
-const ranges = [];
-for (let start = 2015; start <= year; start += 3) {
-  ranges.push(`${start}-01-01,${Math.min(start + 2, year)}-12-31`);
+function csvCell(value) {
+  const serialized = value == null
+    ? ''
+    : typeof value === 'object'
+      ? JSON.stringify(value)
+      : String(value);
+  return '"' + serialized.replaceAll('"', '""') + '"';
 }
-const responses = await Promise.all([
-  fetchRange('upcoming'),
-  ...ranges.map(fetchRange),
-]);
-const apiEvents = [...new Map(responses.flat().map(e => [e.id, e])).values()];
-const localById = new Map(baseline.filter(e => e.id).map(e => [String(e.id), e]));
-const apiById = new Map(apiEvents.map(e => [e.id, e]));
 
-const comparable = ['date', 'end', 'title', 'venue', 'city', 'region', 'country', 'description'];
-const added = [];
-const changed = [];
-const unchanged = [];
-for (const event of apiEvents) {
-  const previous = localById.get(event.id);
-  if (!previous) {
-    added.push({ status: event.city ? 'new' : 'new_tba', event });
-    continue;
+function toCsv(events) {
+  const fields = [
+    'id', 'datetime', 'title', 'venue_name', 'city', 'region',
+    'country', 'url', 'description', 'lineup',
+  ];
+  const rows = events.map(event => [
+    event.id,
+    event.datetime,
+    event.title,
+    event.venue?.name,
+    event.venue?.city,
+    event.venue?.region,
+    event.venue?.country,
+    event.url,
+    event.description,
+    event.lineup,
+  ]);
+  return [fields, ...rows].map(row => row.map(csvCell).join(',')).join('\n') + '\n';
+}
+
+function summarize(date, result) {
+  if (!result.ok) {
+    return { date, ok: false, error: result.error, rawCount: null, uniqueCount: null };
   }
-  const differences = comparable
-    .filter(field => String(previous[field] ?? '') !== String(event[field] ?? ''))
-    .map(field => ({ field, before: previous[field] ?? null, after: event[field] ?? null }));
-  if (differences.length) changed.push({ id: event.id, differences, event });
-  else unchanged.push(event);
+
+  const events = result.events;
+  const valid = events.filter(event => event?.id != null && event.datetime);
+  const ids = valid.map(event => String(event.id));
+  const uniqueIds = [...new Set(ids)];
+  const dates = valid.map(event => event.datetime).sort();
+
+  return {
+    date,
+    ok: true,
+    rawCount: events.length,
+    validCount: valid.length,
+    uniqueCount: uniqueIds.length,
+    duplicateCount: valid.length - uniqueIds.length,
+    invalidCount: events.length - valid.length,
+    minDate: dates[0] ?? null,
+    maxDate: dates.at(-1) ?? null,
+    ids: uniqueIds,
+  };
 }
-const missing = baseline.filter(e => e.id && !apiById.has(String(e.id)));
+
+// Las dos respuestas se descargan y exportan por separado.
+// No se usa "all" ni rangos históricos: queremos medir exactamente
+// qué puede recuperar la API con sus consultas de pasados y futuros.
+const [pastResult, upcomingResult] = await Promise.all(
+  ['past', 'upcoming'].map(async date => {
+    try {
+      return { date, ok: true, events: await fetchEvents(date) };
+    } catch (error) {
+      return { date, ok: false, error: String(error) };
+    }
+  }),
+);
+
+const results = [pastResult, upcomingResult];
+for (const result of results) {
+  if (!result.ok) continue;
+  const suffix = result.date;
+  await fs.writeFile(`events-${suffix}.json`, JSON.stringify(result.events, null, 2) + '\n');
+  await fs.writeFile(`events-${suffix}.csv`, toCsv(result.events));
+}
+
+const summaries = results.map(result => summarize(result.date, result));
+const successful = results.filter(result => result.ok);
+const allValidEvents = successful.flatMap(result =>
+  result.events.filter(event => event?.id != null && event.datetime),
+);
+const apiIds = new Set(allValidEvents.map(event => String(event.id)));
+const localIds = new Set(baseline.filter(event => event.id != null).map(event => String(event.id)));
+const missingLocal = [...localIds].filter(id => !apiIds.has(id));
 
 const report = {
   generatedAt: new Date().toISOString(),
   artistId: '15497266',
   source: 'Bandsintown API',
+  mode: 'separate past and upcoming exports',
   baselineLocalCount: baseline.length,
-  apiUniqueCount: apiEvents.length,
-  addedCount: added.length,
-  changedCount: changed.length,
-  unchangedCount: unchanged.length,
-  notReturnedCount: missing.length,
-  tbaCount: apiEvents.filter(e => !e.city).length,
-  added,
-  changed,
-  unchangedIds: unchanged.map(e => e.id),
-  notReturned: missing.map(event => ({ id: String(event.id), date: event.date, title: event.title, city: event.city })),
-  events: apiEvents,
+  apiRawCount: successful.reduce((sum, result) => sum + result.events.length, 0),
+  apiUniqueCount: apiIds.size,
+  localIdsNotReturnedByApi: missingLocal.length,
+  localIdsNotReturned: missingLocal,
+  successfulQueryCount: successful.length,
+  failedQueryCount: results.length - successful.length,
+  queries: summaries,
+  exports: results.filter(result => result.ok).map(result => ({
+    date: result.date,
+    json: `events-${result.date}.json`,
+    csv: `events-${result.date}.csv`,
+  })),
+  note: 'Este diagnóstico no modifica src/data/events.json ni publica la web. La ausencia de un ID en la API no significa que el evento haya sido eliminado de Bandsintown.',
 };
-await fs.writeFile('bandsintown-audit.json', JSON.stringify(report, null, 2) + '\n');
 
-const csvFields = ['id','date','end','title','venue','city','region','country','url','status'];
-const csvCell = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
-const rows = apiEvents.map(e => [
-  e.id,e.date,e.end,e.title,e.venue,e.city,e.region,e.country,e.url,e.city ? 'located' : 'TBA'
-]);
-const csv = [csvFields, ...rows].map(row => row.map(csvCell).join(',')).join('\n') + '\n';
-await fs.writeFile('bandsintown-events.csv', csv);
-console.log(JSON.stringify({
-  baselineLocalCount: baseline.length,
-  apiUniqueCount: apiEvents.length,
-  added: added.length,
-  changed: changed.length,
-  unchanged: unchanged.length,
-  notReturned: missing.length,
-  tba: report.tbaCount,
-}, null, 2));
+await fs.writeFile('bandsintown-audit.json', JSON.stringify(report, null, 2) + '\n');
+console.log(JSON.stringify(report, null, 2));
+
+if (results.some(result => !result.ok)) {
+  process.exitCode = 1;
+}

@@ -14,19 +14,26 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          # En ejecuciones manuales usa la rama seleccionada en GitHub Actions.
+          # En la ejecución mensual, github.ref apunta a main.
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Comparar API con el histórico local
+      - name: Descargar y exportar eventos pasados y futuros
         run: node scripts/audit-bandsintown.mjs
         env:
           BANDSINTOWN_APP_ID: ${{ secrets.BANDSINTOWN_APP_ID }}
-      - name: Guardar informe y exportación
+      - name: Guardar exportaciones e informe
+        if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: bandsintown-audit
+          name: bandsintown-api-exports
           path: |
+            events-past.json
+            events-past.csv
+            events-upcoming.json
+            events-upcoming.csv
             bandsintown-audit.json
-            bandsintown-events.csv
+          if-no-files-found: warn
           retention-days: 30
