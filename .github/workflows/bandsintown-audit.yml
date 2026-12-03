@@ -1,0 +1,32 @@
+name: Auditoría Bandsintown
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 7 1 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Comparar API con el histórico local
+        run: node scripts/audit-bandsintown.mjs
+        env:
+          BANDSINTOWN_APP_ID: ${{ secrets.BANDSINTOWN_APP_ID }}
+      - name: Guardar informe y exportación
+        uses: actions/upload-artifact@v5
+        with:
+          name: bandsintown-audit
+          path: |
+            bandsintown-audit.json
+            bandsintown-events.csv
+          retention-days: 30
