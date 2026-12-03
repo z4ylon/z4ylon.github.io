@@ -56,8 +56,41 @@ async function fetchEvents(date: string): Promise<ShowEvent[]> {
   return parseEventList(await response.json());
 }
 
-function uniqueById(events: ShowEvent[]): ShowEvent[] {
-  return [...new Map(events.filter((e) => e.id).map((e) => [e.id, e])).values()];
+/**
+ * Fusiona el respaldo local con la respuesta actual de Bandsintown por ID.
+ * La API prevalece cuando trae un dato; el respaldo completa campos vacíos.
+ * Esto permite actualizar un TBA sin duplicarlo cuando se concreta su ubicación.
+ */
+function mergeEvents(localEvents: ShowEvent[], apiEvents: ShowEvent[]): ShowEvent[] {
+  const merged = new Map<string, ShowEvent>();
+
+  for (const event of localEvents) {
+    if (event.id) merged.set(event.id, event);
+  }
+
+  for (const event of apiEvents) {
+    if (!event.id) continue;
+    const local = merged.get(event.id);
+    if (!local) {
+      merged.set(event.id, event);
+      continue;
+    }
+
+    merged.set(event.id, {
+      ...local,
+      ...event,
+      title: event.title || local.title,
+      venue: event.venue || local.venue,
+      city: event.city || local.city,
+      region: event.region || local.region,
+      country: event.country || local.country,
+      description: event.description || local.description,
+      lineup: event.lineup.length ? event.lineup : local.lineup,
+      url: event.url || local.url,
+    });
+  }
+
+  return [...merged.values()];
 }
 
 /**
@@ -99,14 +132,22 @@ export function getEvents(): Promise<EventsData> {
     const apiPast = pastResults.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
     const apiFullyWorked = upcomingResult.status === 'fulfilled' && pastResults.every((result) => result.status === 'fulfilled');
 
-    const past = uniqueById([...fallbackPast, ...apiPast])
+    // Fusiona primero todo el histórico por ID y después vuelve a separar por fecha.
+    // Así, si un evento cambia de día y pasa de pasado a próximo (o al revés),
+    // no permanece en la lista antigua ni aparece duplicado.
+    const merged = mergeEvents(
+      localEvents,
+      [...apiPast, ...(upcomingResult.status === 'fulfilled' ? upcomingResult.value : [])],
+    );
+
+    const past = merged
       .filter((e) => e.date.slice(0, 10) < today)
       .sort((a, b) => b.date.localeCompare(a.date));
 
-    const upcoming =
-      upcomingResult.status === 'fulfilled'
-        ? uniqueById(upcomingResult.value).filter((e) => e.date.slice(0, 10) >= today)
-        : uniqueById(fallbackUpcoming).sort((a, b) => a.date.localeCompare(b.date));
+    const upcoming = (upcomingResult.status === 'fulfilled'
+      ? merged.filter((e) => e.date.slice(0, 10) >= today)
+      : fallbackUpcoming)
+      .sort((a, b) => a.date.localeCompare(b.date));
 
     return {
       upcoming: upcoming.sort((a, b) => a.date.localeCompare(b.date)),
