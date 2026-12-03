@@ -209,8 +209,13 @@ if (successful.length === 2) {
   const pastResult = results.find(result => result.date === 'past');
   const upcomingResult = results.find(result => result.date === 'upcoming');
 
-  checkCountAnomaly('past', state.pastCount, pastResult.events.length);
-  checkCountAnomaly('upcoming', state.upcomingCount, upcomingResult.events.length);
+  // Solo usamos los recuentos iniciales durante el primer arranque.
+  // Después, la comparación se hace por IDs y teniendo en cuenta la ventana móvil
+  // de 365 días, para no confundir el envejecimiento natural con una caída técnica.
+  if (state.events.length === 0) {
+    checkCountAnomaly('past', state.pastCount, pastResult.events.length);
+    checkCountAnomaly('upcoming', state.upcomingCount, upcomingResult.events.length);
+  }
 
   const apiById = new Map();
   for (const result of successful) {
@@ -229,10 +234,17 @@ if (successful.length === 2) {
   const missingActive = activePrevious.filter(event => !apiById.has(String(event.id)));
   const missingLimit = Math.max(2, Math.ceil(activePrevious.length * 0.35));
 
-  if (missingActive.length > missingLimit) {
+  if (missingActive.length >= missingLimit && missingActive.length > 0) {
     addAnomaly('Han desaparecido de la API ' + missingActive.length + ' eventos todavía dentro de la ventana esperada (límite smart: ' + missingLimit + ').');
   } else if (missingActive.length > 0) {
     addWarning('La API ya no devuelve ' + missingActive.length + ' evento(s) recientes. Se conservarán en el histórico local.');
+  }
+
+  if (activePrevious.length > 0) {
+    const growthLimit = Math.max(activePrevious.length * 3, activePrevious.length + 8);
+    if (apiById.size >= growthLimit) {
+      addAnomaly('Aumento anormal del conjunto de eventos activos: ' + activePrevious.length + ' → ' + apiById.size + '.');
+    }
   }
 
   report.apiUniqueCount = apiById.size;
