@@ -132,14 +132,22 @@ export function getEvents(): Promise<EventsData> {
     const apiPast = pastResults.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
     const apiFullyWorked = upcomingResult.status === 'fulfilled' && pastResults.every((result) => result.status === 'fulfilled');
 
-    const past = mergeEvents(fallbackPast, apiPast)
+    // Fusiona primero todo el histórico por ID y después vuelve a separar por fecha.
+    // Así, si un evento cambia de día y pasa de pasado a próximo (o al revés),
+    // no permanece en la lista antigua ni aparece duplicado.
+    const merged = mergeEvents(
+      localEvents,
+      [...apiPast, ...(upcomingResult.status === 'fulfilled' ? upcomingResult.value : [])],
+    );
+
+    const past = merged
       .filter((e) => e.date.slice(0, 10) < today)
       .sort((a, b) => b.date.localeCompare(a.date));
 
-    const upcoming =
-      upcomingResult.status === 'fulfilled'
-        ? mergeEvents(fallbackUpcoming, upcomingResult.value).filter((e) => e.date.slice(0, 10) >= today)
-        : mergeEvents([], fallbackUpcoming).sort((a, b) => a.date.localeCompare(b.date));
+    const upcoming = (upcomingResult.status === 'fulfilled'
+      ? merged.filter((e) => e.date.slice(0, 10) >= today)
+      : fallbackUpcoming)
+      .sort((a, b) => a.date.localeCompare(b.date));
 
     return {
       upcoming: upcoming.sort((a, b) => a.date.localeCompare(b.date)),
