@@ -342,6 +342,32 @@ if (report.status === 'blocked') {
 
 await writeReport();
 
+if (process.env.GITHUB_STEP_SUMMARY) {
+  const summary = [
+    '# Auditoría Bandsintown',
+    '',
+    '**Estado:** ' + (report.status === 'synced' ? 'Sincronización validada' : 'BLOQUEADA'),
+    '- Consultas correctas: ' + report.successfulQueryCount + '/2',
+    '- Eventos recibidos: ' + (report.apiUniqueCount ?? 'no disponible'),
+    '- Histórico local: ' + (report.localBaselineCount ?? 'no actualizado') + ' → ' + (report.finalLocalCount ?? 'sin cambios'),
+    '- Eventos nuevos: ' + (report.addedCount ?? 0),
+    '- Eventos modificados: ' + (report.changedCount ?? 0),
+    '- Eventos locales no devueltos por la API: ' + (report.notReturnedCount ?? 'no disponible'),
+    '- No devueltos dentro de la ventana reciente: ' + (report.notReturnedWithinWindowCount ?? 'no disponible'),
+    '',
+    report.note ?? '',
+  ];
+
+  if (report.warnings.length) {
+    summary.push('', '## Avisos', ...report.warnings.map(item => '- ' + item));
+  }
+  if (report.anomalies.length) {
+    summary.push('', '## Anomalías: sincronización bloqueada', ...report.anomalies.map(item => '- ' + item));
+  }
+
+  await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary.join('\n') + '\n');
+}
+
 console.log(JSON.stringify({
   status: report.status,
   successfulQueries: report.successfulQueryCount,
