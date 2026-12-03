@@ -4,7 +4,7 @@ import PageHero from '@/components/PageHero.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import Icon from '@/components/Icon.astro';
 import ShowsExplorer from '@/components/react/ShowsExplorer';
-import { getEvents, upcomingUrl, cityStats, isPrivate } from '@/lib/events';
+import { getEvents, cityStats, isPrivate } from '@/lib/events';
 import { site } from '@/data/site';
 import { img } from '@/lib/media';
 
@@ -69,7 +69,7 @@ const eventsLd = events.upcoming
     <div class="container">
       <span id="archivo"></span>
       <SectionHeader eyebrow="Agenda" title="Próximos shows y archivo" id="agenda-title" lead="Datos sincronizados con Bandsintown. Los eventos privados se muestran sin datos personales." />
-      <ShowsExplorer client:load upcoming={events.upcoming} past={events.past} refreshUrl={upcomingUrl} bandsintownUrl={site.bandsintown} />
+      <ShowsExplorer client:load upcoming={events.upcoming} past={events.past} bandsintownUrl={site.bandsintown} />
     </div>
   </section>
 

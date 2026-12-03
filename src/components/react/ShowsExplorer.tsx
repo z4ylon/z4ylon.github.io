@@ -7,8 +7,6 @@ import { cleanPlace, isFuture, parts, privateInfo, titleCase } from '@/lib/forma
 type Props = {
   upcoming: ShowEvent[];
   past: ShowEvent[];
-  /** URL de la API pública para refrescar los próximos shows sin recompilar */
-  refreshUrl?: string;
   variant?: 'full' | 'compact';
   bandsintownUrl: string;
 };
@@ -82,7 +80,7 @@ function EventRow({ e, upcoming }: { e: ShowEvent; upcoming?: boolean }) {
   );
 }
 
-export default function ShowsExplorer({ upcoming: initialUpcoming, past: initialPast, refreshUrl, variant = 'full', bandsintownUrl }: Props) {
+export default function ShowsExplorer({ upcoming: initialUpcoming, past: initialPast, variant = 'full', bandsintownUrl }: Props) {
   const uid = useId();
   const [upcoming, setUpcoming] = useState(initialUpcoming);
   const [past, setPast] = useState(initialPast);
@@ -98,33 +96,11 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
     const expired = initialUpcoming.filter((e) => !isFuture(e.date, now));
     if (expired.length) {
       setUpcoming((u) => u.filter((e) => isFuture(e.date, now)));
-      setPast((p) => [...expired, ...p].sort((a, b) => b.date.localeCompare(a.date)));
+      setPast((p) =>
+        [...new Map([...p, ...expired].map((e) => [e.id, e])).values()].sort((a, b) => b.date.localeCompare(a.date)),
+      );
     }
-    if (!refreshUrl) return;
-    const ctrl = new AbortController();
-    fetch(refreshUrl, { signal: ctrl.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((list: any[]) => {
-        if (!Array.isArray(list)) return;
-        const fresh: ShowEvent[] = list.map((e) => ({
-          id: String(e.id),
-          date: e.datetime,
-          end: e.ends_at || null,
-          title: (e.title || e.venue?.name || '').trim(),
-          venue: (e.venue?.name || '').trim(),
-          city: e.venue?.city || '',
-          region: e.venue?.region || '',
-          country: e.venue?.country || '',
-          description: (e.description || '').trim(),
-          lineup: e.lineup || [],
-          url: e.url ? String(e.url).split('?')[0] : null,
-          soldOut: false,
-        }));
-        setUpcoming(fresh.filter((e) => isFuture(e.date)).sort((a, b) => a.date.localeCompare(b.date)));
-      })
-      .catch(() => {});
-    return () => ctrl.abort();
-  }, [initialUpcoming, refreshUrl]);
+  }, [initialUpcoming]);
 
   const years = useMemo(() => [...new Set(past.map((e) => e.date.slice(0, 4)))].sort((a, b) => b.localeCompare(a)), [past]);
 

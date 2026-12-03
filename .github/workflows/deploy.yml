@@ -3,6 +3,8 @@ name: Publicar en GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   # Recompila a diario para que la agenda de Bandsintown esté al día aunque no haya cambios
   schedule:
@@ -40,6 +42,7 @@ jobs:
           # Dominio y subdirectorio que asigna GitHub Pages (usuario.github.io/repositorio o dominio propio)
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: /
+          BANDSINTOWN_APP_ID: ${{ secrets.BANDSINTOWN_APP_ID }}
           # Demo: que los buscadores no la indexen. Quitar al publicar la versión oficial.
           PUBLIC_NOINDEX: 'false'
           PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
@@ -49,6 +52,7 @@ jobs:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:

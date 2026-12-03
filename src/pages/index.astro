@@ -9,8 +9,8 @@ import AmbientVideo from '@/components/react/AmbientVideo';
 import ShowsExplorer from '@/components/react/ShowsExplorer';
 import MediaGallery from '@/components/react/MediaGallery';
 import PlaySessionButton from '@/components/react/PlaySessionButton';
-import { site, genres, bio, highlights, sharedLineup, services, sessions, venues } from '@/data/site';
-import { getEvents, upcomingUrl, careerStats } from '@/lib/events';
+import { site, genres, bio, highlights, residencies, sharedLineup, services, sessions, venues } from '@/data/site';
+import { getEvents, careerStats } from '@/lib/events';
 import { img, videoItem } from '@/lib/media';
 import { formatDuration } from '@/lib/player';
 import { parts, privateInfo } from '@/lib/format';
@@ -137,7 +137,7 @@ const collage = [
         <SectionHeader eyebrow="Agenda" title="Próximos <span class='accent'>shows</span>" id="shows-title" />
         <a class="link-arrow" href={u('/shows')}>Archivo: {events.past.length} shows desde 2015 <Icon name="arrowRight" /></a>
       </div>
-      <ShowsExplorer client:idle={{ timeout: 1500 }} variant="compact" upcoming={events.upcoming} past={[]} refreshUrl={upcomingUrl} bandsintownUrl={site.bandsintown} />
+      <ShowsExplorer client:idle={{ timeout: 1500 }} variant="compact" upcoming={events.upcoming} past={[]} bandsintownUrl={site.bandsintown} />
       <div class="shows-home__cta" data-reveal>
         <p><strong>Contrata a Z4YLON</strong> y haz que tu evento quede marcado en la memoria de tus invitados.</p>
         <a class="btn btn--light" href={u('/contacto?servicio=show')}>Contratar show</a>
@@ -181,6 +181,17 @@ const collage = [
             ))
           }
         </ol>
+        <div class="residencies" data-reveal>
+          <p class="eyebrow">Residencias</p>
+          <ul role="list" class="residencies__list">
+            {residencies.map((r) => (
+              <li>
+                <strong>{r.name}</strong>
+                <span class="muted">{r.place}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
         <div class="lineup" data-reveal>
           <p class="eyebrow">Ha compartido cartel con</p>
           <ul role="list">{sharedLineup.map((a) => <li>{a}</li>)}</ul>
@@ -674,6 +685,37 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     font-size: 0.8rem;
     color: var(--text-2);
     text-align: right;
+  }
+  .residencies {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: var(--space-l);
+  }
+  .residencies__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .residencies__list li {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .residencies__list strong {
+    font-size: var(--step-0);
+    font-variation-settings: 'wdth' 85;
+  }
+  .residencies__list span {
+    font-size: 0.85rem;
+  }
+  @media (max-width: 620px) {
+    .residencies__list {
+      grid-template-columns: 1fr;
+    }
   }
   .lineup {
     margin-top: var(--space-l);
