@@ -43,8 +43,8 @@ function csvCell(value) {
 function toCsv(events) {
   const fields = ['id', 'datetime', 'title', 'venue_name', 'city', 'region', 'country', 'url', 'description', 'lineup'];
   const rows = events.map(event => [
-    event.id, event.datetime, event.title, event.venue?.name, event.venue?.city,
-    event.venue?.region, event.venue?.country, event.url, event.description, event.lineup,
+    event?.id, event?.datetime, event?.title, event?.venue?.name, event?.venue?.city,
+    event?.venue?.region, event?.venue?.country, event?.url, event?.description, event?.lineup,
   ]);
   return [fields, ...rows].map(row => row.map(csvCell).join(',')).join('\n') + '\n';
 }
