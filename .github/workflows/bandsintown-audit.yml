@@ -14,15 +14,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          # En ejecuciones manuales usa la rama seleccionada en GitHub Actions.
+          # En la ejecución mensual, github.ref apunta a main.
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Comparar API con el histórico local
+      - name: Consultar y consolidar el histórico de Bandsintown
         run: node scripts/audit-bandsintown.mjs
         env:
           BANDSINTOWN_APP_ID: ${{ secrets.BANDSINTOWN_APP_ID }}
-      - name: Guardar informe y exportación
+      - name: Guardar informe completo y exportación de eventos
         uses: actions/upload-artifact@v5
         with:
           name: bandsintown-audit
