@@ -20,15 +20,20 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Consultar y consolidar el histórico de Bandsintown
+      - name: Descargar y exportar eventos pasados y futuros
         run: node scripts/audit-bandsintown.mjs
         env:
           BANDSINTOWN_APP_ID: ${{ secrets.BANDSINTOWN_APP_ID }}
-      - name: Guardar informe completo y exportación de eventos
+      - name: Guardar exportaciones e informe
+        if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: bandsintown-audit
+          name: bandsintown-api-exports
           path: |
+            events-past.json
+            events-past.csv
+            events-upcoming.json
+            events-upcoming.csv
             bandsintown-audit.json
-            bandsintown-events.csv
+          if-no-files-found: warn
           retention-days: 30
