@@ -328,14 +328,15 @@ if (successful.length === 2) {
       JSON.stringify(nextEvents) !== JSON.stringify(state.events) ||
       pastResult.events.length !== state.pastCount ||
       upcomingResult.events.length !== state.upcomingCount;
+    const dataChanged = apiSnapshotChanged || eventDataChanged;
 
     const nextState = {
       schemaVersion: 1,
       source: 'Bandsintown API date=past + date=upcoming',
-      // No generar commits cada seis horas solo por actualizar una marca temporal.
-      lastSuccessfulAt: apiSnapshotChanged
+      // Fecha del último cambio real de datos, no de la última auditoría.
+      lastDataChangeAt: dataChanged
         ? now.toISOString()
-        : (state.lastSuccessfulAt ?? now.toISOString()),
+        : (state.lastDataChangeAt ?? state.lastSuccessfulAt ?? now.toISOString()),
       pastCount: pastResult.events.length,
       upcomingCount: upcomingResult.events.length,
       events: nextEvents,
