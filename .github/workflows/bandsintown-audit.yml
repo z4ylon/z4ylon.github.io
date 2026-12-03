@@ -3,30 +3,70 @@ name: Auditoría Bandsintown
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 7 1 * *'
+    - cron: '0 */6 * * *'
 
 permissions:
-  contents: read
+  contents: write
+  actions: write
+
+concurrency:
+  group: bandsintown-sync-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  audit:
+  sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          # La ejecución manual trabaja sobre la rama seleccionada.
+          # La programación cada seis horas trabaja sobre main.
+          ref: ${{ github.ref }}
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Comparar API con el histórico local
-        run: node scripts/audit-bandsintown.mjs
+
+      - name: Validar sintaxis del sincronizador
+        run: node --check scripts/sync-bandsintown.mjs
+
+      - name: Descargar, auditar y sincronizar eventos
+        run: node scripts/sync-bandsintown.mjs
         env:
           BANDSINTOWN_APP_ID: ${{ secrets.BANDSINTOWN_APP_ID }}
-      - name: Guardar informe y exportación
+
+      - name: Guardar informe y exportaciones
+        if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: bandsintown-audit
+          name: bandsintown-audit-${{ github.run_number }}
           path: |
             bandsintown-audit.json
-            bandsintown-events.csv
+            events-past.json
+            events-past.csv
+            events-upcoming.json
+            events-upcoming.csv
+          if-no-files-found: warn
           retention-days: 30
+
+      - name: Guardar el histórico validado
+        id: commit
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/events.json .github/bandsintown-api-state.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No hay cambios en el histórico."
+          else
+            git commit -m "chore: sync Bandsintown events"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publicar la web con el histórico validado
+        if: success() && steps.commit.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
