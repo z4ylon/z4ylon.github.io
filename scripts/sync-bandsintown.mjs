@@ -307,21 +307,41 @@ if (successful.length === 2) {
       .filter(event => String(event.date).slice(0, 10) >= today)
       .sort((a, b) => a.date.localeCompare(b.date));
 
-    const nextEvents = [...apiById.values()].map(event => ({ id: event.id, date: event.date }));
+    // El estado de la API se ordena de forma estable para evitar diferencias
+    // artificiales entre ejecuciones idénticas.
+    const nextEvents = [...apiById.values()]
+      .map(event => ({ id: event.id, date: event.date }))
+      .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+
+    const eventDataChanged =
+      JSON.stringify(past) !== JSON.stringify(localData.past) ||
+      JSON.stringify(upcoming) !== JSON.stringify(localData.upcoming);
+    const nextEventsData = {
+      // fetchedAt representa la última modificación real de los datos publicados,
+      // no la hora de cada auditoría.
+      fetchedAt: eventDataChanged ? now.toISOString() : (localData.fetchedAt ?? now.toISOString()),
+      upcoming,
+      past,
+    };
+
+    const apiSnapshotChanged =
+      JSON.stringify(nextEvents) !== JSON.stringify(state.events) ||
+      pastResult.events.length !== state.pastCount ||
+      upcomingResult.events.length !== state.upcomingCount;
+
     const nextState = {
       schemaVersion: 1,
       source: 'Bandsintown API date=past + date=upcoming',
-      lastSuccessfulAt: now.toISOString(),
+      // No generar commits cada seis horas solo por actualizar una marca temporal.
+      lastSuccessfulAt: apiSnapshotChanged
+        ? now.toISOString()
+        : (state.lastSuccessfulAt ?? now.toISOString()),
       pastCount: pastResult.events.length,
       upcomingCount: upcomingResult.events.length,
       events: nextEvents,
     };
 
-    await fs.writeFile(EVENTS_PATH, JSON.stringify({
-      fetchedAt: now.toISOString(),
-      upcoming,
-      past,
-    }, null, 2) + '\n');
+    await fs.writeFile(EVENTS_PATH, JSON.stringify(nextEventsData, null, 2) + '\n');
     await fs.writeFile(STATE_PATH, JSON.stringify(nextState, null, 2) + '\n');
 
     report.status = 'synced';
