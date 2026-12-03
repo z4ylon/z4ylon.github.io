@@ -208,6 +208,8 @@ report.failedQueryCount = results.length - successful.length;
 if (successful.length === 2) {
   const pastResult = results.find(result => result.date === 'past');
   const upcomingResult = results.find(result => result.date === 'upcoming');
+  report.apiPastCount = pastResult.events.length;
+  report.apiUpcomingCount = upcomingResult.events.length;
 
   // Solo usamos los recuentos iniciales durante el primer arranque.
   // Después, la comparación se hace por IDs y teniendo en cuenta la ventana móvil
@@ -348,7 +350,8 @@ if (process.env.GITHUB_STEP_SUMMARY) {
     '',
     '**Estado:** ' + (report.status === 'synced' ? 'Sincronización validada' : 'BLOQUEADA'),
     '- Consultas correctas: ' + report.successfulQueryCount + '/2',
-    '- Eventos recibidos: ' + (report.apiUniqueCount ?? 'no disponible'),
+    '- Eventos recibidos: ' + (report.apiUniqueCount ?? 'no disponible') +
+      ' (past: ' + (report.apiPastCount ?? '—') + ', upcoming: ' + (report.apiUpcomingCount ?? '—') + ')',
     '- Histórico local: ' + (report.localBaselineCount ?? 'no actualizado') + ' → ' + (report.finalLocalCount ?? 'sin cambios'),
     '- Eventos nuevos: ' + (report.addedCount ?? 0),
     '- Eventos modificados: ' + (report.changedCount ?? 0),
