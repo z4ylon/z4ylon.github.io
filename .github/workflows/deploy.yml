@@ -32,6 +32,9 @@ jobs:
         with:
             enablement: true
 
+      - name: Validar sintaxis de la sincronización Bandsintown
+        run: node --check scripts/sync-bandsintown.mjs
+
       - run: npm ci
 
       - run: npm run build
