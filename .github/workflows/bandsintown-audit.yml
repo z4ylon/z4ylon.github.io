@@ -27,6 +27,9 @@ jobs:
         with:
           node-version: 24
 
+      - name: Validar sintaxis del sincronizador
+        run: node --check scripts/sync-bandsintown.mjs
+
       - name: Descargar, auditar y sincronizar eventos
         run: node scripts/sync-bandsintown.mjs
         env:
