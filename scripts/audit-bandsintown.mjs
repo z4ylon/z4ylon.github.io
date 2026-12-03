@@ -24,7 +24,7 @@ function normalize(e) {
   };
 }
 
-async function fetchRange(date) {
+async function fetchEvents(date) {
   const url = new URL(API);
   url.searchParams.set('app_id', APP_ID);
   url.searchParams.set('date', date);
@@ -40,11 +40,42 @@ const ranges = [];
 for (let start = 2015; start <= year; start += 3) {
   ranges.push(`${start}-01-01,${Math.min(start + 2, year)}-12-31`);
 }
-const responses = await Promise.all([
-  fetchRange('upcoming'),
-  ...ranges.map(fetchRange),
-]);
-const apiEvents = [...new Map(responses.flat().map(e => [e.id, e])).values()];
+
+// Diagnóstico: consulta cada modalidad documentada de forma independiente.
+// Así sabremos si el recorte aparece en "all", "past", "upcoming" o en los rangos.
+const queryDates = ['all', 'past', 'upcoming', ...ranges];
+const settled = await Promise.allSettled(queryDates.map(fetchEvents));
+const queryResults = settled.map((result, index) => {
+  const date = queryDates[index];
+  if (result.status === 'rejected') {
+    return { date, ok: false, error: String(result.reason) };
+  }
+  const events = result.value;
+  const unique = [...new Map(events.map(e => [e.id, e])).values()];
+  const dates = unique.map(e => e.date).sort();
+  return {
+    date,
+    ok: true,
+    rawCount: events.length,
+    uniqueCount: unique.length,
+    duplicateCount: events.length - unique.length,
+    minDate: dates[0] ?? null,
+    maxDate: dates.at(-1) ?? null,
+    ids: unique.map(e => e.id),
+    events: unique,
+  };
+});
+
+const allResult = queryResults.find(result => result.date === 'all' && result.ok);
+const upcomingResult = queryResults.find(result => result.date === 'upcoming' && result.ok);
+const rangeResults = queryResults.filter(result => ranges.includes(result.date) && result.ok);
+const preferredEvents = allResult?.events
+  ?? [...new Map([
+    ...(upcomingResult?.events ?? []),
+    ...rangeResults.flatMap(result => result.events),
+  ].map(e => [e.id, e])).values()];
+const apiEvents = [...new Map(preferredEvents.map(e => [e.id, e])).values()];
+
 const localById = new Map(baseline.filter(e => e.id).map(e => [String(e.id), e]));
 const apiById = new Map(apiEvents.map(e => [e.id, e]));
 
@@ -55,7 +86,7 @@ const unchanged = [];
 for (const event of apiEvents) {
   const previous = localById.get(event.id);
   if (!previous) {
-    added.push({ status: event.city ? 'new' : 'new_tba', event });
+    added.push({ status: /tba/i.test(`${event.title} ${event.venue}`) ? 'new_tba_venue' : (!event.city ? 'new_without_city' : 'new'), event });
     continue;
   }
   const differences = comparable
@@ -69,14 +100,17 @@ const missing = baseline.filter(e => e.id && !apiById.has(String(e.id)));
 const report = {
   generatedAt: new Date().toISOString(),
   artistId: '15497266',
-  source: 'Bandsintown API',
+  source: 'Bandsintown for Artists API',
+  selectedQuery: allResult ? 'all' : 'upcoming + successful date ranges (fallback diagnostic)',
   baselineLocalCount: baseline.length,
   apiUniqueCount: apiEvents.length,
   addedCount: added.length,
   changedCount: changed.length,
   unchangedCount: unchanged.length,
   notReturnedCount: missing.length,
-  tbaCount: apiEvents.filter(e => !e.city).length,
+  tbaVenueCount: apiEvents.filter(e => /tba/i.test(`${e.title} ${e.venue}`)).length,
+  noCityCount: apiEvents.filter(e => !e.city).length,
+  queries: queryResults.map(({ events, ...summary }) => summary),
   added,
   changed,
   unchangedIds: unchanged.map(e => e.id),
@@ -88,16 +122,22 @@ await fs.writeFile('bandsintown-audit.json', JSON.stringify(report, null, 2) + '
 const csvFields = ['id','date','end','title','venue','city','region','country','url','status'];
 const csvCell = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
 const rows = apiEvents.map(e => [
-  e.id,e.date,e.end,e.title,e.venue,e.city,e.region,e.country,e.url,e.city ? 'located' : 'TBA'
+  e.id,e.date,e.end,e.title,e.venue,e.city,e.region,e.country,e.url,
+  /tba/i.test(`${e.title} ${e.venue}`) ? 'TBA venue' : (!e.city ? 'no city' : 'located')
 ]);
 const csv = [csvFields, ...rows].map(row => row.map(csvCell).join(',')).join('\n') + '\n';
 await fs.writeFile('bandsintown-events.csv', csv);
 console.log(JSON.stringify({
   baselineLocalCount: baseline.length,
+  selectedQuery: report.selectedQuery,
   apiUniqueCount: apiEvents.length,
+  queries: queryResults.map(({ date, ok, rawCount, uniqueCount, minDate, maxDate, error }) => ({
+    date, ok, rawCount, uniqueCount, minDate, maxDate, error,
+  })),
   added: added.length,
   changed: changed.length,
   unchanged: unchanged.length,
   notReturned: missing.length,
-  tba: report.tbaCount,
+  tbaVenueCount: report.tbaVenueCount,
+  noCityCount: report.noCityCount,
 }, null, 2));
