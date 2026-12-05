@@ -82,7 +82,7 @@ html {
 ::-webkit-scrollbar-thumb {
   border: 2px solid var(--bg);
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--brand-hi), var(--brand-900));
+  background: var(--brand-700);
 }
 
 ::-webkit-scrollbar-thumb:hover {
