@@ -1,0 +1,24 @@
+name: Pruebas de sincronización Bandsintown
+
+on:
+  push:
+    branches:
+      - test/bandsintown-sync-scenarios
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Ejecutar pruebas simuladas
+        run: npm test
+      - name: Validar sintaxis del sincronizador
+        run: node --check scripts/sync-bandsintown.mjs
