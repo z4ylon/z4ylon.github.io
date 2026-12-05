@@ -6,7 +6,7 @@ import SectionHeader from '@/components/SectionHeader.astro';
 import Icon from '@/components/Icon.astro';
 import PlaySessionButton from '@/components/react/PlaySessionButton';
 import SpotifyEmbed from '@/components/react/SpotifyEmbed';
-import { sessions, playlists, musicStyle, genres, socials } from '@/data/site';
+import { sessions, playlists, musicStyle, socials } from '@/data/site';
 import { img } from '@/lib/media';
 import { formatDuration, mixcloudPage } from '@/lib/player';
 import { longDate } from '@/lib/format';
@@ -182,7 +182,7 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     flex-wrap: wrap;
     gap: 0.4rem;
   }
-  .platform-follow {
+  :global(.platform-follow) {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 1rem;
@@ -192,7 +192,7 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     border-radius: var(--radius);
     background: linear-gradient(120deg, rgb(80 80 80 / 0.16), transparent 60%);
   }
-  .platform-follow__icon {
+  :global(.platform-follow__icon) {
     width: 48px;
     height: 48px;
     display: grid;
@@ -201,9 +201,9 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     background: #5000ff;
     color: white;
   }
-  .platform-follow__copy { display: grid; gap: 0.3rem; }
-  .platform-follow__copy h3,
-  .platform-follow__copy p { margin: 0; }
+  :global(.platform-follow__copy) { display: grid; gap: 0.3rem; }
+  :global(.platform-follow__copy h3),
+  :global(.platform-follow__copy p) { margin: 0; }
   .playlists {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -253,7 +253,7 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     .mix--feature {
       grid-template-columns: 1fr;
     }
-    .platform-follow {
+    :global(.platform-follow) {
       grid-template-columns: 1fr;
       justify-items: start;
     }
