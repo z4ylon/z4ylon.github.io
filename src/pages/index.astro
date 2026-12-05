@@ -12,7 +12,7 @@ import PlaySessionButton from '@/components/react/PlaySessionButton';
 import { site, genres, bio, highlights, residencies, sharedLineup, services, sessions, venues } from '@/data/site';
 import { getEvents, careerStats } from '@/lib/events';
 import { img, videoItem } from '@/lib/media';
-import { formatDuration } from '@/lib/player';
+import { formatDuration, mixcloudPage } from '@/lib/player';
 import { parts, privateInfo } from '@/lib/format';
 import logo from '@/assets/brand/logo-full.png';
 import heroPhoto from '@/assets/presskit/photo-2026.jpg';
@@ -220,7 +220,18 @@ const collage = [
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           referrerpolicy="strict-origin-when-cross-origin"
         ></iframe>
+        <div class="platform-follow platform-follow--spotify" data-reveal>
+          <span class="platform-follow__icon" aria-hidden="true"><Icon name="spotify" size={28} /></span>
+          <div class="platform-follow__copy">
+            <h3 class="h3">Sigue a Z4YLON en Spotify</h3>
+            <p class="muted">Descubre nuevas selecciones y guarda la playlist para tenerla siempre a mano.</p>
+          </div>
+          <a class="btn" href="https://open.spotify.com/playlist/36evEgDDe1JrvWjOXKD2CN" target="_blank" rel="noopener noreferrer">Abrir en Spotify <Icon name="arrowUpRight" size={16} /><span class="sr-only"> (nueva pestaña)</span></a>
+        </div>
       </article>
+      <div class="playlist-home__more">
+        <a class="link-arrow" href={u('/musica')}>Todas las sesiones y playlists <Icon name="arrowRight" /></a>
+      </div>
     </div>
   </section>
 
@@ -244,6 +255,14 @@ const collage = [
               <p class="feature-mix__hint">Sigue sonando mientras navegas por la web.</p>
               <a class="link-arrow" href={u('/musica')}>Todas las sesiones y playlists <Icon name="arrowRight" /></a>
             </div>
+          </div>
+          <div class="platform-follow platform-follow--mixcloud" data-reveal>
+            <span class="platform-follow__icon" aria-hidden="true"><Icon name="mixcloud" size={28} /></span>
+            <div class="platform-follow__copy">
+              <h3 class="h3">Sigue a Z4YLON en Mixcloud</h3>
+              <p class="muted">Escucha las sesiones completas y descubre nuevas mezclas.</p>
+            </div>
+            <a class="btn" href={mixcloudPage(latest.key)} target="_blank" rel="noopener noreferrer">Escuchar en Mixcloud <Icon name="arrowUpRight" size={16} /><span class="sr-only"> (nueva pestaña)</span></a>
           </div>
         </div>
       </article>
@@ -815,6 +834,39 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-items: start;
     gap: 1.1rem;
   }
+  .platform-follow {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: linear-gradient(120deg, rgb(0 206 200 / 0.07), transparent 60%);
+  }
+  .platform-follow__icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #1ed760;
+    color: #07140b;
+  }
+  .platform-follow--mixcloud {
+    grid-column: 1 / -1;
+    background: linear-gradient(120deg, rgb(80 80 80 / 0.16), transparent 60%);
+  }
+  .platform-follow--mixcloud .platform-follow__icon {
+    background: #5000ff;
+    color: white;
+  }
+  .platform-follow__copy {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .platform-follow__copy p { margin: 0; }
+  .playlist-home__more { margin-top: var(--space-m); }
   .feature-playlist__text {
     color: var(--text-2);
     max-width: 52ch;
@@ -835,6 +887,12 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .feature-playlist__embed {
       height: 352px;
+    }
+  }
+  @media (max-width: 860px) {
+    .platform-follow {
+      grid-template-columns: 1fr;
+      justify-items: start;
     }
   }
 
