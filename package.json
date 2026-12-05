@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "fetch:assets": "node scripts/fetch-assets.mjs",
-    "test": "node --test scripts/sync-bandsintown.test.mjs"
+    "test": "node --test scripts/sync-bandsintown.test.mjs scripts/watch-bandsintown-upcoming.test.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
