@@ -293,6 +293,7 @@ ol[role='list'] {
   border-radius: 999px;
   border: 1px solid transparent;
   background: var(--_bg);
+  background-clip: padding-box;
   color: var(--_fg);
   font-weight: 700;
   font-size: 0.95rem;
