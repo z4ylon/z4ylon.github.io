@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Icon from './Icon';
 import { STATE_EVENT, requestPlay, type PlayerState } from '@/lib/player';
 
-type Props = { sessionKey: string; title: string; variant?: 'primary' | 'ghost' | 'round'; label?: string };
+type Props = { sessionKey: string; title: string; variant?: 'primary' | 'ghost' | 'round' | 'show'; label?: string };
 
 export default function PlaySessionButton({ sessionKey, title, variant = 'primary', label = 'Escuchar' }: Props) {
   const [playing, setPlaying] = useState(false);
@@ -24,6 +24,21 @@ export default function PlaySessionButton({ sessionKey, title, variant = 'primar
         aria-pressed={playing}
       >
         <Icon name={playing ? 'volume' : 'play'} size={26} />
+      </button>
+    );
+  }
+
+  if (variant === 'show') {
+    return (
+      <button
+        type="button"
+        className="mix-show-button"
+        onClick={() => requestPlay(sessionKey)}
+        aria-pressed={playing}
+      >
+        <span>{playing ? 'Sonando' : label}</span>
+        <Icon name={playing ? 'volume' : 'play'} size={34} />
+        <span className="sr-only">: {title}</span>
       </button>
     );
   }

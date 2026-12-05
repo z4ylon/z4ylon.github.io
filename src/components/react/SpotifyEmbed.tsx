@@ -6,8 +6,6 @@ type Props = { id: string; title: string; edition: string; cover: { src: string;
 /** Carga el reproductor de Spotify solo cuando el usuario lo pide (sin cookies de terceros antes). */
 export default function SpotifyEmbed({ id, title, edition, cover }: Props) {
   const [load, setLoad] = useState(false);
-  const url = `https://open.spotify.com/playlist/${id}`;
-
   return (
     <article className="playlist">
       {load ? (
@@ -35,11 +33,6 @@ export default function SpotifyEmbed({ id, title, edition, cover }: Props) {
           <h3 className="playlist__title">{title}</h3>
           <p className="playlist__edition">{edition}</p>
         </div>
-        <a className="link-arrow" href={url} target="_blank" rel="noopener noreferrer">
-          Abrir en Spotify
-          <span className="sr-only"> (nueva pestaña)</span>
-          <Icon name="arrowUpRight" />
-        </a>
       </div>
     </article>
   );
