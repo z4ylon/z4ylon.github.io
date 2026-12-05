@@ -357,8 +357,11 @@ if (successful.length === 2) {
   const unchanged = [];
 
   for (const [id, remote] of apiById) {
-    const local = localById.get(id) ?? (reactivatedEvents.includes(id)
+    const archivedForRestore = reactivatedEvents.includes(id)
       ? (Array.isArray(state.retiredEvents) ? state.retiredEvents.find(item => String(item?.id) === id) : null)
+      : null;
+    const local = localById.get(id) ?? (archivedForRestore
+      ? (({ retiredAt: _retiredAt, retirementReason: _retirementReason, ...archivedData }) => archivedData)(archivedForRestore)
       : null);
     if (!local) {
       added.push(remote);
