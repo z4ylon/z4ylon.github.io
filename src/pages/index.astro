@@ -12,7 +12,7 @@ import PlaySessionButton from '@/components/react/PlaySessionButton';
 import { site, genres, bio, highlights, residencies, sharedLineup, services, sessions, venues } from '@/data/site';
 import { getEvents, careerStats } from '@/lib/events';
 import { img, videoItem } from '@/lib/media';
-import { formatDuration, mixcloudPage } from '@/lib/player';
+import { formatDuration } from '@/lib/player';
 import { parts, privateInfo } from '@/lib/format';
 import logo from '@/assets/brand/logo-full.png';
 import heroPhoto from '@/assets/presskit/photo-2026.jpg';
@@ -203,69 +203,52 @@ const collage = [
     </div>
   </section>
 
-  <!-- PLAYLIST SPOTIFY -->
-  <section class="section section--tight playlist-home" aria-label="Playlist de Spotify">
+  <!-- SESIONES Y PLAYLISTS -->
+  <section class="section section--tight music-home" aria-labelledby="music-home-title">
     <div class="container">
-      <article class="feature-playlist" data-reveal>
-        <div class="feature-playlist__body">
-          <p class="eyebrow">Selección musical</p>
-          <h2 class="h2">Z4YLON <span class="accent">EN SPOTIFY</span></h2>
-          <p class="feature-playlist__text">Descubre nuevos sonidos con una selecta lista de tracks enfocados a la escena bass de artistas internacionales.</p>
+      <div class="music-home__header" data-reveal>
+        <div class="music-home__heading">
+          <h2 class="music-home__title" id="music-home-title">Sesiones y Playlist</h2>
+          <p class="music-home__claim mono">ASÍ <span>LO ESCUCHAS</span></p>
         </div>
-        <iframe
-          class="feature-playlist__embed"
-          src="https://open.spotify.com/embed/playlist/36evEgDDe1JrvWjOXKD2CN?utm_source=generator&theme=0"
-          title="Playlist Z4YLON en Spotify"
-          loading="lazy"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          referrerpolicy="strict-origin-when-cross-origin"
-        ></iframe>
-        <div class="platform-follow platform-follow--spotify" data-reveal>
-          <span class="platform-follow__icon" aria-hidden="true"><Icon name="spotify" size={28} /></span>
-          <div class="platform-follow__copy">
-            <h3 class="h3">Sigue a Z4YLON en Spotify</h3>
-            <p class="muted">Descubre nuevas selecciones y guarda la playlist para tenerla siempre a mano.</p>
-          </div>
-          <a class="btn" href="https://open.spotify.com/playlist/36evEgDDe1JrvWjOXKD2CN" target="_blank" rel="noopener noreferrer">Abrir en Spotify <Icon name="arrowUpRight" size={16} /><span class="sr-only"> (nueva pestaña)</span></a>
-        </div>
-      </article>
-      <div class="playlist-home__more">
-        <a class="link-arrow" href={u('/musica')}>Todas las sesiones y playlists <Icon name="arrowRight" /></a>
+        <a class="btn" href={u('/musica')}>Descubrir más música <Icon name="arrowRight" size={17} /></a>
       </div>
-    </div>
-  </section>
 
-  <!-- SESIÓN DESTACADA -->
-  <section class="section section--tight" aria-labelledby="mix-title">
-    <div class="container">
-      <article class="feature-mix" data-reveal>
-        <div class="feature-mix__cover">
-          <Image src={coverAfro} alt={`Portada de la sesión ${latest.title}`} widths={[320, 520, 720]} sizes="(min-width: 900px) 360px, 80vw" />
-        </div>
-        <div class="feature-mix__body">
-          <p class="eyebrow">Nueva sesión · {latest.edition}</p>
-          <h2 class="h2" id="mix-title">{latest.title}</h2>
-          <ul role="list" class="feature-mix__tags">
-            {latest.tags.map((t) => <li class="chip">{t}</li>)}
-            <li class="chip"><Icon name="clock" size={14} /> {formatDuration(latest.seconds)}</li>
-          </ul>
-          <div class="feature-mix__actions">
-            <PlaySessionButton client:idle={{ timeout: 1500 }} sessionKey={latest.key} title={latest.title} variant="round" />
-            <div>
-              <p class="feature-mix__hint">Sigue sonando mientras navegas por la web.</p>
-              <a class="link-arrow" href={u('/musica')}>Todas las sesiones y playlists <Icon name="arrowRight" /></a>
+      <div class="music-home__cards">
+        <article class="feature-playlist" data-reveal>
+          <div class="feature-playlist__body">
+            <p class="eyebrow">Selección musical</p>
+            <h3 class="h2">Z4YLON <span class="accent">EN SPOTIFY</span></h3>
+            <p class="feature-playlist__text">Descubre nuevos sonidos con una selecta lista de tracks enfocados a la escena bass de artistas internacionales.</p>
+          </div>
+          <iframe
+            class="feature-playlist__embed"
+            src="https://open.spotify.com/embed/playlist/36evEgDDe1JrvWjOXKD2CN?utm_source=generator&theme=0"
+            title="Playlist Z4YLON en Spotify"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </article>
+
+        <article class="feature-mix" data-reveal>
+          <div class="feature-mix__cover">
+            <Image src={coverAfro} alt={`Portada de la sesión ${latest.title}`} widths={[320, 520, 720]} sizes="(min-width: 900px) 360px, 80vw" />
+          </div>
+          <div class="feature-mix__body">
+            <p class="eyebrow">Nueva sesión · {latest.edition}</p>
+            <h3 class="h2">{latest.title}</h3>
+            <ul role="list" class="feature-mix__tags">
+              {latest.tags.map((t) => <li class="chip">{t}</li>)}
+              <li class="chip"><Icon name="clock" size={14} /> {formatDuration(latest.seconds)}</li>
+            </ul>
+            <div class="feature-mix__actions">
+              <PlaySessionButton client:idle={{ timeout: 1500 }} sessionKey={latest.key} title={latest.title} variant="round" />
+              <p class="feature-mix__hint">Reproduce la sesión completa y sigue escuchando mientras navegas por la web.</p>
             </div>
           </div>
-          <div class="platform-follow platform-follow--mixcloud" data-reveal>
-            <span class="platform-follow__icon" aria-hidden="true"><Icon name="mixcloud" size={28} /></span>
-            <div class="platform-follow__copy">
-              <h3 class="h3">Sigue a Z4YLON en Mixcloud</h3>
-              <p class="muted">Escucha las sesiones completas y descubre nuevas mezclas.</p>
-            </div>
-            <a class="btn" href={mixcloudPage(latest.key)} target="_blank" rel="noopener noreferrer">Escuchar en Mixcloud <Icon name="arrowUpRight" size={16} /><span class="sr-only"> (nueva pestaña)</span></a>
-          </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -816,8 +799,44 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  /* PLAYLIST SPOTIFY */
-  .feature-playlist {
+  /* SESIONES Y PLAYLISTS */
+  .music-home__header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-l);
+    margin-bottom: var(--space-l);
+  }
+  .music-home__heading {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .music-home__title {
+    margin: 0;
+    color: var(--brand-hi);
+    font-family: Roboto, Arial, sans-serif;
+    font-size: var(--step-2);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .music-home__claim {
+    margin: 0;
+    color: var(--text);
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+  }
+  .music-home__claim span {
+    color: var(--brand-700);
+  }
+  .music-home__cards {
+    display: grid;
+    gap: var(--space-l);
+  }
+  .feature-playlist,
+  .feature-mix {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: var(--space-l);
@@ -829,47 +848,13 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
       radial-gradient(70% 90% at 0% 0%, rgb(40 160 160 / 0.14), transparent 60%),
       linear-gradient(180deg, var(--surface), var(--bg-2));
   }
-  .feature-playlist__body {
+  .feature-playlist__body,
+  .feature-mix__body {
     display: grid;
     justify-items: start;
     gap: 1.1rem;
+    min-width: 0;
   }
-  .feature-playlist .platform-follow {
-    grid-column: 1 / -1;
-  }
-  .platform-follow {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 1.25rem;
-    align-items: center;
-    padding: 1.1rem 1.25rem;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    background: linear-gradient(120deg, rgb(0 206 200 / 0.07), transparent 60%);
-  }
-  .platform-follow__icon {
-    width: 52px;
-    height: 52px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #1ed760;
-    color: #07140b;
-  }
-  .platform-follow--mixcloud {
-    grid-column: 1 / -1;
-    background: linear-gradient(120deg, rgb(80 80 80 / 0.16), transparent 60%);
-  }
-  .platform-follow--mixcloud .platform-follow__icon {
-    background: #5000ff;
-    color: white;
-  }
-  .platform-follow__copy {
-    display: grid;
-    gap: 0.35rem;
-  }
-  .platform-follow__copy p { margin: 0; }
-  .playlist-home__more { margin-top: var(--space-m); }
   .feature-playlist__text {
     color: var(--text-2);
     max-width: 52ch;
@@ -884,46 +869,17 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     overflow: hidden;
     background: var(--bg);
   }
-  @media (max-width: 760px) {
-    .feature-playlist {
-      grid-template-columns: 1fr;
-    }
-    .feature-playlist__embed {
-      height: 352px;
-    }
-  }
-  @media (max-width: 860px) {
-    .platform-follow {
-      grid-template-columns: 1fr;
-      justify-items: start;
-    }
-  }
-
-  /* SESIÓN */
-  .feature-mix {
-    display: grid;
-    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-    gap: var(--space-l);
-    align-items: center;
-    padding: clamp(1.25rem, 3vw, 2.5rem);
-    border-radius: var(--radius-l);
-    border: 1px solid var(--line);
-    background:
-      radial-gradient(70% 90% at 0% 0%, rgb(40 160 160 / 0.14), transparent 60%),
-      linear-gradient(180deg, var(--surface), var(--bg-2));
-  }
   .feature-mix__cover {
+    width: 100%;
+    max-width: 360px;
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow);
   }
   .feature-mix__cover :global(img) {
+    display: block;
     width: 100%;
     height: auto;
-  }
-  .feature-mix__body {
-    display: grid;
-    gap: 1.1rem;
   }
   .feature-mix__tags {
     display: flex;
@@ -933,21 +889,29 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
   .feature-mix__actions {
     display: flex;
     align-items: center;
-    gap: 1.75rem;
-    margin-top: 0.5rem;
-  }
-  .feature-mix__actions > div {
-    display: grid;
-    gap: 0.6rem;
-    justify-items: start;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
   }
   .feature-mix__hint {
-    font-size: 0.9rem;
+    max-width: 42ch;
+    margin: 0;
     color: var(--muted);
+    font-size: 0.9rem;
   }
   @media (max-width: 760px) {
+    .music-home__header {
+      align-items: start;
+      flex-direction: column;
+    }
+    .music-home__claim {
+      font-size: var(--step-2);
+    }
+    .feature-playlist,
     .feature-mix {
       grid-template-columns: 1fr;
+    }
+    .feature-playlist__embed {
+      height: 352px;
     }
     .feature-mix__cover {
       max-width: 320px;
