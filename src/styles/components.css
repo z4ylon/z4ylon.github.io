@@ -588,7 +588,7 @@
 /* ───────────── Footer ───────────── */
 .site-footer {
   position: relative;
-  padding-block: var(--space-2xl) 8rem;
+  padding-block: 0 8rem;
   background:
     radial-gradient(60% 50% at 50% 0%, rgb(212 18 74 / 0.12), transparent 70%),
     var(--bg);
@@ -600,7 +600,7 @@
   gap: 1.25rem;
   justify-items: start;
 
-  padding-block: 0;
+  padding-block: clamp(4rem, 8vw, 7rem);
   padding-inline: var(--space-m);
 
   margin-inline: calc(50% - 50vw);
@@ -649,11 +649,14 @@
   gap: 0.75rem;
   margin-top: 0.5rem;
 }
+.site-footer .divider {
+  margin: 0;
+}
 .site-footer__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
   gap: var(--space-l);
-  padding-block: var(--space-xl) var(--space-l);
+  padding-block: 0 var(--space-l);
 }
 
 .site-footer__brand {
