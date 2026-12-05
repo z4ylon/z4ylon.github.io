@@ -21,17 +21,23 @@
   letter-spacing: 0.08em;
   font-size: 0.85rem;
   color: var(--text-2);
+  border: 1px solid transparent;
   transition:
     background 0.25s,
-    color 0.25s;
+    color 0.25s,
+    border-color 0.25s;
 }
 .tab[aria-selected='true'] {
   background: var(--brand);
   color: var(--text);
 }
+.tab:not([aria-selected='true']) {
+  border-color: var(--text-2);
+}
 .tab:not([aria-selected='true']):hover {
-  background: var(--text-2);
+  background: transparent;
   color: #fff;
+  border-color: var(--text-2);
 }
 .count {
   font-family: var(--font-mono);
