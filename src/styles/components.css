@@ -221,6 +221,10 @@
   color: #fff;
   background: var(--brand);
   border-color: var(--brand);
+  box-shadow:
+    0 12px 34px -7px color-mix(in srgb, var(--brand-hi) 70%, transparent),
+    0 0 24px color-mix(in srgb, var(--brand-hi) 38%, transparent);
+  transform: scale(1.035);
 }
 
 @media (max-width: 480px) {
@@ -594,11 +598,11 @@
   gap: 1.25rem;
   justify-items: start;
 
-  padding-block: clamp(4rem, 8vw, 7rem);
+  padding-block: 0;
   padding-inline: var(--space-m);
 
   margin-inline: calc(50% - 50vw);
-  margin-bottom: var(--space-xl);
+  margin-bottom: 0;
 
   overflow: hidden;
   isolation: isolate;
