@@ -67,8 +67,8 @@ jobs:
           issue_number=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq '[.[] | select(.title == "[Bandsintown] Revisión de auditoría")][0].number // empty')
 
           if [ "$status" != "synced" ] || [ "$warning_count" -gt 0 ] || [ "$anomaly_count" -gt 0 ]; then
-            details=$(jq -r '((.anomalies // []) + (.warnings // [])) | if length == 0 then "La auditoría no pudo generar un informe completo." else map("- " + .) | join("\\n") end' bandsintown-audit.json)
-            body=$(printf 'La auditoría de Bandsintown requiere revisión.\n\n**Estado:** %s\n\n%s\n\n[Ver ejecución de GitHub Actions](https://github.com/%s/actions/runs/%s)\n\nEste aviso se actualizará mientras siga habiendo incidencias. Se cerrará automáticamente cuando una auditoría termine sin avisos ni anomalías.' "$status" "$details" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+            details=$(jq -r '((.anomalies // []) + (.warnings // [])) | if length == 0 then "La auditoría no pudo generar un informe completo." else map("- " + .) | join("\n") end' bandsintown-audit.json)
+            body=$(printf 'La auditoría de Bandsintown requiere revisión.\n\n**Estado:** %s\n\n%s\n\n[Ver historial de auditorías](https://github.com/%s/actions/workflows/bandsintown-audit.yml)\n\nEste aviso se actualizará cuando cambien las incidencias. Se cerrará automáticamente cuando una auditoría termine sin avisos ni anomalías.' "$status" "$details" "$GITHUB_REPOSITORY")
             if [ -n "$issue_number" ]; then
               old_body=$(gh issue view "$issue_number" --repo "$GITHUB_REPOSITORY" --json body --jq '.body')
               if [ "$old_body" != "$body" ]; then
@@ -84,7 +84,7 @@ jobs:
 
       - name: Guardar el histórico validado
         id: commit
-        if: steps.sync.outcome == 'success'
+        if: always() && steps.sync.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -105,7 +105,7 @@ jobs:
           fi
 
       - name: Publicar la web con el histórico validado
-        if: steps.sync.outcome == 'success' && steps.commit.outputs.content_changed == 'true' && github.ref == 'refs/heads/main'
+        if: always() && steps.sync.outcome == 'success' && steps.commit.outputs.content_changed == 'true' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run deploy.yml --ref main
