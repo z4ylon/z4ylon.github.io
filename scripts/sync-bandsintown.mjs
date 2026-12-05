@@ -54,7 +54,7 @@ function normalize(raw) {
     id: String(raw.id),
     date: String(raw.datetime),
     end: raw.ends_at ? String(raw.ends_at) : null,
-    title: String(raw.title || raw.venue?.name || '').trim(),
+    title: String(raw.title || '').trim(),
     venue: String(raw.venue?.name || '').trim(),
     city: String(raw.venue?.city || '').trim(),
     region: String(raw.venue?.region || '').trim(),
@@ -62,7 +62,7 @@ function normalize(raw) {
     description: String(raw.description || '').trim(),
     lineup: Array.isArray(raw.lineup) ? raw.lineup : [],
     url: raw.url ? String(raw.url).split('?')[0] : null,
-    soldOut: Array.isArray(raw.offers)
+    soldOut: Array.isArray(raw.offers) && raw.offers.length > 0
       ? raw.offers.some(offer => offer?.status === 'sold out')
       : undefined,
   };
@@ -241,11 +241,36 @@ if (successful.length === 2) {
   const activePrevious = referenceEvents.filter(event => String(event.date).slice(0, 10) >= cutoff);
   const missingActive = activePrevious.filter(event => !apiById.has(String(event.id)));
   const missingLimit = Math.max(2, Math.ceil(activePrevious.length * 0.35));
+  const previousMissing = Array.isArray(state.missingEvents) ? state.missingEvents : [];
+  const pendingMissing = new Map();
+
+  // Las ausencias recientes quedan registradas hasta que la API vuelva a devolverlas.
+  for (const event of previousMissing) {
+    const id = String(event?.id ?? '');
+    if (id && !apiById.has(id)) pendingMissing.set(id, {
+      ...event,
+      firstSeenAt: event.firstSeenAt ?? now.toISOString(),
+      lastSeenAt: now.toISOString(),
+    });
+  }
+  for (const event of missingActive) {
+    const id = String(event.id);
+    const previous = pendingMissing.get(id);
+    pendingMissing.set(id, {
+      id,
+      date: event.date,
+      title: event.title || event.venue || '',
+      firstSeenAt: previous?.firstSeenAt ?? now.toISOString(),
+      lastSeenAt: now.toISOString(),
+    });
+  }
+  const pendingMissingEvents = [...pendingMissing.values()]
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.id).localeCompare(String(b.id)));
 
   if (missingActive.length >= missingLimit && missingActive.length > 0) {
     addAnomaly('Han desaparecido de la API ' + missingActive.length + ' eventos todavía dentro de la ventana esperada (límite smart: ' + missingLimit + ').');
-  } else if (missingActive.length > 0) {
-    addWarning('La API ya no devuelve ' + missingActive.length + ' evento(s) recientes. Se conservarán en el histórico local.');
+  } else if (pendingMissingEvents.length > 0) {
+    addWarning('Hay ' + pendingMissingEvents.length + ' evento(s) recientes pendientes de revisión por ausencia en la API. Se conservarán hasta que Bandsintown vuelva a devolverlos.');
   }
 
   if (activePrevious.length > 0) {
@@ -260,6 +285,8 @@ if (successful.length === 2) {
   report.activePreviousCount = activePrevious.length;
   report.activeMissingCount = missingActive.length;
   report.activeMissingIds = missingActive.map(event => String(event.id));
+  report.pendingMissingCount = pendingMissingEvents.length;
+  report.pendingMissingIds = pendingMissingEvents.map(event => String(event.id));
 
   const localById = new Map(localEvents.filter(event => event?.id != null).map(event => [String(event.id), event]));
   const added = [];
@@ -273,6 +300,7 @@ if (successful.length === 2) {
       added.push(remote);
       mergedById.set(id, {
         ...remote,
+        title: remote.title || remote.venue || '',
         end: remote.end ?? null,
         lineup: remote.lineup ?? [],
         soldOut: remote.soldOut ?? false,
@@ -326,6 +354,7 @@ if (successful.length === 2) {
 
     const apiSnapshotChanged =
       JSON.stringify(nextEvents) !== JSON.stringify(state.events) ||
+      JSON.stringify(pendingMissingEvents) !== JSON.stringify(state.missingEvents ?? []) ||
       pastResult.events.length !== state.pastCount ||
       upcomingResult.events.length !== state.upcomingCount;
     const dataChanged = apiSnapshotChanged || eventDataChanged;
@@ -340,6 +369,7 @@ if (successful.length === 2) {
       pastCount: pastResult.events.length,
       upcomingCount: upcomingResult.events.length,
       events: nextEvents,
+      missingEvents: pendingMissingEvents,
     };
 
     await fs.writeFile(EVENTS_PATH, JSON.stringify(nextEventsData, null, 2) + '\n');
