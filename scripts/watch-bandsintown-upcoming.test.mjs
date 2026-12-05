@@ -59,7 +59,7 @@ async function runWatch({ localUpcoming = [], stateEvents, response }) {
       GITHUB_OUTPUT: output,
     },
   });
-  const report = JSON.parse(await fs.readFile(path.join(cwd, 'bandsintown-watch.json'), 'utf8'));
+  const report = await fs.readFile(path.join(cwd, 'bandsintown-watch.json'), 'utf8').then(JSON.parse).catch(() => null);
   const githubOutput = await fs.readFile(output, 'utf8').catch(() => '');
   return { result, report, githubOutput };
 }
