@@ -140,7 +140,7 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
   .mix--feature {
     grid-column: 1 / -1;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
+    align-items: start;
     gap: clamp(1.25rem, 4vw, 3.5rem);
     padding-bottom: var(--space-l);
     border-bottom: 1px solid var(--line);
@@ -201,27 +201,27 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
   .mix__details summary::-webkit-details-marker {
     display: none;
   }
-  .mix__details summary::after {
+  .mix__details summary::before {
     content: '+';
-    margin-left: 0.55rem;
+    margin-right: 0.55rem;
     color: var(--brand-hi);
     font-size: 1.1rem;
     line-height: 1;
   }
-  .mix__details[open] summary::after {
+  .mix__details[open] summary::before {
     content: '−';
   }
   .mix__details summary:hover,
   .mix__details[open] summary {
-    border-color: var(--brand-hi);
+    border-color: var(--line);
     color: #fff;
-    background: var(--surface);
+    background: transparent;
   }
   .mix__details-panel {
     display: grid;
     gap: 0.8rem;
   }
-  .mix-show-button {
+  :global(.mix-show-button) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -242,17 +242,17 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     text-align: left;
     transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
   }
-  .mix-show-button:hover {
+  :global(.mix-show-button:hover) {
     box-shadow: 0 12px 34px -7px color-mix(in srgb, var(--brand-hi) 70%, transparent), 0 0 24px color-mix(in srgb, var(--brand-hi) 38%, transparent);
     transform: scale(1.025);
   }
-  .mix-show-button svg {
+  :global(.mix-show-button svg) {
     width: 1.15em;
     height: 1.15em;
     flex: none;
   }
   @media (max-width: 480px) {
-    .mix-show-button {
+    :global(.mix-show-button) {
       width: 100%;
       justify-content: flex-start;
       font-size: clamp(1.65rem, 8vw, 2.3rem);
