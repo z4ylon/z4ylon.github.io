@@ -211,12 +211,30 @@ if (successful.length === 2) {
   report.apiPastCount = pastResult.events.length;
   report.apiUpcomingCount = upcomingResult.events.length;
 
-  // Solo usamos los recuentos iniciales durante el primer arranque.
-  // Después, la comparación se hace por IDs y teniendo en cuenta la ventana móvil
-  // de 365 días, para no confundir el envejecimiento natural con una caída técnica.
+  // Los recuentos iniciales solo se usan durante el primer arranque.
   if (state.events.length === 0) {
     checkCountAnomaly('past', state.pastCount, pastResult.events.length);
     checkCountAnomaly('upcoming', state.upcomingCount, upcomingResult.events.length);
+  } else {
+    // Una ausencia futura individual es válida y se retira automáticamente.
+    // Una caída masiva del conjunto upcoming puede ser un fallo de API:
+    // se bloquea para evitar archivar muchos eventos por una respuesta anómala.
+    const previousUpcoming = Number.isInteger(state.upcomingCount)
+      ? state.upcomingCount
+      : state.events.filter(event => String(event?.date || '').slice(0, 10) >= today).length;
+    const currentUpcoming = upcomingResult.events.length;
+    const upcomingDrop = previousUpcoming - currentUpcoming;
+    const minimumUpcomingDrop = Math.max(3, Math.ceil(previousUpcoming * 0.4));
+    if (
+      previousUpcoming > 0 &&
+      upcomingDrop >= minimumUpcomingDrop &&
+      upcomingDrop / previousUpcoming >= 0.5
+    ) {
+      addAnomaly(
+        'Caída anormal en upcoming: ' + previousUpcoming + ' → ' + currentUpcoming +
+        ' eventos (' + Math.round(upcomingDrop / previousUpcoming * 100) + ' %).',
+      );
+    }
   }
 
   const apiById = new Map();
