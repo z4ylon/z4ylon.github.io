@@ -185,7 +185,7 @@ const collage = [
           }
         </ol>
         <div class="residencies" data-reveal>
-          <h2 class="h2">RESIDENCIAS ANTERIORES</h2>
+          <h2 class="h2">RESIDENCIAS <span class="accent">ANTERIORES</span></h2>
           <ul role="list" class="residencies__list">
             {residencies.map((r) => (
               <li>
@@ -707,7 +707,7 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .residencies {
     display: grid;
-    gap: 0.85rem;
+    gap: var(--space-l);
     margin-top: var(--space-l);
   }
   .residencies__list {
