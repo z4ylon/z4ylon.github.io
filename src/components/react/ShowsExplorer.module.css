@@ -234,7 +234,7 @@
   padding: 0 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--line);
-  font-family: var(--font-mono);
+  font-family: inherit;
   font-size: 0.78rem;
   color: var(--text-2);
   transition:
