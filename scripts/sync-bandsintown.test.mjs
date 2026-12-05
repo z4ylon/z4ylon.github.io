@@ -381,3 +381,20 @@ test('preserva metadatos editoriales locales cuando la API actualiza los datos d
   assert.equal(updated.featured, true);
 });
 
+
+test('bloquea una caída masiva de próximos para evitar retirar eventos por una respuesta anómala', async () => {
+  const upcoming = Array.from({ length: 10 }, (_, index) =>
+    event('future-bulk-' + index, day(index + 2)),
+  );
+  const result = await runScenario({
+    localUpcoming: upcoming,
+    stateEvents: upcoming.map(item => ({ id: item.id, date: item.date })),
+    responses: emptyResponses,
+  });
+
+  assert.notEqual(result.result.status, 0);
+  assert.equal(result.report.status, 'blocked');
+  assert.match(result.report.anomalies.join(' '), /Caída anormal en upcoming/);
+  assert.deepEqual(result.eventsAfter.upcoming, upcoming);
+  assert.deepEqual(result.stateAfter.events, result.stateBefore.events);
+});
