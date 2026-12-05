@@ -281,9 +281,9 @@ ol[role='list'] {
 
 /* ───────────── Botones ───────────── */
 .btn {
-  --_bg: var(--brand);
+  --_bg: linear-gradient(135deg, var(--brand-hi), var(--brand-900));
   --_fg: #fff;
-  --_bd: var(--brand);
+  --_bd: var(--brand-hi);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -302,16 +302,18 @@ ol[role='list'] {
   white-space: nowrap;
   transition:
     transform 0.25s var(--ease-out),
-    background-color 0.25s,
+    background 0.25s,
     border-color 0.25s,
     box-shadow 0.25s;
 }
 .btn:hover {
-  box-shadow: 0 10px 30px -8px var(--brand-glow);
-  transform: translateY(-2px);
+  box-shadow:
+    0 12px 34px -7px color-mix(in srgb, var(--brand-hi) 70%, transparent),
+    0 0 24px color-mix(in srgb, var(--brand-hi) 38%, transparent);
+  transform: scale(1.035);
 }
 .btn:active {
-  transform: translateY(0);
+  transform: scale(0.99);
 }
 .btn--ghost {
   --_bg: transparent;
