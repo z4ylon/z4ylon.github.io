@@ -248,7 +248,7 @@ if (successful.length === 2) {
 
   // Solo los eventos pasados ausentes requieren aprobación manual. Los futuros
   // se retiran del calendario público tras dos consultas correctas y se archivan.
-  for ( (const event of previousMissing) {
+  for (const event of previousMissing) {
     const id = String(event?.id ?? '');
     if (id && !apiById.has(id)) {
       const knownDate = String(event.date ?? '');
@@ -303,7 +303,8 @@ if (successful.length === 2) {
     if (archived) {
       // Si el evento vuelve a publicarse en Bandsintown, recuperamos también
       // los metadatos locales y lo sacamos del archivo de retirados.
-      const restored = mergeEvent(archived, remote);
+      const { retiredAt: _retiredAt, retirementReason: _retirementReason, ...archivedData } = archived;
+      const restored = mergeEvent(archivedData, remote);
       apiById.set(id, restored);
       retiredEvents.delete(id);
       reactivatedEvents.push(id);
