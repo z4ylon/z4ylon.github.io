@@ -112,11 +112,14 @@ const collage = [
 
 <section class="section" id="intro" aria-labelledby="intro-title">
   <div class="container intro">
-    <div class="intro__text" data-reveal>
-      <p class="eyebrow">Esencia</p>
-      <h2 class="h2" id="intro-title">Shows que forman parte del <span class="accent">ocio nocturno</span></h2>
-      <p class="lead">{bio.lead}</p>
-      <p class="prose">{bio.paragraphs[0]} {bio.paragraphs[1]}</p>
+    <div class="intro__copy">
+      <div class="intro__text" data-reveal>
+        <p class="eyebrow">Esencia</p>
+        <h2 class="h2" id="intro-title">Shows que forman parte del <span class="accent">ocio nocturno</span></h2>
+        <p class="lead">{bio.lead}</p>
+        <p class="prose">{bio.paragraphs[0]} {bio.paragraphs[1]}</p>
+      </div>
+      <a class="link-arrow intro__link" href={u('/press-kit#esencia')}>Conoce su historia <Icon name="arrowRight" /></a>
     </div>
 
     <div class="stats" data-reveal style="--delay:120ms">
@@ -141,7 +144,6 @@ const collage = [
       </div>
     </div>
 
-    <a class="link-arrow intro__link" href={u('/press-kit#esencia')}>Conoce su historia <Icon name="arrowRight" /></a>
   </div>
 </section>
 
@@ -449,7 +451,19 @@ const collage = [
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: var(--space-xl);
-    align-items: start;
+    align-items: stretch;
+  }
+
+  .intro__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .intro__link {
+    margin-top: auto;
+    padding-top: var(--space-l);
   }
 
   .intro__text {
@@ -578,6 +592,10 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
   .stat__label {
     font-size: 0.65rem;
     line-height: 1.15;
+  }
+
+  .intro__copy {
+    display: contents;
   }
 
   .intro__link {
