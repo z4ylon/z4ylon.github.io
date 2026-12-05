@@ -221,8 +221,8 @@
 }
 .social-row a:hover {
   color: #fff;
-  background: var(--brand);
-  border-color: var(--brand);
+  background: linear-gradient(135deg, var(--brand-hi), var(--brand-900));
+  border-color: var(--brand-hi);
   box-shadow:
     0 12px 34px -7px color-mix(in srgb, var(--brand-hi) 70%, transparent),
     0 0 24px color-mix(in srgb, var(--brand-hi) 38%, transparent);
@@ -656,7 +656,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
   gap: var(--space-l);
-  padding-block: 0 var(--space-l);
+  padding-block: calc(var(--space-xl) / 2) var(--space-l);
 }
 
 .site-footer__brand {
@@ -746,8 +746,12 @@
 }
 .site-footer__socials a:hover {
   color: #fff;
-  background: var(--brand);
-  border-color: var(--brand);
+  background: linear-gradient(135deg, var(--brand-hi), var(--brand-900));
+  border-color: var(--brand-hi);
+  box-shadow:
+    0 12px 34px -7px color-mix(in srgb, var(--brand-hi) 70%, transparent),
+    0 0 24px color-mix(in srgb, var(--brand-hi) 38%, transparent);
+  transform: scale(1.035);
 }
 .site-footer__legal {
   display: flex;
