@@ -206,11 +206,8 @@ const collage = [
   <!-- SESIONES Y PLAYLISTS -->
   <section class="section section--tight music-home" aria-labelledby="music-home-title">
     <div class="container">
-      <div class="music-home__header" data-reveal>
-        <div class="music-home__heading">
-          <h2 class="music-home__title" id="music-home-title">Sesiones y Playlist</h2>
-          <p class="music-home__claim mono">ASÍ <span>LO ESCUCHAS</span></p>
-        </div>
+      <div class="music-home__header">
+        <SectionHeader eyebrow="Sesiones y Playlist" title="Así lo <span class='accent'>escuchas</span>" id="music-home-title" />
         <a class="btn" href={u('/musica')}>Descubrir más música <Icon name="arrowRight" size={17} /></a>
       </div>
 
@@ -807,29 +804,8 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-l);
     margin-bottom: var(--space-l);
   }
-  .music-home__heading {
-    display: grid;
-    gap: 0.55rem;
-  }
-  .music-home__title {
+  .music-home__header :global(.section-header) {
     margin: 0;
-    color: var(--brand-hi);
-    font-family: Roboto, Arial, sans-serif;
-    font-size: var(--step-2);
-    font-weight: 700;
-    line-height: 1.1;
-  }
-  .music-home__claim {
-    margin: 0;
-    color: var(--text);
-    font-size: var(--step-3);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.055em;
-    text-transform: uppercase;
-  }
-  .music-home__claim span {
-    color: var(--brand-700);
   }
   .music-home__cards {
     display: grid;
@@ -902,9 +878,6 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     .music-home__header {
       align-items: start;
       flex-direction: column;
-    }
-    .music-home__claim {
-      font-size: var(--step-2);
     }
     .feature-playlist,
     .feature-mix {
