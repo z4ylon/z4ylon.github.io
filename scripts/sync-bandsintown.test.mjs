@@ -34,7 +34,7 @@ function event(id, date, overrides = {}) {
   };
 }
 
-async function runScenario({ localPast = [], localUpcoming = [], stateEvents, responses }) {
+async function runScenario({ localPast = [], localUpcoming = [], stateEvents, retiredEvents = [], responses }) {
   const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'z4ylon-bandsintown-test-'));
   const originalEvents = {
     fetchedAt: '2026-01-01T00:00:00.000Z',
@@ -49,6 +49,7 @@ async function runScenario({ localPast = [], localUpcoming = [], stateEvents, re
     upcomingCount: localUpcoming.length,
     events: stateEvents,
     missingEvents: [],
+    retiredEvents,
   };
 
   await fs.mkdir(path.join(cwd, 'src', 'data'), { recursive: true });
@@ -118,6 +119,74 @@ test('conserva un evento local ausente en ambas respuestas de la API', async () 
   assert.equal(result.eventsAfter.past.length, 1);
   assert.equal(result.eventsAfter.past[0].id, local.id);
   assert.equal(result.report.pendingMissingCount, 1);
+});
+
+test('retira del calendario un único evento futuro ausente y conserva su ficha archivada', async () => {
+  const local = event('future-cancelled', day(2), {
+    editorial: { featured: true, notes: 'Conservar datos internos' },
+    media: [{ id: 'photo-1', type: 'photo' }],
+  });
+  const result = await runScenario({
+    localUpcoming: [local],
+    stateEvents: [{ id: local.id, date: local.date }],
+    responses: emptyResponses,
+  });
+
+  assert.equal(result.result.status, 0, result.result.stderr);
+  assert.equal(result.eventsAfter.upcoming.some(item => item.id === local.id), false);
+  assert.equal(result.eventsAfter.past.some(item => item.id === local.id), false);
+  assert.equal(result.stateAfter.retiredEvents.length, 1);
+  assert.equal(result.stateAfter.retiredEvents[0].id, local.id);
+  assert.deepEqual(result.stateAfter.retiredEvents[0].editorial, local.editorial);
+  assert.deepEqual(result.stateAfter.retiredEvents[0].media, local.media);
+  assert.equal(result.report.retiredFutureCount, 1);
+  assert.equal(result.report.status, 'synced');
+});
+
+test('si un evento futuro retirado vuelve a Bandsintown, se reactiva y recupera sus metadatos', async () => {
+  const archived = event('future-restored', day(3), {
+    editorial: { featured: true },
+    retiredAt: '2026-12-01T10:00:00.000Z',
+    retirementReason: 'missing_from_bandsintown',
+  });
+  const remote = {
+    id: archived.id,
+    datetime: archived.date,
+    title: 'Evento reactivado',
+    venue: { name: archived.venue, city: archived.city, region: archived.region, country: archived.country },
+    lineup: ['Z4YLON'],
+  };
+  const result = await runScenario({
+    stateEvents: [],
+    retiredEvents: [archived],
+    responses: { past: response([]), upcoming: response([remote]) },
+  });
+
+  assert.equal(result.result.status, 0, result.result.stderr);
+  assert.equal(result.eventsAfter.upcoming.length, 1);
+  assert.equal(result.eventsAfter.upcoming[0].id, archived.id);
+  assert.equal(result.eventsAfter.upcoming[0].title, 'Evento reactivado');
+  assert.deepEqual(result.eventsAfter.upcoming[0].editorial, archived.editorial);
+  assert.equal('retiredAt' in result.eventsAfter.upcoming[0], false);
+  assert.equal(result.stateAfter.retiredEvents.length, 0);
+  assert.equal(result.report.reactivatedCount, 1);
+});
+
+test('un fallo de consulta impide retirar un evento futuro', async () => {
+  const local = event('future-api-error', day(2));
+  const result = await runScenario({
+    localUpcoming: [local],
+    stateEvents: [{ id: local.id, date: local.date }],
+    responses: {
+      past: { status: 503, body: { error: 'service unavailable' } },
+      upcoming: response([]),
+    },
+  });
+
+  assert.notEqual(result.result.status, 0);
+  assert.equal(result.report.status, 'blocked');
+  assert.deepEqual(result.eventsAfter, result.eventsBefore);
+  assert.deepEqual(result.stateAfter, result.stateBefore);
 });
 
 test('conserva los eventos no devueltos ante una respuesta parcial', async () => {
