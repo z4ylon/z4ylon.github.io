@@ -5,7 +5,7 @@
   display: inline-flex;
   gap: 0.25rem;
   padding: 0.3rem;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--brand-hi);
   border-radius: 999px;
   margin-bottom: var(--space-l);
 }
@@ -15,6 +15,7 @@
   gap: 0.6rem;
   min-height: 44px;
   padding: 0 1.3rem;
+  border: 1px solid transparent;
   border-radius: 999px;
   font-weight: 700;
   text-transform: uppercase;
@@ -22,19 +23,21 @@
   font-size: 0.85rem;
   color: var(--text-2);
   transition:
-    background 0.25s,
+    border-color 0.25s,
     color 0.25s;
 }
 .tab[aria-selected='true'] {
-  background: var(--brand);
-  color: #fff;
+  border-color: var(--brand-hi);
+  background: transparent;
+  color: var(--brand-hi);
 }
 .count {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
-  background: rgb(127 127 127 / 0.2);
+  color: var(--brand-hi);
+  background: transparent;
 }
 
 .list {
@@ -223,21 +226,21 @@
   color: var(--text-2);
   transition:
     border-color 0.2s,
-    background 0.2s,
     color 0.2s;
 }
 .year:hover {
-  border-color: var(--text-2);
+  border-color: var(--brand-hi);
+  color: var(--brand-hi);
 }
 .year[aria-pressed='true'] {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #fff;
+  background: transparent;
+  border-color: var(--brand-hi);
+  color: var(--brand-hi);
 }
 .resultCount {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--muted);
+  color: var(--brand-hi);
   margin-bottom: var(--space-m);
 }
 .yearGroup + .yearGroup {
