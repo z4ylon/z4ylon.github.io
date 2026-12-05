@@ -240,8 +240,15 @@ if (successful.length === 2) {
   const referenceSource = state.events.length > 0 ? 'previous-api-snapshot' : 'current-local-history';
   const activePrevious = referenceEvents.filter(event => String(event.date).slice(0, 10) >= cutoff);
   const missingActive = activePrevious.filter(event => !apiById.has(String(event.id)));
-  const missingFuture = missingActive.filter(event => String(event.date).slice(0, 10) >= today);
-  const missingPast = missingActive.filter(event => String(event.date).slice(0, 10) < today);
+  // La ventana de 365 días solo limita la revisión de eventos pasados.
+  // Cualquier evento futuro, aunque sea de dentro de más de un año, debe
+  // desaparecer del calendario si ya no está en ninguna de las dos consultas.
+  const missingFuture = referenceEvents.filter(event =>
+    String(event.date).slice(0, 10) >= today && !apiById.has(String(event.id)),
+  );
+  const missingPast = activePrevious.filter(event =>
+    String(event.date).slice(0, 10) < today && !apiById.has(String(event.id)),
+  );
   const missingLimit = Math.max(2, Math.ceil(activePrevious.length * 0.35));
   const previousMissing = Array.isArray(state.missingEvents) ? state.missingEvents : [];
   const pendingMissing = new Map();
