@@ -263,3 +263,52 @@ test('rechaza una respuesta que no sea una lista', async () => {
   assert.equal(result.report.status, 'blocked');
   assert.deepEqual(result.eventsAfter, result.eventsBefore);
 });
+
+test('preserva metadatos editoriales locales cuando la API actualiza los datos del evento', async () => {
+  const local = event('event-editorial-1', day(-1), {
+    editorial: {
+      category: 'festival',
+      tags: ['macrofiesta', 'open-format'],
+      featured: true,
+      notes: 'Crónica pendiente de redactar',
+    },
+    media: [
+      { id: 'media-001', type: 'photo', role: 'gallery', order: 1 },
+      { id: 'media-002', type: 'video', role: 'highlight', order: 2 },
+    ],
+    galleryOrder: 3,
+    featured: true,
+  });
+  const result = await runScenario({
+    localPast: [local],
+    stateEvents: [{ id: local.id, date: local.date }],
+    responses: {
+      past: response([{
+        id: local.id,
+        datetime: day(-1),
+        title: 'Título actualizado por Bandsintown',
+        description: 'Descripción actualizada por Bandsintown',
+        venue: {
+          name: 'Nuevo recinto',
+          city: 'Madrid',
+          region: 'Comunidad de Madrid',
+          country: 'Spain',
+        },
+        lineup: ['Z4YLON'],
+      }]),
+      upcoming: response([]),
+    },
+  });
+
+  assert.equal(result.result.status, 0, result.result.stderr);
+  const updated = result.eventsAfter.past.find(item => item.id === local.id);
+  assert.ok(updated, 'el evento debe seguir en el histórico');
+  assert.equal(updated.title, 'Título actualizado por Bandsintown');
+  assert.equal(updated.venue, 'Nuevo recinto');
+  assert.equal(updated.city, 'Madrid');
+  assert.deepEqual(updated.editorial, local.editorial);
+  assert.deepEqual(updated.media, local.media);
+  assert.equal(updated.galleryOrder, 3);
+  assert.equal(updated.featured, true);
+});
+
