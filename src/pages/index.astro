@@ -92,6 +92,22 @@ const collage = [
 
   <Marquee items={genres} />
 
+  <!-- SHOWS -->
+  <section class="section section--tight shows-home" aria-labelledby="shows-title">
+    <div class="container">
+      <div class="split-header">
+        <SectionHeader eyebrow="Agenda" title="Próximos <span class='accent'>shows</span>" id="shows-title" />
+        <a class="link-arrow" href={u('/shows')}>Archivo: {events.past.length} shows desde 2015 <Icon name="arrowRight" /></a>
+      </div>
+      <ShowsExplorer client:idle={{ timeout: 1500 }} variant="compact" upcoming={events.upcoming} past={[]} bandsintownUrl={site.bandsintown} />
+      <div class="shows-home__cta" data-reveal>
+        <p><strong>Contrata a Z4YLON</strong> y haz que tu evento quede marcado en la memoria de tus invitados.</p>
+        <a class="btn btn--light" href={u('/contacto?servicio=show')}>Contratar show</a>
+      </div>
+    </div>
+  </section>
+
+
   <!-- INTRO + STATS -->
 
 <section class="section" id="intro" aria-labelledby="intro-title">
@@ -129,21 +145,6 @@ const collage = [
   </div>
 </section>
 
-
-  <!-- SHOWS -->
-  <section class="section section--tight shows-home" aria-labelledby="shows-title">
-    <div class="container">
-      <div class="split-header">
-        <SectionHeader eyebrow="Agenda" title="Próximos <span class='accent'>shows</span>" id="shows-title" />
-        <a class="link-arrow" href={u('/shows')}>Archivo: {events.past.length} shows desde 2015 <Icon name="arrowRight" /></a>
-      </div>
-      <ShowsExplorer client:idle={{ timeout: 1500 }} variant="compact" upcoming={events.upcoming} past={[]} bandsintownUrl={site.bandsintown} />
-      <div class="shows-home__cta" data-reveal>
-        <p><strong>Contrata a Z4YLON</strong> y haz que tu evento quede marcado en la memoria de tus invitados.</p>
-        <a class="btn btn--light" href={u('/contacto?servicio=show')}>Contratar show</a>
-      </div>
-    </div>
-  </section>
 
   <!-- ASÍ LO VIVIMOS -->
   <section class="section live" aria-labelledby="live-title">
