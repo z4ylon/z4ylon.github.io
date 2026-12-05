@@ -221,7 +221,7 @@ if (successful.length === 2) {
     // se bloquea para evitar archivar muchos eventos por una respuesta anómala.
     const previousUpcoming = Number.isInteger(state.upcomingCount)
       ? state.upcomingCount
-      : referenceEvents.filter(event => String(event.date).slice(0, 10) >= today).length;
+      : state.events.filter(event => String(event?.date || '').slice(0, 10) >= today).length;
     const currentUpcoming = upcomingResult.events.length;
     const upcomingDrop = previousUpcoming - currentUpcoming;
     const minimumUpcomingDrop = Math.max(3, Math.ceil(previousUpcoming * 0.4));
