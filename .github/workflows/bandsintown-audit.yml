@@ -3,30 +3,135 @@ name: Auditoría Bandsintown
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 7 1 * *'
+    - cron: '0 */6 * * *'
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: bandsintown-sync-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  audit:
+  sync:
+    permissions:
+      contents: write
+    outputs:
+      content_changed: ${{ steps.commit.outputs.content_changed }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          # La ejecución manual trabaja sobre la rama seleccionada.
+          # La programación cada seis horas trabaja sobre main.
+          ref: ${{ github.ref }}
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Comparar API con el histórico local
-        run: node scripts/audit-bandsintown.mjs
+
+      - name: Ejecutar pruebas aisladas del sincronizador
+        run: npm test
+
+      - name: Validar sintaxis del sincronizador
+        run: node --check scripts/sync-bandsintown.mjs
+
+      - name: Descargar, auditar y sincronizar eventos
+        id: sync
+        run: node scripts/sync-bandsintown.mjs
         env:
           BANDSINTOWN_APP_ID: ${{ secrets.BANDSINTOWN_APP_ID }}
-      - name: Guardar informe y exportación
+
+      - name: Guardar informe y exportaciones
+        if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: bandsintown-audit
+          name: bandsintown-audit-${{ github.run_number }}
           path: |
             bandsintown-audit.json
-            bandsintown-events.csv
+            events-past.json
+            events-past.csv
+            events-upcoming.json
+            events-upcoming.csv
+          if-no-files-found: warn
           retention-days: 30
+
+      - name: Guardar el histórico validado
+        id: commit
+        if: always() && steps.sync.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/events.json .github/bandsintown-api-state.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "content_changed=false" >> "$GITHUB_OUTPUT"
+            echo "No hay cambios en el histórico."
+          else
+            if git diff --cached --quiet -- src/data/events.json; then
+              echo "content_changed=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "content_changed=true" >> "$GITHUB_OUTPUT"
+            fi
+            git commit -m "chore: sync Bandsintown events"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  notify:
+    if: always() && github.ref == 'refs/heads/main'
+    needs: sync
+    permissions:
+      actions: read
+      issues: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar informe de auditoría
+        if: always()
+        uses: actions/download-artifact@v5
+        continue-on-error: true
+        with:
+          name: bandsintown-audit-${{ github.run_number }}
+          path: .
+
+      - name: Notificar incidencias en GitHub
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f bandsintown-audit.json ]; then
+            echo "No hay informe de auditoría para notificar."
+            exit 0
+          fi
+
+          status=$(jq -r '.status // "unknown"' bandsintown-audit.json)
+          warning_count=$(jq '.warnings | length' bandsintown-audit.json)
+          anomaly_count=$(jq '.anomalies | length' bandsintown-audit.json)
+          issue_number=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq '[.[] | select(.title == "[Bandsintown] Revisión de auditoría")][0].number // empty')
+
+          if [ "$status" != "synced" ] || [ "$warning_count" -gt 0 ] || [ "$anomaly_count" -gt 0 ]; then
+            details=$(jq -r '((.anomalies // []) + (.warnings // [])) | if length == 0 then "La auditoría no pudo generar un informe completo." else map("- " + .) | join("\n") end' bandsintown-audit.json)
+            body=$(printf 'La auditoría de Bandsintown requiere revisión.\n\n**Estado:** %s\n\n%s\n\n[Ver historial de auditorías](https://github.com/%s/actions/workflows/bandsintown-audit.yml)\n\nEste aviso se actualizará cuando cambien las incidencias. Se cerrará automáticamente cuando una auditoría termine sin avisos ni anomalías.' "$status" "$details" "$GITHUB_REPOSITORY")
+            if [ -n "$issue_number" ]; then
+              old_body=$(gh issue view "$issue_number" --repo "$GITHUB_REPOSITORY" --json body --jq '.body')
+              if [ "$old_body" != "$body" ]; then
+                gh issue edit "$issue_number" --repo "$GITHUB_REPOSITORY" --body "$body"
+                gh issue comment "$issue_number" --repo "$GITHUB_REPOSITORY" --body "La auditoría ha actualizado las incidencias. Revisa el informe: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+              fi
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "[Bandsintown] Revisión de auditoría" --body "$body" --assignee z4ylon
+            fi
+          elif [ -n "$issue_number" ]; then
+            gh issue close "$issue_number" --repo "$GITHUB_REPOSITORY" --comment "La auditoría vuelve a estar limpia. No quedan avisos ni anomalías."
+          fi
+
+  dispatch-deploy:
+    if: needs.sync.result == 'success' && needs.sync.outputs.content_changed == 'true' && github.ref == 'refs/heads/main'
+    needs: sync
+    permissions:
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Solicitar publicación de GitHub Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main

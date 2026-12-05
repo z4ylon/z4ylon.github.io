@@ -17,10 +17,7 @@ export type ShowEvent = {
 
 export type EventsData = { upcoming: ShowEvent[]; past: ShowEvent[]; fetchedAt: string };
 
-const API = 'https://rest.bandsintown.com/artists/id_15497266/events';
-const APP_ID = import.meta.env.BANDSINTOWN_APP_ID?.trim();
-
-// Convierte la respuesta cruda de Bandsintown al formato de la web.
+// Convierte una respuesta cruda de Bandsintown al formato utilizado por la web.
 export function normalizeEvent(e: any): ShowEvent {
   return {
     id: String(e.id),
@@ -38,84 +35,35 @@ export function normalizeEvent(e: any): ShowEvent {
   };
 }
 
-function parseEventList(data: unknown): ShowEvent[] {
-  if (!Array.isArray(data)) throw new Error('Respuesta de eventos no válida');
-
-  return data
-    .filter((e: any) => e && e.id != null && typeof e.datetime === 'string' && !Number.isNaN(Date.parse(e.datetime)))
-    .map(normalizeEvent);
-}
-
-async function fetchEvents(date: string): Promise<ShowEvent[]> {
-  if (!APP_ID) throw new Error('Falta el secreto BANDSINTOWN_APP_ID');
-
-  const url = `${API}?app_id=${encodeURIComponent(APP_ID)}&date=${encodeURIComponent(date)}`;
-  const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
-  if (!response.ok) throw new Error(`Bandsintown HTTP ${response.status} (${date})`);
-
-  return parseEventList(await response.json());
-}
-
-function uniqueById(events: ShowEvent[]): ShowEvent[] {
-  return [...new Map(events.filter((e) => e.id).map((e) => [e.id, e])).values()];
-}
-
 /**
- * Recupera el histórico por bloques de tres años y lo combina con el respaldo local.
- * Así una respuesta parcial de Bandsintown nunca elimina actuaciones ya archivadas.
+ * La web utiliza exclusivamente el histórico local validado.
+ * La API se consulta en el workflow de sincronización, que actualiza events.json
+ * solo después de superar las comprobaciones de seguridad.
  */
-let cache: Promise<EventsData> | undefined;
-
 export function getEvents(): Promise<EventsData> {
   const fallbackData = fallback as EventsData;
-  const now = new Date();
-  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(now);
-  const localEvents = [...(fallbackData.upcoming ?? []), ...(fallbackData.past ?? [])];
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' }).format(new Date());
+  const byId = new Map<string, ShowEvent>();
+  const withoutId: ShowEvent[] = [];
 
-  const fallbackPast = localEvents.filter((e) => e.date.slice(0, 10) < today);
-  const fallbackUpcoming = localEvents.filter((e) => e.date.slice(0, 10) >= today);
-
-  if (!APP_ID) {
-    return Promise.resolve({
-      upcoming: fallbackUpcoming.sort((a, b) => a.date.localeCompare(b.date)),
-      past: fallbackPast.sort((a, b) => b.date.localeCompare(a.date)),
-      fetchedAt: fallbackData.fetchedAt,
-    });
+  for (const event of [...(fallbackData.past ?? []), ...(fallbackData.upcoming ?? [])]) {
+    if (event.id) byId.set(String(event.id), event);
+    else withoutId.push(event);
   }
 
-  const currentYear = Number(today.slice(0, 4));
-  const ranges: string[] = [];
-  for (let start = 2015; start <= currentYear; start += 3) {
-    const end = Math.min(start + 2, currentYear);
-    ranges.push(`${start}-01-01,${end}-12-31`);
-  }
+  const all = [...byId.values(), ...withoutId];
+  const past = all
+    .filter(event => event.date.slice(0, 10) < today)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const upcoming = all
+    .filter(event => event.date.slice(0, 10) >= today)
+    .sort((a, b) => a.date.localeCompare(b.date));
 
-  cache ??= (async () => {
-    const [upcomingResult, ...pastResults] = await Promise.allSettled([
-      fetchEvents('upcoming'),
-      ...ranges.map(fetchEvents),
-    ]);
-
-    const apiPast = pastResults.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
-    const apiFullyWorked = upcomingResult.status === 'fulfilled' && pastResults.every((result) => result.status === 'fulfilled');
-
-    const past = uniqueById([...fallbackPast, ...apiPast])
-      .filter((e) => e.date.slice(0, 10) < today)
-      .sort((a, b) => b.date.localeCompare(a.date));
-
-    const upcoming =
-      upcomingResult.status === 'fulfilled'
-        ? uniqueById(upcomingResult.value).filter((e) => e.date.slice(0, 10) >= today)
-        : uniqueById(fallbackUpcoming).sort((a, b) => a.date.localeCompare(b.date));
-
-    return {
-      upcoming: upcoming.sort((a, b) => a.date.localeCompare(b.date)),
-      past,
-      fetchedAt: apiFullyWorked ? now.toISOString() : fallbackData.fetchedAt,
-    };
-  })();
-
-  return cache;
+  return Promise.resolve({
+    upcoming,
+    past,
+    fetchedAt: fallbackData.fetchedAt,
+  });
 }
 
 /** Los eventos privados se muestran sin datos personales, igual que en Bandsintown. */
