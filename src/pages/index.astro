@@ -203,6 +203,25 @@ const collage = [
     </div>
   </section>
 
+  <!-- PLAYLIST SPOTIFY -->
+  <section class="section section--tight playlist-home" aria-label="Playlist de Spotify">
+    <div class="container">
+      <article class="feature-playlist" data-reveal>
+        <div class="feature-playlist__icon" aria-hidden="true">
+          <Icon name="spotify" size={56} />
+        </div>
+        <div class="feature-playlist__body">
+          <p class="eyebrow">Selección musical</p>
+          <h2 class="h2">Z4YLON <span class="accent">EN SPOTIFY</span></h2>
+          <p class="feature-playlist__text">Descubre la playlist y escucha la selección musical de Z4YLON.</p>
+          <a class="btn" href="https://open.spotify.com/playlist/36evEgDDe1JrvWjOXKD2CN" target="_blank" rel="noopener noreferrer">
+            <Icon name="spotify" size={18} /> Escuchar playlist en Spotify <Icon name="arrowUpRight" size={16} />
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- SESIÓN DESTACADA -->
   <section class="section section--tight" aria-labelledby="mix-title">
     <div class="container">
@@ -773,6 +792,51 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     .hitos__aud {
       grid-column: 2;
       text-align: left;
+    }
+  }
+
+  /* PLAYLIST SPOTIFY */
+  .feature-playlist {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: var(--space-l);
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: var(--radius-l);
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(70% 90% at 0% 0%, rgb(40 160 160 / 0.14), transparent 60%),
+      linear-gradient(180deg, var(--surface), var(--bg-2));
+  }
+  .feature-playlist__icon {
+    display: grid;
+    place-items: center;
+    min-height: 180px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .feature-playlist__body {
+    display: grid;
+    justify-items: start;
+    gap: 1.1rem;
+  }
+  .feature-playlist__text {
+    color: var(--text-2);
+    max-width: 52ch;
+  }
+  .feature-playlist .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  @media (max-width: 760px) {
+    .feature-playlist {
+      grid-template-columns: 1fr;
+    }
+    .feature-playlist__icon {
+      min-height: 120px;
     }
   }
 
