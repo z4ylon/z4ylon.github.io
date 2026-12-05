@@ -236,6 +236,8 @@
   border: 1px solid var(--line);
   font-family: inherit;
   font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
   color: var(--text-2);
   transition:
     border-color 0.2s,
