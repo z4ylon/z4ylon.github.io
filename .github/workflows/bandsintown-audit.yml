@@ -105,7 +105,7 @@ jobs:
           fi
 
       - name: Publicar la web con el histórico validado
-        if: always() && steps.sync.outcome == 'success' && steps.commit.outputs.content_changed == 'true' && github.ref == 'refs/heads/main'
+        if: always() && steps.sync.outcome == 'success' && steps.commit.outcome == 'success' && steps.commit.outputs.content_changed == 'true' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run deploy.yml --ref main
