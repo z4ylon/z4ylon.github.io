@@ -240,19 +240,25 @@ if (successful.length === 2) {
   const referenceSource = state.events.length > 0 ? 'previous-api-snapshot' : 'current-local-history';
   const activePrevious = referenceEvents.filter(event => String(event.date).slice(0, 10) >= cutoff);
   const missingActive = activePrevious.filter(event => !apiById.has(String(event.id)));
+  const missingFuture = missingActive.filter(event => String(event.date).slice(0, 10) >= today);
+  const missingPast = missingActive.filter(event => String(event.date).slice(0, 10) < today);
   const missingLimit = Math.max(2, Math.ceil(activePrevious.length * 0.35));
   const previousMissing = Array.isArray(state.missingEvents) ? state.missingEvents : [];
   const pendingMissing = new Map();
 
-  // Las ausencias recientes quedan registradas hasta que la API vuelva a devolverlas.
-  for (const event of previousMissing) {
+  // Solo los eventos pasados ausentes requieren aprobación manual. Los futuros
+  // se retiran del calendario público tras dos consultas correctas y se archivan.
+  for ( (const event of previousMissing) {
     const id = String(event?.id ?? '');
-    if (id && !apiById.has(id)) pendingMissing.set(id, {
-      ...event,
-      firstSeenAt: event.firstSeenAt ?? now.toISOString(),
-    });
+    if (id && !apiById.has(id)) {
+      const knownDate = String(event.date ?? '');
+      if (knownDate && knownDate.slice(0, 10) < today) pendingMissing.set(id, {
+        ...event,
+        firstSeenAt: event.firstSeenAt ?? now.toISOString(),
+      });
+    }
   }
-  for (const event of missingActive) {
+  for (const event of missingPast) {
     const id = String(event.id);
     const previous = pendingMissing.get(id);
     pendingMissing.set(id, {
@@ -265,10 +271,49 @@ if (successful.length === 2) {
   const pendingMissingEvents = [...pendingMissing.values()]
     .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.id).localeCompare(String(b.id)));
 
-  if (missingActive.length >= missingLimit && missingActive.length > 0) {
-    addAnomaly('Han desaparecido de la API ' + missingActive.length + ' eventos todavía dentro de la ventana esperada (límite smart: ' + missingLimit + ').');
+  // Las ausencias de eventos futuros son cancelaciones/retiros confirmados por
+  // la ausencia simultánea en las dos consultas válidas de Bandsintown.
+  const retiredEvents = new Map(
+    (Array.isArray(state.retiredEvents) ? state.retiredEvents : [])
+      .filter(item => item?.id != null)
+      .map(item => [String(item.id), item]),
+  );
+  const localForRetirement = new Map(localEvents.filter(event => event?.id != null).map(event => [String(event.id), event]));
+  const retiredNow = [];
+  for (const event of missingFuture) {
+    const id = String(event.id);
+    const previous = retiredEvents.get(id);
+    const archivedEvent = localForRetirement.get(id) ?? {
+      id,
+      date: event.date,
+      title: event.title || '',
+    };
+    retiredEvents.set(id, {
+      ...archivedEvent,
+      id,
+      retiredAt: previous?.retiredAt ?? now.toISOString(),
+      retirementReason: 'missing_from_bandsintown',
+    });
+    retiredNow.push(id);
+  }
+
+  const reactivatedEvents = [];
+  for (const [id, remote] of apiById) {
+    const archived = retiredEvents.get(id);
+    if (archived) {
+      // Si el evento vuelve a publicarse en Bandsintown, recuperamos también
+      // los metadatos locales y lo sacamos del archivo de retirados.
+      const restored = mergeEvent(archived, remote);
+      apiById.set(id, restored);
+      retiredEvents.delete(id);
+      reactivatedEvents.push(id);
+    }
+  }
+
+  if (missingPast.length >= missingLimit && missingPast.length > 0) {
+    addAnomaly('Han desaparecido de la API ' + missingPast.length + ' eventos pasados dentro de la ventana esperada (límite smart: ' + missingLimit + ').');
   } else if (pendingMissingEvents.length > 0) {
-    addWarning('Hay ' + pendingMissingEvents.length + ' evento(s) recientes pendientes de revisión por ausencia en la API. Se conservarán hasta que Bandsintown vuelva a devolverlos.');
+    addWarning('Hay ' + pendingMissingEvents.length + ' evento(s) pasados pendientes de aprobación manual por ausencia en la API. Se conservarán en el histórico.');
   }
 
   if (activePrevious.length > 0) {
@@ -283,17 +328,31 @@ if (successful.length === 2) {
   report.activePreviousCount = activePrevious.length;
   report.activeMissingCount = missingActive.length;
   report.activeMissingIds = missingActive.map(event => String(event.id));
+  report.missingFutureCount = missingFuture.length;
+  report.missingFutureIds = missingFuture.map(event => String(event.id));
+  report.missingPastCount = missingPast.length;
+  report.missingPastIds = missingPast.map(event => String(event.id));
+  report.retiredFutureCount = retiredNow.length;
+  report.retiredFutureIds = retiredNow;
+  report.reactivatedCount = reactivatedEvents.length;
+  report.reactivatedIds = reactivatedEvents;
   report.pendingMissingCount = pendingMissingEvents.length;
   report.pendingMissingIds = pendingMissingEvents.map(event => String(event.id));
 
   const localById = new Map(localEvents.filter(event => event?.id != null).map(event => [String(event.id), event]));
+  // Los futuros ausentes salen del calendario, pero su ficha completa queda
+  // preservada en retiredEvents para auditoría y posible reactivación.
+  for (const id of retiredNow) mergedById.delete(id);
+  for (const event of missingFuture) mergedById.delete(String(event.id));
   const added = [];
   const changed = [];
   const unchanged = [];
   const mergedById = new Map(localById);
 
   for (const [id, remote] of apiById) {
-    const local = localById.get(id);
+    const local = localById.get(id) ?? (reactivatedEvents.includes(id)
+      ? (Array.isArray(state.retiredEvents) ? state.retiredEvents.find(item => String(item?.id) === id) : null)
+      : null);
     if (!local) {
       added.push(remote);
       mergedById.set(id, {
@@ -368,6 +427,8 @@ if (successful.length === 2) {
       upcomingCount: upcomingResult.events.length,
       events: nextEvents,
       missingEvents: pendingMissingEvents,
+      retiredEvents: [...retiredEvents.values()]
+        .sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.id).localeCompare(String(b.id))),
     };
 
     await fs.writeFile(EVENTS_PATH, JSON.stringify(nextEventsData, null, 2) + '\n');
@@ -388,7 +449,7 @@ else report.status = 'synced';
 if (report.status === 'blocked') {
   report.note = 'Sin cambios en events.json ni en el estado de auditoría. El histórico local permanece intacto.';
 } else {
-  report.note = 'Sincronización validada. Los eventos ausentes en la API se han conservado; no se elimina ningún registro local.';
+  report.note = 'Sincronización validada. Los eventos futuros ausentes se retiran del calendario y se archivan; los eventos pasados ausentes se conservan para aprobación manual.';
 }
 
 await writeReport();
@@ -405,6 +466,8 @@ if (process.env.GITHUB_STEP_SUMMARY) {
     '- Eventos nuevos: ' + (report.addedCount ?? 0),
     '- Eventos modificados: ' + (report.changedCount ?? 0),
     '- Eventos locales no devueltos por la API: ' + (report.notReturnedCount ?? 'no disponible'),
+    '- Futuros retirados automáticamente: ' + (report.retiredFutureCount ?? 0),
+    '- Pasados pendientes de aprobación: ' + (report.missingPastCount ?? 0),
     '- No devueltos dentro de la ventana reciente: ' + (report.notReturnedWithinWindowCount ?? 'no disponible'),
     '',
     report.note ?? '',
