@@ -250,7 +250,6 @@ if (successful.length === 2) {
     if (id && !apiById.has(id)) pendingMissing.set(id, {
       ...event,
       firstSeenAt: event.firstSeenAt ?? now.toISOString(),
-      lastSeenAt: now.toISOString(),
     });
   }
   for (const event of missingActive) {
@@ -261,7 +260,6 @@ if (successful.length === 2) {
       date: event.date,
       title: event.title || event.venue || '',
       firstSeenAt: previous?.firstSeenAt ?? now.toISOString(),
-      lastSeenAt: now.toISOString(),
     });
   }
   const pendingMissingEvents = [...pendingMissing.values()]
