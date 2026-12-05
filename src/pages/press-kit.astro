@@ -154,20 +154,21 @@ const trajectoryStats = careerStats(eventsData);
           <ul role="list" class="tag-cloud">{brands.map((b) => <li class="chip">{b}</li>)}</ul>
         </div>
       </div>
-      <section class="section section--tight style" id="estilo" aria-labelledby="estilo-title">
-        <div class="style__grid">
-          <div data-reveal>
-            <p class="eyebrow">Estilo</p>
-            <h2 class="h2" id="estilo-title">DJ Open Format</h2>
-          </div>
-          <div class="prose" data-reveal style="--delay:100ms">
-            {musicStyle.slice(1).map((p) => <p>{p}</p>)}
-            <ul role="list" class="style__genres" aria-label="Géneros habituales">
-              {genres.map((g) => <li class="chip">{g}</li>)}
-            </ul>
-          </div>
-        </div>
-      </section>
+    </div>
+  </section>
+
+  <section class="section section--tight style" id="estilo" aria-labelledby="estilo-title">
+    <div class="container style__grid">
+      <div data-reveal>
+        <p class="eyebrow">Estilo</p>
+        <h2 class="h2" id="estilo-title">DJ Open Format</h2>
+      </div>
+      <div class="prose" data-reveal style="--delay:100ms">
+        {musicStyle.slice(1).map((p) => <p>{p}</p>)}
+        <ul role="list" class="style__genres" aria-label="Géneros habituales">
+          {genres.map((g) => <li class="chip">{g}</li>)}
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -433,7 +434,6 @@ const trajectoryStats = careerStats(eventsData);
     gap: var(--space-l);
     padding-block: var(--space-l);
     border-block: 1px solid var(--line);
-    margin-top: var(--space-xl);
   }
   .style__genres {
     display: flex;
