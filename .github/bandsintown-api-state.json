@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "Bandsintown API date=past + date=upcoming",
-  "lastSuccessfulAt": "2026-12-05T18:49:38.939Z",
+  "lastSuccessfulAt": "2026-12-05T18:56:03.162Z",
   "pastCount": 12,
   "upcomingCount": 5,
   "events": [
