@@ -28,9 +28,11 @@
     border-color 0.25s;
 }
 .tab[aria-selected='true'] {
-  background: linear-gradient(135deg, var(--brand-hi), var(--brand-900));
+  background:
+    linear-gradient(135deg, var(--brand-hi), var(--brand-900)) padding-box,
+    linear-gradient(135deg, var(--brand-hi), var(--brand-900)) border-box;
   color: var(--text);
-  border-color: transparent;
+  border: 1px solid transparent;
 }
 .tab:not([aria-selected='true']) {
   border-color: var(--line);
@@ -244,8 +246,10 @@
   border-color: var(--text-2);
 }
 .year[aria-pressed='true'] {
-  background: linear-gradient(135deg, var(--brand-hi), var(--brand-900));
-  border-color: transparent;
+  background:
+    linear-gradient(135deg, var(--brand-hi), var(--brand-900)) padding-box,
+    linear-gradient(135deg, var(--brand-hi), var(--brand-900)) border-box;
+  border: 1px solid transparent;
   color: #fff;
 }
 .resultCount {
