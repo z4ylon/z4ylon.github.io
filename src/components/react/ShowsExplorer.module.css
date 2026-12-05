@@ -26,8 +26,8 @@
     color 0.25s;
 }
 .tab[aria-selected='true'] {
-  background: var(--text);
-  color: var(--bg);
+  background: var(--brand);
+  color: #fff;
 }
 .count {
   font-family: var(--font-mono);
@@ -247,8 +247,8 @@
   font-size: var(--step-3);
   font-weight: 900;
   font-variation-settings: 'wdth' 62;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--line-strong);
+  color: var(--brand);
+  -webkit-text-stroke: 0;
   margin-bottom: 0.25rem;
 }
 .empty {
