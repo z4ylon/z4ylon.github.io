@@ -27,7 +27,11 @@
 }
 .tab[aria-selected='true'] {
   background: var(--brand);
-  color: #fff;
+  color: var(--text);
+}
+.tab:not([aria-selected='true']):hover {
+  background: var(--brand);
+  color: var(--text);
 }
 .count {
   font-family: var(--font-mono);
@@ -35,6 +39,9 @@
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
   background: rgb(127 127 127 / 0.2);
+}
+.tab[aria-selected='true'] .count {
+  background: var(--bg);
 }
 
 .list {
@@ -105,8 +112,8 @@
   text-transform: uppercase;
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
-  background: var(--brand-900);
-  color: #ffd3de;
+  background: var(--brand);
+  color: var(--text);
 }
 .place {
   display: flex;
@@ -237,17 +244,22 @@
 .resultCount {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--brand);
+  color: var(--brand-hi);
   margin-bottom: var(--space-m);
 }
 .yearGroup + .yearGroup {
   margin-top: var(--space-l);
 }
 .yearTitle {
+  display: inline-block;
   font-size: var(--step-3);
   font-weight: 900;
   font-variation-settings: 'wdth' 62;
-  color: var(--brand);
+  color: var(--brand-900);
+  background: transparent;
+  border: 1px solid var(--brand-900);
+  border-radius: var(--radius-s);
+  padding: 0.1rem 0.45rem;
   -webkit-text-stroke: 0;
   margin-bottom: 0.25rem;
 }
