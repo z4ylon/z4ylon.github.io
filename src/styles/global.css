@@ -291,7 +291,7 @@ ol[role='list'] {
   min-height: 48px;
   padding: 0.8em 1.5em;
   border-radius: 999px;
-  border: 1px solid var(--_bd);
+  border: 1px solid transparent;
   background: var(--_bg);
   color: var(--_fg);
   font-weight: 700;
@@ -319,6 +319,7 @@ ol[role='list'] {
   --_bg: transparent;
   --_fg: var(--text);
   --_bd: var(--line-strong);
+  border-color: var(--_bd);
 }
 .btn--ghost:hover {
   --_bd: var(--text);
