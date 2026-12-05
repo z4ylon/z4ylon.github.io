@@ -1,6 +1,14 @@
 name: Auditoría Bandsintown
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/sync-bandsintown.mjs'
+      - 'scripts/sync-bandsintown.test.mjs'
+      - 'scripts/test-support/mock-bandsintown-fetch.mjs'
+      - '.github/workflows/bandsintown-audit.yml'
   workflow_dispatch:
   schedule:
     - cron: '0 */6 * * *'
