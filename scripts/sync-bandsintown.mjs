@@ -341,14 +341,13 @@ if (successful.length === 2) {
   report.pendingMissingIds = pendingMissingEvents.map(event => String(event.id));
 
   const localById = new Map(localEvents.filter(event => event?.id != null).map(event => [String(event.id), event]));
+  const mergedById = new Map(localById);
   // Los futuros ausentes salen del calendario, pero su ficha completa queda
   // preservada en retiredEvents para auditoría y posible reactivación.
-  for (const id of retiredNow) mergedById.delete(id);
   for (const event of missingFuture) mergedById.delete(String(event.id));
   const added = [];
   const changed = [];
   const unchanged = [];
-  const mergedById = new Map(localById);
 
   for (const [id, remote] of apiById) {
     const local = localById.get(id) ?? (reactivatedEvents.includes(id)
