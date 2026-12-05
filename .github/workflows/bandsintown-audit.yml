@@ -29,6 +29,9 @@ jobs:
         with:
           node-version: 24
 
+      - name: Ejecutar pruebas aisladas del sincronizador
+        run: npm test
+
       - name: Validar sintaxis del sincronizador
         run: node --check scripts/sync-bandsintown.mjs
 
@@ -78,6 +81,7 @@ jobs:
     if: always() && github.ref == 'refs/heads/main'
     needs: sync
     permissions:
+      actions: read
       issues: write
     runs-on: ubuntu-latest
     steps:
