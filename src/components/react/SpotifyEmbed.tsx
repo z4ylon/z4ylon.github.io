@@ -41,14 +41,6 @@ export default function SpotifyEmbed({ id, title, edition, cover }: Props) {
           <Icon name="arrowUpRight" />
         </a>
       </div>
-      <div className="platform-follow platform-follow--spotify">
-        <span className="platform-follow__icon" aria-hidden="true"><Icon name="spotify" size={24} /></span>
-        <div className="platform-follow__copy">
-          <h3 className="h3">Sigue a Z4YLON en Spotify</h3>
-          <p className="muted">Guarda esta playlist y descubre nuevas selecciones musicales.</p>
-        </div>
-        <a className="btn btn--sm" href={url} target="_blank" rel="noopener noreferrer">Seguir <Icon name="arrowUpRight" size={15} /><span className="sr-only"> (nueva pestaña)</span></a>
-      </div>
     </article>
   );
 }
