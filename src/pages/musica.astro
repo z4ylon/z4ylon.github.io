@@ -8,7 +8,7 @@ import PlaySessionButton from '@/components/react/PlaySessionButton';
 import SpotifyEmbed from '@/components/react/SpotifyEmbed';
 import { sessions, playlists, musicStyle, socials } from '@/data/site';
 import { img } from '@/lib/media';
-import { formatDuration, mixcloudPage } from '@/lib/player';
+import { formatDuration } from '@/lib/player';
 import { longDate } from '@/lib/format';
 
 const covers = { afro: 'music/mc-afro-2026.jpg', techbass: 'music/mc-techbass-2023.jpg', zoewie: 'music/mc-zoewie-2018.jpg' } as const;
@@ -41,25 +41,50 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
         {
           sessions.map((s, i) => (
             <li class:list={['mix', i === 0 && 'mix--feature']} data-reveal style={`--delay:${i * 80}ms`}>
-              <div class="mix__cover">
-                <Image src={img(covers[s.cover])} alt={`Portada de ${s.title}`} widths={[320, 520, 800]} sizes={i === 0 ? '(min-width: 900px) 40vw, 90vw' : '(min-width: 900px) 25vw, 90vw'} />
-                <div class="mix__play">
-                  <PlaySessionButton client:idle={{ timeout: 1500 }} sessionKey={s.key} title={s.title} variant="round" />
+              {i === 0 ? (
+                <div class="mix__cover mix__cover--video">
+                  <video class="mix__video" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de la sesión Afro House & Melodic Techno">
+                    <source src="https://video.wixstatic.com/video/c7a391_952bc1c87cac4774a5e99b6e0a38b57a/1080p/mp4/file.mp4" type="video/mp4" />
+                  </video>
                 </div>
-              </div>
+              ) : (
+                <div class="mix__cover">
+                  <Image src={img(covers[s.cover])} alt={`Portada de ${s.title}`} widths={[320, 520, 800]} sizes="(min-width: 900px) 25vw, 90vw" />
+                  <div class="mix__play">
+                    <PlaySessionButton client:idle={{ timeout: 1500 }} sessionKey={s.key} title={s.title} variant="round" />
+                  </div>
+                </div>
+              )}
               <div class="mix__body">
                 <p class="eyebrow">{s.edition}</p>
                 <h3 class="mix__title">{s.title}</h3>
-                <p class="mix__meta">
-                  <span><Icon name="calendar" size={15} /> <time datetime={s.date}>{longDate(s.date)}</time></span>
-                  <span><Icon name="clock" size={15} /> {formatDuration(s.seconds)}</span>
-                </p>
-                <ul role="list" class="mix__tags" aria-label="Estilos">
-                  {s.tags.map((t) => <li class="chip">{t}</li>)}
-                </ul>
-                <a class="link-arrow" href={mixcloudPage(s.key)} target="_blank" rel="noopener noreferrer">
-                  Abrir en Mixcloud<span class="sr-only"> (nueva pestaña)</span> <Icon name="arrowUpRight" />
-                </a>
+                {i === 0 && (
+                  <PlaySessionButton client:idle={{ timeout: 1500 }} sessionKey={s.key} title={s.title} variant="show" label="Comenzar show" />
+                )}
+                {i === 0 ? (
+                  <details class="mix__details">
+                    <summary>Info</summary>
+                    <div class="mix__details-panel">
+                      <p class="mix__meta">
+                        <span><Icon name="calendar" size={15} /> <time datetime={s.date}>{longDate(s.date)}</time></span>
+                        <span><Icon name="clock" size={15} /> {formatDuration(s.seconds)}</span>
+                      </p>
+                      <ul role="list" class="mix__tags" aria-label="Estilos">
+                        {s.tags.map((t) => <li class="chip">{t}</li>)}
+                      </ul>
+                    </div>
+                  </details>
+                ) : (
+                  <>
+                    <p class="mix__meta">
+                      <span><Icon name="calendar" size={15} /> <time datetime={s.date}>{longDate(s.date)}</time></span>
+                      <span><Icon name="clock" size={15} /> {formatDuration(s.seconds)}</span>
+                    </p>
+                    <ul role="list" class="mix__tags" aria-label="Estilos">
+                      {s.tags.map((t) => <li class="chip">{t}</li>)}
+                    </ul>
+                  </>
+                )}
               </div>
             </li>
           ))
@@ -134,6 +159,16 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     object-fit: cover;
     transition: transform 0.8s var(--ease-out);
   }
+  .mix__cover--video {
+    aspect-ratio: 1;
+    background: var(--surface);
+  }
+  .mix__video {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
   .mix:hover .mix__cover :global(img) {
     transform: scale(1.04);
   }
@@ -141,6 +176,87 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     position: absolute;
     left: 1.25rem;
     bottom: 1.25rem;
+  }
+  .mix__details {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .mix__details summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--text-2);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .mix__details summary::-webkit-details-marker {
+    display: none;
+  }
+  .mix__details summary::after {
+    content: '+';
+    margin-left: 0.55rem;
+    color: var(--brand-hi);
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+  .mix__details[open] summary::after {
+    content: '−';
+  }
+  .mix__details summary:hover,
+  .mix__details[open] summary {
+    border-color: var(--brand-hi);
+    color: #fff;
+    background: var(--surface);
+  }
+  .mix__details-panel {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .mix-show-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75em;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 64px;
+    padding: 0.65em 1.1em;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--brand-hi), var(--brand-900));
+    color: #fff;
+    font-size: var(--step-3);
+    font-weight: 900;
+    font-variation-settings: 'wdth' 66;
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-align: left;
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+  }
+  .mix-show-button:hover {
+    box-shadow: 0 12px 34px -7px color-mix(in srgb, var(--brand-hi) 70%, transparent), 0 0 24px color-mix(in srgb, var(--brand-hi) 38%, transparent);
+    transform: scale(1.025);
+  }
+  .mix-show-button svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+  }
+  @media (max-width: 480px) {
+    .mix-show-button {
+      width: 100%;
+      justify-content: flex-start;
+      font-size: clamp(1.65rem, 8vw, 2.3rem);
+    }
   }
   .mix__body {
     display: grid;
