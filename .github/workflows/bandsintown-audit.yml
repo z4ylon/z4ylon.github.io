@@ -28,6 +28,9 @@ jobs:
         with:
           node-version: 24
 
+      - name: Ejecutar pruebas aisladas del sincronizador
+        run: npm test
+
       - name: Validar sintaxis del sincronizador
         run: node --check scripts/sync-bandsintown.mjs
 
