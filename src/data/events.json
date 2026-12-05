@@ -2,22 +2,6 @@
   "fetchedAt": "2026-12-05T16:46:23.683Z",
   "upcoming": [
     {
-      "id": "109245977",
-      "date": "2026-12-31T00:30:00",
-      "end": "2026-12-31T01:00:00",
-      "title": "TEST (TBA, Spain)",
-      "venue": "TEST (TBA, Spain)",
-      "city": "Córdoba",
-      "region": "",
-      "country": "Spain",
-      "description": "",
-      "lineup": [
-        "Z4YLON"
-      ],
-      "url": "https://www.bandsintown.com/e/109245977",
-      "soldOut": false
-    },
-    {
       "id": "109193959",
       "date": "2027-04-24T09:00:00",
       "end": "2027-04-24T22:30:00",
