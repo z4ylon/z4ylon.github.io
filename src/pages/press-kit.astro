@@ -6,7 +6,7 @@ import PageHero from '@/components/PageHero.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import Icon from '@/components/Icon.astro';
 import MediaGallery from '@/components/react/MediaGallery';
-import { site, bio, highlights, residencies, equipment, rider, brandGuidelines, brands, flyerCaptions } from '@/data/site';
+import { site, bio, highlights, residencies, equipment, rider, brandGuidelines, brands, flyerCaptions, musicStyle, genres } from '@/data/site';
 import { getEvents, careerStats } from '@/lib/events';
 import { img, imageItem } from '@/lib/media';
 
@@ -60,6 +60,7 @@ const trajectoryStats = careerStats(eventsData);
     sections={[
       { href: '#esencia', label: 'Esencia' },
       { href: '#hitos', label: 'Hitos' },
+      { href: '#estilo', label: 'Estilo' },
       { href: '#dossier', label: 'Dossier' },
       { href: '#media', label: 'Fotos' },
       { href: '#flyers', label: 'Flyers' },
@@ -153,6 +154,20 @@ const trajectoryStats = careerStats(eventsData);
           <ul role="list" class="tag-cloud">{brands.map((b) => <li class="chip">{b}</li>)}</ul>
         </div>
       </div>
+      <section class="section section--tight style" id="estilo" aria-labelledby="estilo-title">
+        <div class="style__grid">
+          <div data-reveal>
+            <p class="eyebrow">Estilo</p>
+            <h2 class="h2" id="estilo-title">DJ Open Format</h2>
+          </div>
+          <div class="prose" data-reveal style="--delay:100ms">
+            {musicStyle.slice(1).map((p) => <p>{p}</p>)}
+            <ul role="list" class="style__genres" aria-label="Géneros habituales">
+              {genres.map((g) => <li class="chip">{g}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -412,6 +427,20 @@ const trajectoryStats = careerStats(eventsData);
     line-height: 1.1;
   }
 }
+  .style__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-l);
+    padding-block: var(--space-l);
+    border-block: 1px solid var(--line);
+    margin-top: var(--space-xl);
+  }
+  .style__genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding-top: 0.5rem;
+  }
   .hitos-cols {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -617,6 +646,7 @@ const trajectoryStats = careerStats(eventsData);
   @media (max-width: 860px) {
     .bio,
     .hitos-cols,
+    .style__grid,
     .gear,
     .rider,
     .marca {
