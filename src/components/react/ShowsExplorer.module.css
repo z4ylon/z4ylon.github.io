@@ -30,8 +30,8 @@
   color: var(--text);
 }
 .tab:not([aria-selected='true']):hover {
-  background: var(--brand);
-  color: var(--text);
+  background: var(--text-2);
+  color: #fff;
 }
 .count {
   font-family: var(--font-mono);
@@ -41,7 +41,7 @@
   background: rgb(127 127 127 / 0.2);
 }
 .tab[aria-selected='true'] .count {
-  background: var(--bg);
+  background: linear-gradient(135deg, var(--brand-900), var(--brand-hi));
 }
 
 .list {
@@ -255,12 +255,11 @@
   font-size: var(--step-3);
   font-weight: 900;
   font-variation-settings: 'wdth' 62;
-  color: var(--brand-900);
-  background: transparent;
-  border: 1px solid var(--brand-900);
-  border-radius: var(--radius-s);
-  padding: 0.1rem 0.45rem;
-  -webkit-text-stroke: 0;
+  color: transparent;
+  background: none;
+  border: 0;
+  padding: 0;
+  -webkit-text-stroke: 1px var(--brand-hi);
   margin-bottom: 0.25rem;
 }
 .empty {
