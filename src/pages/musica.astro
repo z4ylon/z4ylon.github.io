@@ -60,26 +60,19 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
                 <a class="link-arrow" href={mixcloudPage(s.key)} target="_blank" rel="noopener noreferrer">
                   Abrir en Mixcloud<span class="sr-only"> (nueva pestaña)</span> <Icon name="arrowUpRight" />
                 </a>
+                <div class="platform-follow platform-follow--mixcloud" data-reveal>
+                  <span class="platform-follow__icon" aria-hidden="true"><Icon name="mixcloud" size={24} /></span>
+                  <div class="platform-follow__copy">
+                    <h3 class="h3">Sigue a Z4YLON en Mixcloud</h3>
+                    <p class="muted">Escucha esta sesión y descubre más mezclas.</p>
+                  </div>
+                  <a class="btn btn--sm" href={mixcloudPage(s.key)} target="_blank" rel="noopener noreferrer">Escuchar <Icon name="arrowUpRight" size={15} /><span class="sr-only"> (nueva pestaña)</span></a>
+                </div>
               </div>
             </li>
           ))
         }
       </ul>
-    </div>
-  </section>
-
-  <section class="section section--tight style" aria-labelledby="estilo-title">
-    <div class="container style__grid">
-      <div data-reveal>
-        <p class="eyebrow">Estilo</p>
-        <h2 class="h2" id="estilo-title">DJ Open Format</h2>
-      </div>
-      <div class="prose" data-reveal style="--delay:100ms">
-        {musicStyle.slice(1).map((p) => <p>{p}</p>)}
-        <ul role="list" class="style__genres" aria-label="Géneros habituales">
-          {genres.map((g) => <li class="chip">{g}</li>)}
-        </ul>
-      </div>
     </div>
   </section>
 
@@ -189,19 +182,28 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     flex-wrap: wrap;
     gap: 0.4rem;
   }
-  .style__grid {
+  .platform-follow {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: var(--space-l);
-    padding-block: var(--space-l);
-    border-block: 1px solid var(--line);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: linear-gradient(120deg, rgb(80 80 80 / 0.16), transparent 60%);
   }
-  .style__genres {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    padding-top: 0.5rem;
+  .platform-follow__icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #5000ff;
+    color: white;
   }
+  .platform-follow__copy { display: grid; gap: 0.3rem; }
+  .platform-follow__copy h3,
+  .platform-follow__copy p { margin: 0; }
   .playlists {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -248,9 +250,12 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
   @media (max-width: 800px) {
     .mixes,
     .playlists,
-    .mix--feature,
-    .style__grid {
+    .mix--feature {
       grid-template-columns: 1fr;
+    }
+    .platform-follow {
+      grid-template-columns: 1fr;
+      justify-items: start;
     }
   }
 </style>
