@@ -5,10 +5,7 @@ on:
   schedule:
     - cron: '0 */6 * * *'
 
-permissions:
-  contents: write
-  actions: write
-  issues: write
+permissions: {}
 
 concurrency:
   group: bandsintown-sync-${{ github.ref }}
@@ -16,6 +13,10 @@ concurrency:
 
 jobs:
   sync:
+    permissions:
+      contents: write
+    outputs:
+      content_changed: ${{ steps.commit.outputs.content_changed }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -51,6 +52,43 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+      - name: Guardar el histórico validado
+        id: commit
+        if: always() && steps.sync.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/events.json .github/bandsintown-api-state.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "content_changed=false" >> "$GITHUB_OUTPUT"
+            echo "No hay cambios en el histórico."
+          else
+            if git diff --cached --quiet -- src/data/events.json; then
+              echo "content_changed=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "content_changed=true" >> "$GITHUB_OUTPUT"
+            fi
+            git commit -m "chore: sync Bandsintown events"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  notify:
+    if: always() && github.ref == 'refs/heads/main'
+    needs: sync
+    permissions:
+      issues: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar informe de auditoría
+        if: always()
+        uses: actions/download-artifact@v5
+        continue-on-error: true
+        with:
+          name: bandsintown-audit-${{ github.run_number }}
+          path: .
+
       - name: Notificar incidencias en GitHub
         if: always() && github.ref == 'refs/heads/main'
         env:
@@ -82,30 +120,14 @@ jobs:
             gh issue close "$issue_number" --repo "$GITHUB_REPOSITORY" --comment "La auditoría vuelve a estar limpia. No quedan avisos ni anomalías."
           fi
 
-      - name: Guardar el histórico validado
-        id: commit
-        if: always() && steps.sync.outcome == 'success'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/events.json .github/bandsintown-api-state.json
-          if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "content_changed=false" >> "$GITHUB_OUTPUT"
-            echo "No hay cambios en el histórico."
-          else
-            if git diff --cached --quiet -- src/data/events.json; then
-              echo "content_changed=false" >> "$GITHUB_OUTPUT"
-            else
-              echo "content_changed=true" >> "$GITHUB_OUTPUT"
-            fi
-            git commit -m "chore: sync Bandsintown events"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Publicar la web con el histórico validado
-        if: always() && steps.sync.outcome == 'success' && steps.commit.outcome == 'success' && steps.commit.outputs.content_changed == 'true' && github.ref == 'refs/heads/main'
+  dispatch-deploy:
+    if: needs.sync.result == 'success' && needs.sync.outputs.content_changed == 'true' && github.ref == 'refs/heads/main'
+    needs: sync
+    permissions:
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Solicitar publicación de GitHub Pages
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run deploy.yml --ref main
