@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "source": "Bandsintown API date=past + date=upcoming",
-  "lastSuccessfulAt": "2026-12-05T19:47:05.181Z",
+  "lastSuccessfulAt": "2026-12-05T20:08:29.314Z",
   "pastCount": 12,
-  "upcomingCount": 5,
+  "upcomingCount": 4,
   "events": [
     {
       "id": "107730694",
@@ -54,10 +54,6 @@
       "date": "2026-11-14T20:00:00"
     },
     {
-      "id": "109246329",
-      "date": "2026-12-14T00:30:00"
-    },
-    {
       "id": "109193959",
       "date": "2027-04-24T09:00:00"
     },
@@ -76,6 +72,24 @@
   ],
   "missingEvents": [],
   "retiredEvents": [
+    {
+      "id": "109246329",
+      "date": "2026-12-14T00:30:00",
+      "end": "2026-12-14T01:00:00",
+      "title": "TEST (TBA, Spain)",
+      "venue": "TEST (TBA, Spain)",
+      "city": "Córdoba",
+      "region": "",
+      "country": "Spain",
+      "description": "",
+      "lineup": [
+        "Z4YLON"
+      ],
+      "url": "https://www.bandsintown.com/e/109246329",
+      "soldOut": false,
+      "retiredAt": "2026-12-05T20:08:29.314Z",
+      "retirementReason": "missing_from_bandsintown"
+    },
     {
       "id": "109246159",
       "date": "2027-01-01T00:30:00",
