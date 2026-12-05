@@ -207,17 +207,19 @@ const collage = [
   <section class="section section--tight playlist-home" aria-label="Playlist de Spotify">
     <div class="container">
       <article class="feature-playlist" data-reveal>
-        <div class="feature-playlist__icon" aria-hidden="true">
-          <Icon name="spotify" size={56} />
-        </div>
         <div class="feature-playlist__body">
           <p class="eyebrow">Selección musical</p>
           <h2 class="h2">Z4YLON <span class="accent">EN SPOTIFY</span></h2>
-          <p class="feature-playlist__text">Descubre la playlist y escucha la selección musical de Z4YLON.</p>
-          <a class="btn" href="https://open.spotify.com/playlist/36evEgDDe1JrvWjOXKD2CN" target="_blank" rel="noopener noreferrer">
-            <Icon name="spotify" size={18} /> Escuchar playlist en Spotify <Icon name="arrowUpRight" size={16} />
-          </a>
+          <p class="feature-playlist__text">Descubre nuevos sonidos con una selecta lista de tracks enfocados a la escena bass de artistas internacionales.</p>
         </div>
+        <iframe
+          class="feature-playlist__embed"
+          src="https://open.spotify.com/embed/playlist/36evEgDDe1JrvWjOXKD2CN?utm_source=generator&theme=0"
+          title="Playlist Z4YLON en Spotify"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
       </article>
     </div>
   </section>
@@ -798,7 +800,7 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
   /* PLAYLIST SPOTIFY */
   .feature-playlist {
     display: grid;
-    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: var(--space-l);
     align-items: center;
     padding: clamp(1.25rem, 3vw, 2.5rem);
@@ -807,15 +809,6 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     background:
       radial-gradient(70% 90% at 0% 0%, rgb(40 160 160 / 0.14), transparent 60%),
       linear-gradient(180deg, var(--surface), var(--bg-2));
-  }
-  .feature-playlist__icon {
-    display: grid;
-    place-items: center;
-    min-height: 180px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--text);
   }
   .feature-playlist__body {
     display: grid;
@@ -826,17 +819,22 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     color: var(--text-2);
     max-width: 52ch;
   }
-  .feature-playlist .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
+  .feature-playlist__embed {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 352px;
+    border: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg);
   }
   @media (max-width: 760px) {
     .feature-playlist {
       grid-template-columns: 1fr;
     }
-    .feature-playlist__icon {
-      min-height: 120px;
+    .feature-playlist__embed {
+      height: 352px;
     }
   }
 
