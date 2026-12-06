@@ -157,22 +157,6 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
       </div>
 
       <div class="music-home__cards">
-        <article class="feature-playlist" data-reveal>
-          <div class="feature-playlist__body">
-            <p class="eyebrow">Selección musical</p>
-            <h3 class="h2">Z4YLON EN SPOTIFY</h3>
-            <p class="feature-playlist__text">Descubre nuevos sonidos con una selecta lista de tracks enfocados a la escena bass de artistas internacionales.</p>
-          </div>
-          <iframe
-            class="feature-playlist__embed"
-            src="https://open.spotify.com/embed/playlist/36evEgDDe1JrvWjOXKD2CN?utm_source=generator&theme=0"
-            title="Playlist Z4YLON en Spotify"
-            loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            referrerpolicy="strict-origin-when-cross-origin"
-          ></iframe>
-        </article>
-
         <article class="feature-mix" data-reveal>
           <div class="feature-mix__cover">
             <video class="feature-mix__video" autoplay muted loop playsinline preload="metadata" aria-label={`Vídeo de la sesión ${latest.title}`}><source src="https://video.wixstatic.com/video/c7a391_952bc1c87cac4774a5e99b6e0a38b57a/1080p/mp4/file.mp4" type="video/mp4" /></video>
@@ -203,6 +187,22 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
               </details>
             </div>
           </div>
+        </article>
+
+        <article class="feature-playlist" data-reveal>
+          <div class="feature-playlist__body">
+            <p class="eyebrow">Selección musical</p>
+            <h3 class="h2">Z4YLON EN SPOTIFY</h3>
+            <p class="feature-playlist__text">Descubre nuevos sonidos con una selecta lista de tracks enfocados a la escena bass de artistas internacionales.</p>
+          </div>
+          <iframe
+            class="feature-playlist__embed"
+            src="https://open.spotify.com/embed/playlist/36evEgDDe1JrvWjOXKD2CN?utm_source=generator&theme=0"
+            title="Playlist Z4YLON en Spotify"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
         </article>
       </div>
     </div>
