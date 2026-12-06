@@ -56,7 +56,11 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
                 </div>
               )}
               <div class="mix__body">
-                <p class="eyebrow mix__eyebrow"><span class="mix__badge">Nueva sesión</span><span aria-hidden="true">·</span><span>{s.edition}</span></p>
+                {i === 0 ? (
+                  <p class="eyebrow mix__eyebrow"><span class="mix__badge">Nueva sesión</span><span aria-hidden="true">·</span><span>{s.edition}</span></p>
+                ) : (
+                  <p class="eyebrow">{s.edition}</p>
+                )}
                 <h3 class="mix__title">{s.title}</h3>
                 {i === 0 ? (
                   <div class="mix__controls">
