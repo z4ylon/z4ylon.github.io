@@ -9,7 +9,7 @@ import AmbientVideo from '@/components/react/AmbientVideo';
 import ShowsExplorer from '@/components/react/ShowsExplorer';
 import MediaGallery from '@/components/react/MediaGallery';
 import PlaySessionButton from '@/components/react/PlaySessionButton';
-import { site, genres, bio, highlights, residencies, sharedLineup, services, sessions, venues } from '@/data/site';
+import { site, genres, bio, highlights, residencies, sharedLineup, services, sessions, socials, venues } from '@/data/site';
 import { getEvents, careerStats } from '@/lib/events';
 import { img, videoItem } from '@/lib/media';
 import { formatDuration } from '@/lib/player';
@@ -42,6 +42,7 @@ const live = await Promise.all(
 );
 
 const latest = sessions[0];
+const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
 const collage = [
   { src: img('home/home-02.jpeg'), alt: 'Z4YLON mezclando en una Denon Prime 4 iluminada en azul' },
   { src: img('home/home-07.jpeg'), alt: 'Z4YLON celebrando con el público en un festival nocturno' },
@@ -248,9 +249,10 @@ const collage = [
                     {latest.tags.map((t) => <li class="chip">{t}</li>)}
                   </ul>
                   <div class="feature-mix__follow-block">
-                    <h4>No te pierdas el próximo show</h4>
-                    <p>Sigue a Z4YLON en Bandsintown y recibe un aviso por email y en el móvil cada vez que anuncie una fecha.</p>
-                    <a class="btn btn--sm" href={site.bandsintown} target="_blank" rel="noopener noreferrer">Seguir en Bandsintown <Icon name="arrowUpRight" size={16} /></a>
+                    <a class="mixcloud-follow-button" href={mixcloudUrl} target="_blank" rel="noopener noreferrer">
+                      <span class="mixcloud-follow-button__icon"><Icon name="mixcloud" size={19} /></span>
+                      <span class="mixcloud-follow-button__label">Seguir en Mixcloud</span>
+                    </a>
                   </div>
                 </div>
               </details>
@@ -854,7 +856,10 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     flex-wrap: wrap;
     gap: 0.65rem;
     margin: 0;
-    color: var(--text-2);
+    color: var(--brand-hi);
+  }
+  .feature-mix__eyebrow > span:not(.feature-mix__badge) {
+    color: var(--brand-hi);
   }
   .feature-mix__badge {
     font-family: var(--font-mono);
@@ -978,25 +983,52 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     box-shadow: var(--shadow);
   }
   .feature-mix__follow-block {
-    display: grid;
-    gap: 0.55rem;
     padding-top: 0.8rem;
     border-top: 1px solid var(--line);
   }
-  .feature-mix__follow-block h4 {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 800;
+  .mixcloud-follow-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    min-height: 48px;
+    max-width: 100%;
+    padding: 0.65rem 1.5rem 0.65rem 0.8rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--brand-hi), var(--brand-900));
+    background-clip: padding-box;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
   }
-  .feature-mix__follow-block p {
-    margin: 0;
-    max-width: 58ch;
-    color: var(--text-2);
-    font-size: 0.92rem;
+  .mixcloud-follow-button:hover {
+    box-shadow: 0 12px 34px -7px color-mix(in srgb, var(--brand-hi) 70%, transparent), 0 0 24px color-mix(in srgb, var(--brand-hi) 38%, transparent);
+    transform: scale(1.025);
   }
-  .feature-mix__follow-block .btn {
-    justify-self: start;
-    margin-top: 0.2rem;
+  .mixcloud-follow-button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand-900), var(--brand-hi));
+    color: #fff;
+  }
+  .mixcloud-follow-button__icon svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    flex: none;
+  }
+  .mixcloud-follow-button__label {
+    white-space: nowrap;
   }
   :global(.mix-show-button) {
     display: inline-flex;
