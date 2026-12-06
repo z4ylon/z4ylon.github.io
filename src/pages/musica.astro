@@ -50,7 +50,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
                 </div>
               ) : (
                 <div class="mix__cover">
-                  <Image src={img(covers[s.cover])} alt={`Portada de ${s.title}`} widths={[320, 520, 800]} sizes="(min-width: 900px) 25vw, 90vw" />
+                  <Image src={img(covers[s.cover])} alt={`Portada de ${s.title}`} widths={[320, 520, 800]} sizes="(min-width: 900px) 45vw, 90vw" />
                 </div>
               )}
               <div class="mix__body">
@@ -167,11 +167,6 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
   }
   .mix:hover .mix__cover :global(img) {
     transform: scale(1.04);
-  }
-  .mix__play {
-    position: absolute;
-    left: 1.25rem;
-    bottom: 1.25rem;
   }
   .mix__body {
     position: relative;
@@ -376,9 +371,6 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     font-variation-settings: 'wdth' 66;
     text-transform: uppercase;
     line-height: 0.95;
-  }
-  .mix:not(.mix--feature) .mix__title {
-    font-size: var(--step-2);
   }
   .mix__meta {
     display: flex;
