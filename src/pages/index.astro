@@ -120,7 +120,6 @@ const collage = [
         <p class="lead">{bio.lead}</p>
         <p class="prose">{bio.paragraphs[0]} {bio.paragraphs[1]}</p>
       </div>
-      <a class="link-arrow intro__link" href={u('/press-kit#esencia')}>Conoce su historia <Icon name="arrowRight" /></a>
     </div>
 
     <div class="stats" data-reveal style="--delay:120ms">
@@ -668,6 +667,7 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
 
   /* HITOS */
   .hitos__grid {
+    margin-top: clamp(3rem, 6vw, 5rem);
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: var(--space-xl);
