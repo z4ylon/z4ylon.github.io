@@ -187,6 +187,7 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     min-width: 0;
   }
   .mix__controls {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -203,7 +204,7 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     align-items: center;
     justify-content: center;
     min-height: 48px;
-    padding: 0.65rem 0.25rem 0.65rem 0.8rem;
+    padding: 0.65rem 0.8rem;
     border: 1px solid transparent;
     border-radius: 999px;
     color: var(--text-2);
@@ -235,7 +236,7 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     z-index: 2;
     left: 0;
     right: 0;
-    top: calc(100% + 0.75rem);
+    top: calc(100% + 0.8rem);
     display: grid;
     gap: 0.8rem;
     padding: 1rem;
