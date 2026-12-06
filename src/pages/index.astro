@@ -109,11 +109,12 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
   <section class="section section--tight" id="intro" aria-labelledby="hitos-title">
     <div class="container">
       <SectionHeader eyebrow="Hitos" title="Trayectoria" id="hitos-title" />
-      <div class="hitos-video" data-reveal>
-        <video class="hitos-video__media" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de Z4YLON en directo">
-          <source src={u('/media/live/WhatsApp Video 2026-10-05 at 13.16.18 (5).mp4')} type="video/mp4" />
-        </video>
-        <div class="stats stats--trajectory hitos-video__stats">
+    </div>
+    <div class="hitos-video" data-reveal>
+      <video class="hitos-video__media" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de Z4YLON en directo">
+        <source src={u('/media/live/WhatsApp Video 2026-10-05 at 13.16.18 (5).mp4')} type="video/mp4" />
+      </video>
+      <div class="stats stats--trajectory hitos-video__stats">
         {
           [...stats].map((s) => (
             <div class="stat">
@@ -131,7 +132,6 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
         <div class="stat stat--brand">
           <dt class="stat__label">Colaboración de marca</dt>
           <dd class="stat__value stats-brand__name">Martin Miller’s Gin</dd>
-        </div>
         </div>
       </div>
     </div>
@@ -519,16 +519,19 @@ border-left: 1px solid var(--line);
 .hitos-video {
   position: relative;
   isolation: isolate;
-  width: 100%;
+  width: 100vw;
+  height: clamp(19rem, 27.5vw, 25rem);
+  margin-inline: calc(50% - 50vw);
   overflow: hidden;
-  border: 1px solid var(--line);
   background: var(--bg-2);
 }
 
 .hitos-video__media {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   filter: grayscale(1);
 }
 
