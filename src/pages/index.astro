@@ -233,7 +233,7 @@ const collage = [
             <video class="feature-mix__video" autoplay muted loop playsinline preload="metadata" aria-label={`Vídeo de la sesión ${latest.title}`}><source src="https://video.wixstatic.com/video/c7a391_952bc1c87cac4774a5e99b6e0a38b57a/1080p/mp4/file.mp4" type="video/mp4" /></video>
           </div>
           <div class="feature-mix__body">
-            <p class="feature-mix__eyebrow"><span class="feature-mix__badge">Nueva sesión</span><span aria-hidden="true">·</span><span>{latest.edition}</span></p>
+            <p class="eyebrow feature-mix__eyebrow"><span class="feature-mix__badge">Nueva sesión</span><span aria-hidden="true">·</span><span>{latest.edition}</span></p>
             <h3 class="h2">{latest.title}</h3>
             <div class="feature-mix__controls">
               <PlaySessionButton client:idle={{ timeout: 1500 }} sessionKey={latest.key} title={latest.title} variant="show" label="Comenzar show" />
