@@ -115,7 +115,7 @@ const collage = [
   <div class="container intro">
     <div class="intro__copy">
       <div class="intro__text" data-reveal>
-        <p class="eyebrow">Esencia</p>
+        <p class="eyebrow">Trayectoria</p>
         <h2 class="h2" id="intro-title">Shows que forman parte del <span class="accent">ocio nocturno</span></h2>
         <p class="lead">{bio.lead}</p>
         <p class="prose">{bio.paragraphs[0]} {bio.paragraphs[1]}</p>
@@ -146,19 +146,7 @@ const collage = [
     </div>
 
   </div>
-</section>
-
-
-  <!-- ASÍ LO VIVIMOS -->
-  <section class="section live" aria-labelledby="live-title">
-    <div class="container">
-      <SectionHeader eyebrow="En directo" title="Así lo <span class='accent'>vivimos</span>" id="live-title" lead="Clubs, festivales y fiestas patronales: la energía de pista contada por el público." />
-      <MediaGallery client:idle={{ timeout: 1500 }} items={live} layout="reel" ratio="9 / 16" hoverPreview label="Vídeos de shows en directo" sizes="290px" />
-    </div>
-  </section>
-
-  <!-- HITOS -->
-  <section class="section hitos" aria-labelledby="hitos-title">
+  <div class="container hitos__grid">
     <div class="container hitos__grid">
       <div class="hitos__collage" data-reveal aria-hidden="false">
         {
@@ -201,6 +189,17 @@ const collage = [
           <ul role="list">{sharedLineup.map((a) => <li>{a}</li>)}</ul>
         </div>
       </div>
+    </div>
+  </div>
+
+</section>
+
+
+  <!-- ASÍ LO VIVIMOS -->
+  <section class="section live" aria-labelledby="live-title">
+    <div class="container">
+      <SectionHeader eyebrow="En directo" title="Así lo <span class='accent'>vivimos</span>" id="live-title" lead="Clubs, festivales y fiestas patronales: la energía de pista contada por el público." />
+      <MediaGallery client:idle={{ timeout: 1500 }} items={live} layout="reel" ratio="9 / 16" hoverPreview label="Vídeos de shows en directo" sizes="290px" />
     </div>
   </section>
 
