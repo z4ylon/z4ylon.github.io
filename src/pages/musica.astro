@@ -6,7 +6,7 @@ import SectionHeader from '@/components/SectionHeader.astro';
 import Icon from '@/components/Icon.astro';
 import PlaySessionButton from '@/components/react/PlaySessionButton';
 import SpotifyEmbed from '@/components/react/SpotifyEmbed';
-import { sessions, playlists, musicStyle, socials } from '@/data/site';
+import { site, sessions, playlists, musicStyle, socials } from '@/data/site';
 import { img } from '@/lib/media';
 import { formatDuration } from '@/lib/player';
 import { longDate } from '@/lib/format';
@@ -56,7 +56,7 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
                 </div>
               )}
               <div class="mix__body">
-                <p class="eyebrow">{s.edition}</p>
+                <p class="eyebrow mix__eyebrow"><span class="mix__badge">Nueva sesión</span><span aria-hidden="true">·</span><span>{s.edition}</span></p>
                 <h3 class="mix__title">{s.title}</h3>
                 {i === 0 ? (
                   <div class="mix__controls">
@@ -71,6 +71,11 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
                         <ul role="list" class="mix__tags" aria-label="Estilos">
                           {s.tags.map((t) => <li class="chip">{t}</li>)}
                         </ul>
+                        <div class="mix__follow-block">
+                          <h4>No te pierdas el próximo show</h4>
+                          <p>Sigue a Z4YLON en Bandsintown y recibe un aviso por email y en el móvil cada vez que anuncie una fecha.</p>
+                          <a class="btn btn--sm" href={site.bandsintown} target="_blank" rel="noopener noreferrer">Seguir en Bandsintown <Icon name="arrowUpRight" size={16} /></a>
+                        </div>
                       </div>
                     </details>
                   </div>
@@ -233,7 +238,7 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
   }
   @media (min-width: 801px) {
     .mix__body:has(.mix__details[open]) {
-      padding-bottom: 7rem;
+      padding-bottom: 10rem;
     }
   }
   .mix__details-panel {
@@ -249,6 +254,45 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow);
+  }
+  .mix__eyebrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 0;
+  }
+  .mix__badge {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    background: var(--brand);
+    color: var(--text);
+  }
+  .mix__follow-block {
+    display: grid;
+    gap: 0.55rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+  }
+  .mix__follow-block h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .mix__follow-block p {
+    margin: 0;
+    max-width: 58ch;
+    color: var(--text-2);
+    font-size: 0.92rem;
+  }
+  .mix__follow-block .btn {
+    justify-self: start;
+    margin-top: 0.2rem;
   }
   :global(.mix-show-button) {
     display: inline-flex;
