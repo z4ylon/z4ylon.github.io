@@ -249,11 +249,11 @@ const collage = [
                     {latest.tags.map((t) => <li class="chip">{t}</li>)}
                   </ul>
                   <div class="feature-mix__follow-block">
+                    <span class="mixcloud-follow-copy">Sigue a Z4YLON en</span>
                     <a class="mixcloud-follow-button" href={mixcloudUrl} target="_blank" rel="noopener noreferrer" aria-label="Seguir a Z4YLON en Mixcloud">
                       <span class="mixcloud-follow-button__label">Mixcloud</span>
                       <span class="mixcloud-follow-button__icon"><Icon name="mixcloud" size={19} /></span>
                     </a>
-                    <span class="mixcloud-follow-copy">Sigue a Z4YLON en</span>
                   </div>
                 </div>
               </details>
@@ -885,6 +885,7 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 0.4rem;
   }
+  .feature-mix__meta :global(svg) { color: var(--brand-hi); }
   .feature-mix__tags {
     display: flex;
     flex-wrap: wrap;
