@@ -6,7 +6,7 @@ import PageHero from '@/components/PageHero.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import Icon from '@/components/Icon.astro';
 import MediaGallery from '@/components/react/MediaGallery';
-import { site, bio, equipment, rider, brandGuidelines, flyerCaptions, musicStyle, genres } from '@/data/site';
+import { site, bio, equipment, rider, brandGuidelines, flyerCaptions, musicStyle, genres, highlights, residencies, sharedLineup } from '@/data/site';
 import { getEvents, careerStats } from '@/lib/events';
 import { img, imageItem } from '@/lib/media';
 
@@ -48,6 +48,12 @@ const brandAssets = [
 ];
 const eventsData = await getEvents();
 const trajectoryStats = careerStats(eventsData);
+
+const collage = [
+  { src: img('home/home-02.jpeg'), alt: 'Z4YLON mezclando en una Denon Prime 4 iluminada en azul' },
+  { src: img('home/home-07.jpeg'), alt: 'Z4YLON celebrando con el público en un festival nocturno' },
+  { src: img('home/home-04.jpg'), alt: 'Escenario del Holi Colours Festival con Z4YLON en cabina' },
+];
 ---
 
 <Base title="Press kit" description="Press kit oficial de Z4YLON: biografía, hitos, dossier 2026 en PDF, fotos de prensa en alta resolución, flyers, equipo, rider técnico y guía de uso de marca.">
@@ -140,6 +146,51 @@ const trajectoryStats = careerStats(eventsData);
         </div>
       </div>
     </div>
+
+  <div class="container hitos__grid">
+      <div class="hitos__collage" data-reveal aria-hidden="false">
+        {
+          collage.map((c, i) => (
+            <figure class:list={['hitos__img', `hitos__img--${i + 1}`]}>
+              <Picture src={c.src} formats={['avif', 'webp']} widths={[360, 600, 900]} sizes="(min-width: 1024px) 30vw, 60vw" alt={c.alt} layout="none" />
+            </figure>
+          ))
+        }
+      </div>
+      <div>
+        <SectionHeader title="Eventos <span class='accent'>destacados</span>" id="hitos-title" />
+        <ol class="hitos__list" role="list">
+          {
+            highlights.map((h, i) => (
+              <li data-reveal style={`--delay:${i * 60}ms`}>
+                <span class="hitos__year mono">{h.year}</span>
+                <span class="hitos__event">
+                  <strong>{h.event}</strong>
+                  <span class="muted">{h.place}</span>
+                </span>
+                <span class="hitos__aud">{h.audience}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="residencies" data-reveal>
+          <h2 class="h2">RESIDENCIAS <span class="accent">ANTERIORES</span></h2>
+          <ul role="list" class="residencies__list">
+            {residencies.map((r) => (
+              <li>
+                <strong>{r.name}</strong>
+                <span class="muted">{r.place}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="lineup" data-reveal>
+          <p class="eyebrow">Ha compartido cartel con</p>
+          <ul role="list">{sharedLineup.map((a) => <li>{a}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </div>
   </section>
 
 <!-- EQUIPO + RIDER -->
@@ -517,6 +568,149 @@ const trajectoryStats = careerStats(eventsData);
     line-height: 1.1;
   }
 }
+  /* HITOS */
+  .hitos__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  .hitos__collage {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(6, minmax(40px, 1fr));
+    aspect-ratio: 4 / 5;
+  }
+  .hitos__img {
+    margin: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+  .hitos__img :global(picture),
+  .hero__photo :global(picture) {
+    display: block;
+    height: 100%;
+  }
+  .hitos__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hitos__img--1 {
+    grid-area: 1 / 1 / 5 / 4;
+  }
+  .hitos__img--2 {
+    grid-area: 2 / 4 / 5 / 7;
+  }
+  .hitos__img--3 {
+    grid-area: 4 / 2 / 7 / 6;
+    z-index: 1;
+  }
+  .hitos__list {
+    border-top: 1px solid var(--line);
+  }
+  .hitos__list li {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .hitos__year {
+    color: var(--brand-hi);
+    font-size: 0.85rem;
+  }
+  .hitos__event {
+    display: grid;
+  }
+  .hitos__event strong {
+    font-size: var(--step-1);
+    font-variation-settings: 'wdth' 85;
+    line-height: 1.2;
+  }
+  .hitos__aud {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-2);
+    text-align: right;
+  }
+  .residencies {
+    display: grid;
+    gap: var(--space-l);
+    margin-top: var(--space-l);
+  }
+  .residencies__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .residencies__list li {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .residencies__list strong {
+    font-size: var(--step-0);
+    font-variation-settings: 'wdth' 85;
+  }
+  .residencies__list span {
+    font-size: 0.85rem;
+  }
+  @media (max-width: 620px) {
+    .residencies__list {
+      grid-template-columns: 1fr;
+    }
+  }
+  .lineup {
+    margin-top: var(--space-l);
+    display: grid;
+    gap: 1rem;
+  }
+  .lineup ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+  .lineup li {
+    font-size: var(--step-2);
+    font-weight: 900;
+    font-variation-settings: 'wdth' 62;
+    text-transform: uppercase;
+    color: var(--text-2);
+    line-height: 1.1;
+  }
+  .lineup li:nth-child(odd) {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text-2);
+  }
+  @media (max-width: 900px) {
+    .hitos__grid {
+      grid-template-columns: 1fr;
+    }
+    .hitos__collage {
+      position: relative;
+      top: 0;
+      max-width: 520px;
+    }
+    .hitos__list li {
+      grid-template-columns: 3.2rem minmax(0, 1fr);
+    }
+    .hitos__aud {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+
+
   .style__grid {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
