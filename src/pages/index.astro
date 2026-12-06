@@ -109,7 +109,11 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
   <section class="section section--tight" id="intro" aria-labelledby="hitos-title">
     <div class="container">
       <SectionHeader eyebrow="Hitos" title="Trayectoria" id="hitos-title" />
-      <div class="stats stats--trajectory" data-reveal>
+      <div class="hitos-video" data-reveal>
+        <video class="hitos-video__media" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de Z4YLON en directo">
+          <source src={u('/media/live/WhatsApp Video 2026-10-05 at 13.16.18 (5).mp4')} type="video/mp4" />
+        </video>
+        <div class="stats stats--trajectory hitos-video__stats">
         {
           [...stats].map((s) => (
             <div class="stat">
@@ -127,6 +131,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
         <div class="stat stat--brand">
           <dt class="stat__label">Colaboración de marca</dt>
           <dd class="stat__value stats-brand__name">Martin Miller’s Gin</dd>
+        </div>
         </div>
       </div>
     </div>
@@ -511,6 +516,54 @@ border-left: 1px solid var(--line);
 }
 
 /* HITOS · RESUMEN DE TRAYECTORIA */
+.hitos-video {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.hitos-video__media {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1);
+}
+
+.hitos-video__stats {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+.hitos-video__stats::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(7 7 10 / 0.58);
+  backdrop-filter: blur(12px) brightness(0.65);
+  -webkit-backdrop-filter: blur(12px) brightness(0.65);
+}
+
+.hitos-video__stats .stat {
+  border-color: rgb(255 255 255 / 0.16);
+}
+
+.hitos-video__stats .stat__label {
+  color: rgb(255 255 255 / 0.78);
+}
+
+.hitos-video__stats .stat__value {
+  color: #fff;
+}
+
 .stats--trajectory {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
