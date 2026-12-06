@@ -150,10 +150,27 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
       // El router sustituye los atributos de <html> al navegar: se restaura la marca de JS
       document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('js'));
 
+      // Los vídeos ambientales de la página de inicio deben permanecer siempre silenciados,
+      // también al volver mediante la navegación interna o el historial del navegador.
+      function keepTrajectoryVideoMuted() {
+        document.querySelectorAll<HTMLVideoElement>('.hitos-video__media').forEach((video) => {
+          video.defaultMuted = true;
+          video.muted = true;
+          video.volume = 0;
+          video.addEventListener('play', () => {
+            video.muted = true;
+            video.volume = 0;
+          });
+        });
+      }
+
       document.addEventListener('astro:page-load', () => {
         reveal();
         counters();
+        keepTrajectoryVideoMuted();
       });
+
+      window.addEventListener('pageshow', keepTrajectoryVideoMuted);
     </script>
   </body>
 </html>
