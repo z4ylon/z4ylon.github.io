@@ -108,7 +108,10 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
   <!-- HITOS -->
   <section class="section section--tight" id="intro" aria-labelledby="hitos-title">
     <div class="container">
-      <SectionHeader eyebrow="Hitos" title="Trayectoria" id="hitos-title" />
+      <div class="music-home__header">
+        <SectionHeader eyebrow="Hitos" title="Trayectoria" id="hitos-title" />
+        <a class="link-arrow" href={u('/press-kit#hitos')}>Conocer trayectoria completa <Icon name="arrowRight" /></a>
+      </div>
     </div>
     <div class="hitos-video" data-reveal>
       <video class="hitos-video__media" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de Z4YLON en directo">
