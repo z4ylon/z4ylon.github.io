@@ -58,22 +58,22 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
               <div class="mix__body">
                 <p class="eyebrow">{s.edition}</p>
                 <h3 class="mix__title">{s.title}</h3>
-                {i === 0 && (
-                  <PlaySessionButton client:idle={{ timeout: 1500 }} sessionKey={s.key} title={s.title} variant="show" label="Comenzar show" />
-                )}
                 {i === 0 ? (
-                  <details class="mix__details">
-                    <summary>Info</summary>
-                    <div class="mix__details-panel">
-                      <p class="mix__meta">
-                        <span><Icon name="calendar" size={15} /> <time datetime={s.date}>{longDate(s.date)}</time></span>
-                        <span><Icon name="clock" size={15} /> {formatDuration(s.seconds)}</span>
-                      </p>
-                      <ul role="list" class="mix__tags" aria-label="Estilos">
-                        {s.tags.map((t) => <li class="chip">{t}</li>)}
-                      </ul>
-                    </div>
-                  </details>
+                  <div class="mix__controls">
+                    <PlaySessionButton client:idle={{ timeout: 1500 }} sessionKey={s.key} title={s.title} variant="show" label="Comenzar show" />
+                    <details class="mix__details">
+                      <summary>Info</summary>
+                      <div class="mix__details-panel">
+                        <p class="mix__meta">
+                          <span><Icon name="calendar" size={15} /> <time datetime={s.date}>{longDate(s.date)}</time></span>
+                          <span><Icon name="clock" size={15} /> {formatDuration(s.seconds)}</span>
+                        </p>
+                        <ul role="list" class="mix__tags" aria-label="Estilos">
+                          {s.tags.map((t) => <li class="chip">{t}</li>)}
+                        </ul>
+                      </div>
+                    </details>
+                  </div>
                 ) : (
                   <>
                     <p class="mix__meta">
@@ -140,7 +140,7 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
   .mix--feature {
     grid-column: 1 / -1;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
+    align-items: center;
     gap: clamp(1.25rem, 4vw, 3.5rem);
     padding-bottom: var(--space-l);
     border-bottom: 1px solid var(--line);
@@ -177,40 +177,51 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     left: 1.25rem;
     bottom: 1.25rem;
   }
-  .mix__details {
+  .mix__body {
     display: grid;
-    gap: 0.75rem;
+    gap: 0.8rem;
+    justify-items: start;
+    align-content: center;
+    min-width: 0;
+  }
+  .mix__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+  }
+  .mix__details {
+    position: static;
+    display: block;
+    flex: none;
   }
   .mix__details summary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 42px;
-    padding: 0.55rem 1.1rem;
-    border: 1px solid var(--line-strong);
+    min-height: 48px;
+    padding: 0.65rem 0.25rem 0.65rem 0.8rem;
+    border: 1px solid transparent;
     border-radius: 999px;
     color: var(--text-2);
     font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     cursor: pointer;
     list-style: none;
-    transition: border-color 0.2s, color 0.2s, background 0.2s;
+    transition: color 0.2s, border-color 0.2s;
   }
-  .mix__details summary::-webkit-details-marker {
-    display: none;
-  }
+  .mix__details summary::-webkit-details-marker { display: none; }
   .mix__details summary::before {
     content: '+';
-    margin-right: 0.55rem;
-    color: var(--brand-hi);
-    font-size: 1.1rem;
+    margin-right: 0.45rem;
+    color: #fff;
+    font-size: 1rem;
     line-height: 1;
   }
-  .mix__details[open] summary::before {
-    content: '−';
-  }
+  .mix__details[open] summary::before { content: '−'; }
   .mix__details summary:hover,
   .mix__details[open] summary {
     border-color: var(--line);
@@ -218,26 +229,35 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     background: transparent;
   }
   .mix__details-panel {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    top: calc(100% + 0.75rem);
     display: grid;
     gap: 0.8rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
   }
   :global(.mix-show-button) {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.75em;
+    justify-content: space-between;
+    gap: 1rem;
     width: fit-content;
     max-width: 100%;
-    min-height: 64px;
-    padding: 0.65em 1.1em;
+    min-height: 48px;
+    padding: 0.65rem 0.8rem 0.65rem 1.5rem;
     border: 1px solid transparent;
     border-radius: 999px;
     background: linear-gradient(135deg, var(--brand-hi), var(--brand-900));
     color: #fff;
-    font-size: var(--step-3);
-    font-weight: 900;
-    font-variation-settings: 'wdth' 66;
-    line-height: 0.95;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     text-align: left;
     transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
@@ -246,22 +266,25 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud', 'twit
     box-shadow: 0 12px 34px -7px color-mix(in srgb, var(--brand-hi) 70%, transparent), 0 0 24px color-mix(in srgb, var(--brand-hi) 38%, transparent);
     transform: scale(1.025);
   }
-  :global(.mix-show-button svg) {
-    width: 1.15em;
-    height: 1.15em;
+  :global(.mix-show-button__label) {
+    white-space: nowrap;
+  }
+  :global(.mix-show-button__icon) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand-900), var(--brand-hi));
+    color: #fff;
+  }
+  :global(.mix-show-button__icon svg) {
+    display: block;
+    width: 18px;
+    height: 18px;
     flex: none;
-  }
-  @media (max-width: 480px) {
-    :global(.mix-show-button) {
-      width: 100%;
-      justify-content: flex-start;
-      font-size: clamp(1.65rem, 8vw, 2.3rem);
-    }
-  }
-  .mix__body {
-    display: grid;
-    gap: 0.8rem;
-    justify-items: start;
   }
   .mix__title {
     font-size: var(--step-3);
