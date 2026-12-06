@@ -6,7 +6,7 @@ import PageHero from '@/components/PageHero.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import Icon from '@/components/Icon.astro';
 import MediaGallery from '@/components/react/MediaGallery';
-import { site, bio, highlights, residencies, equipment, rider, brandGuidelines, brands, flyerCaptions, musicStyle, genres } from '@/data/site';
+import { site, bio, equipment, rider, brandGuidelines, flyerCaptions, musicStyle, genres } from '@/data/site';
 import { getEvents, careerStats } from '@/lib/events';
 import { img, imageItem } from '@/lib/media';
 
@@ -107,66 +107,36 @@ const trajectoryStats = careerStats(eventsData);
     </div>
   </section>
 
-  <!-- HITOS -->
-  <section class="section section--tight" id="hitos" aria-labelledby="hitos-title">
-    <div class="container">
-      <SectionHeader eyebrow="Hitos" title="Trayectoria" id="hitos-title" />
-      
-
-<div class="stats stats--trajectory" data-reveal>
-  {
-    trajectoryStats.map((s) => (
-      <div class="stat">
-        <dt class="stat__label">{s.label}</dt>
-        <dd class="stat__value">
-          <span aria-hidden="true">
-            <span class="stat__prefix">{s.prefix}</span>
-            <span>{new Intl.NumberFormat('es-ES').format(s.value)}</span>
-          </span>
-          <span class="sr-only">
-            {s.prefix}{s.value} {s.label}
-          </span>
-        </dd>
-      </div>
-    ))
-  }
-
-  <div class="stat stat--brand">
-    <dt class="stat__label">Colaboración de marca</dt>
-    <dd class="stat__value stats-brand__name">Martin Miller’s Gin</dd>
-  </div>
-</div>
-
-      <div class="hitos-cols">
-        <div data-reveal>
-          <h3 class="h3 col-title">Eventos destacados</h3>
-          <ul role="list" class="line-list">
-            {
-              highlights.map((h) => (
-                <li>
-                  <span>
-                    <strong>{h.event} {h.year}</strong> · {h.place}
-                  </span>
-                  <span class="mono muted">{h.audience}</span>
-                </li>
-              ))
-            }
-          </ul>
+  <!-- HITOS · TRAYECTORIA -->
+  <section class="section" id="hitos" aria-labelledby="hitos-title">
+    <div class="container intro">
+      <div class="intro__copy">
+        <div class="intro__text" data-reveal>
+          <p class="eyebrow">Trayectoria</p>
+          <h2 class="h2" id="hitos-title">Shows que forman parte del <span class="accent">ocio nocturno</span></h2>
+          <p class="lead">{bio.lead}</p>
+          <p class="prose">{bio.paragraphs[0]} {bio.paragraphs[1]}</p>
         </div>
-        <div data-reveal style="--delay:100ms">
-          <h3 class="h3 col-title">Residencias anteriores</h3>
-          <ul role="list" class="line-list">
-            {
-              residencies.map((r) => (
-                <li>
-                  <strong>{r.name}</strong>
-                  <span class="muted">{r.place}</span>
-                </li>
-              ))
-            }
-          </ul>
-          <h3 class="h3 col-title">Salas, marcas y eventos</h3>
-          <ul role="list" class="tag-cloud">{brands.map((b) => <li class="chip">{b}</li>)}</ul>
+      </div>
+
+      <div class="stats" data-reveal style="--delay:120ms">
+        {
+          [...trajectoryStats].map((s) => (
+            <div class="stat">
+              <dt class="stat__label">{s.label}</dt>
+              <dd class="stat__value">
+                <span aria-hidden="true">
+                  <span class="stat__prefix">{s.prefix}</span>
+                  <span data-count={s.value}>{new Intl.NumberFormat('es-ES').format(s.value)}</span>
+                </span>
+                <span class="sr-only">{s.prefix}{s.value} {s.label}</span>
+              </dd>
+            </div>
+          ))
+        }
+        <div class="stat stat--brand">
+          <dt class="stat__label">Colaboración de marca</dt>
+          <dd class="stat__value stats-brand__name">Martin Miller’s Gin</dd>
         </div>
       </div>
     </div>
