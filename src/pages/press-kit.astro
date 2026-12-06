@@ -59,13 +59,13 @@ const trajectoryStats = careerStats(eventsData);
     imagePosition="center 25%"
     sections={[
       { href: '#esencia', label: 'Esencia' },
-      { href: '#hitos', label: 'Hitos' },
       { href: '#estilo', label: 'Estilo' },
-      { href: '#dossier', label: 'Dossier' },
-      { href: '#media', label: 'Fotos' },
-      { href: '#flyers', label: 'Flyers' },
+      { href: '#hitos', label: 'Hitos' },
       { href: '#rider', label: 'Equipo y rider' },
       { href: '#marca', label: 'Marca' },
+      { href: '#media', label: 'Más de Z4YLON' },
+      { href: '#flyers', label: 'Flyers de eventos' },
+      { href: '#dossier', label: 'Dossier oficial' },
     ]}
   >
     <div class="hero-actions">
@@ -88,6 +88,21 @@ const trajectoryStats = careerStats(eventsData);
           <p class="lead">{bio.lead}</p>
           {bio.paragraphs.map((p) => <p>{p}</p>)}
         </div>
+      </div>
+    </div>
+  </section>
+
+    <section class="section section--tight style" id="estilo" aria-labelledby="estilo-title">
+    <div class="container style__grid">
+      <div data-reveal>
+        <p class="eyebrow">Estilo</p>
+        <h2 class="h2" id="estilo-title">DJ Open Format</h2>
+      </div>
+      <div class="prose" data-reveal style="--delay:100ms">
+        {musicStyle.slice(1).map((p) => <p>{p}</p>)}
+        <ul role="list" class="style__genres" aria-label="Géneros habituales">
+          {genres.map((g) => <li class="chip">{g}</li>)}
+        </ul>
       </div>
     </div>
   </section>
@@ -157,63 +172,7 @@ const trajectoryStats = careerStats(eventsData);
     </div>
   </section>
 
-  <section class="section section--tight style" id="estilo" aria-labelledby="estilo-title">
-    <div class="container style__grid">
-      <div data-reveal>
-        <p class="eyebrow">Estilo</p>
-        <h2 class="h2" id="estilo-title">DJ Open Format</h2>
-      </div>
-      <div class="prose" data-reveal style="--delay:100ms">
-        {musicStyle.slice(1).map((p) => <p>{p}</p>)}
-        <ul role="list" class="style__genres" aria-label="Géneros habituales">
-          {genres.map((g) => <li class="chip">{g}</li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- DOSSIER -->
-  <section class="section" id="dossier" aria-labelledby="dossier-title">
-    <div class="container">
-      <div class="split">
-        <SectionHeader eyebrow="Dossier oficial" title="Consúltalo online" id="dossier-title" lead="Pulsa cualquier página para verla a pantalla completa y pasa de una a otra con las flechas del teclado o deslizando." />
-        <a class="btn" href={site.dossierPdf} download><Icon name="download" /> Descargar PDF</a>
-      </div>
-      <MediaGallery client:idle={{ timeout: 1500 }} items={dossier} layout="reel" ratio="1448 / 2048" label="Páginas del dossier oficial" sizes="260px" />
-    </div>
-  </section>
-
-  <!-- MEDIA -->
-  <section class="section" id="media" aria-labelledby="media-title">
-    <div class="container">
-      <SectionHeader eyebrow="Más de Z4YLON" title="Fotos de prensa" id="media-title" lead="Imágenes oficiales para cartelería y medios. Abre una foto y usa el botón de descarga para obtenerla en alta resolución." />
-      <MediaGallery client:idle={{ timeout: 1500 }} items={pressPhotos} layout="masonry" min="260px" label="Fotos de prensa" sizes="(min-width: 1024px) 30vw, 50vw" />
-
-      <div class="brand-assets" data-reveal>
-        {
-          brandAssets.map((b) => (
-            <a class="asset" href={b.file} download>
-              <span class="asset__img">
-                <Image src={b.src} alt="" width={240} />
-              </span>
-              <span class="asset__label">{b.label}</span>
-              <Icon name="download" />
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- FLYERS -->
-  <section class="section" id="flyers" aria-labelledby="flyers-title">
-    <div class="container">
-      <SectionHeader eyebrow="Flyers de eventos" title="En cartel" id="flyers-title" lead="Una muestra de los carteles de sus shows, diseñados en su mayoría por el propio artista." />
-      <MediaGallery client:idle={{ timeout: 1500 }} items={flyers} layout="grid" ratio="9 / 16" min="170px" label="Flyers de eventos" sizes="(min-width: 1024px) 16vw, 45vw" />
-    </div>
-  </section>
-
-  <!-- EQUIPO + RIDER -->
+<!-- EQUIPO + RIDER -->
   <section class="section" id="rider" aria-labelledby="rider-title">
     <div class="container">
       <SectionHeader eyebrow="Equipo y rider" title="Técnica al servicio del show" id="rider-title" />
@@ -288,7 +247,48 @@ const trajectoryStats = careerStats(eventsData);
         <figcaption class="muted">Versiones completa y reducida del logo oficial en 3D.</figcaption>
       </figure>
     </div>
+  </section><!-- MEDIA -->
+  <section class="section" id="media" aria-labelledby="media-title">
+    <div class="container">
+      <SectionHeader eyebrow="Más de Z4YLON" title="Fotos de prensa" id="media-title" lead="Imágenes oficiales para cartelería y medios. Abre una foto y usa el botón de descarga para obtenerla en alta resolución." />
+      <MediaGallery client:idle={{ timeout: 1500 }} items={pressPhotos} layout="masonry" min="260px" label="Fotos de prensa" sizes="(min-width: 1024px) 30vw, 50vw" />
+
+      <div class="brand-assets" data-reveal>
+        {
+          brandAssets.map((b) => (
+            <a class="asset" href={b.file} download>
+              <span class="asset__img">
+                <Image src={b.src} alt="" width={240} />
+              </span>
+              <span class="asset__label">{b.label}</span>
+              <Icon name="download" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
   </section>
+
+  <!-- FLYERS -->
+  <section class="section" id="flyers" aria-labelledby="flyers-title">
+    <div class="container">
+      <SectionHeader eyebrow="Flyers de eventos" title="En cartel" id="flyers-title" lead="Una muestra de los carteles de sus shows, diseñados en su mayoría por el propio artista." />
+      <MediaGallery client:idle={{ timeout: 1500 }} items={flyers} layout="grid" ratio="9 / 16" min="170px" label="Flyers de eventos" sizes="(min-width: 1024px) 16vw, 45vw" />
+    </div>
+  </section>
+
+  <!-- DOSSIER -->
+  <section class="section" id="dossier" aria-labelledby="dossier-title">
+    <div class="container">
+      <div class="split">
+        <SectionHeader eyebrow="Dossier oficial" title="Consúltalo online" id="dossier-title" lead="Pulsa cualquier página para verla a pantalla completa y pasa de una a otra con las flechas del teclado o deslizando." />
+        <a class="btn" href={site.dossierPdf} download><Icon name="download" /> Descargar PDF</a>
+      </div>
+      <MediaGallery client:idle={{ timeout: 1500 }} items={dossier} layout="reel" ratio="1448 / 2048" label="Páginas del dossier oficial" sizes="260px" />
+    </div>
+  </section>
+
+  
 </Base>
 
 <style>
