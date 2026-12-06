@@ -17,7 +17,6 @@ import { parts, privateInfo } from '@/lib/format';
 import logo from '@/assets/brand/logo-full.png';
 import heroPhoto from '@/assets/presskit/photo-2026.jpg';
 import smokePoster from '@/assets/posters/bg-smoke.jpg';
-import coverAfro from '@/assets/music/mc-afro-2026.jpg';
 
 const events = await getEvents();
 const stats = careerStats(events);
@@ -230,7 +229,7 @@ const collage = [
 
         <article class="feature-mix" data-reveal>
           <div class="feature-mix__cover">
-            <Image src={coverAfro} alt={`Portada de la sesión ${latest.title}`} widths={[320, 520, 720]} sizes="(min-width: 900px) 360px, 80vw" />
+            <video class="feature-mix__video" autoplay muted loop playsinline preload="metadata" aria-label={`Vídeo de la sesión ${latest.title}`}><source src="https://video.wixstatic.com/video/c7a391_952bc1c87cac4774a5e99b6e0a38b57a/1080p/mp4/file.mp4" type="video/mp4" /></video>
           </div>
           <div class="feature-mix__body">
             <p class="eyebrow">Nueva sesión · {latest.edition}</p>
