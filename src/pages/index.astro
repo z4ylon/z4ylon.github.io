@@ -9,7 +9,7 @@ import AmbientVideo from '@/components/react/AmbientVideo';
 import ShowsExplorer from '@/components/react/ShowsExplorer';
 import MediaGallery from '@/components/react/MediaGallery';
 import PlaySessionButton from '@/components/react/PlaySessionButton';
-import { site, genres, bio, highlights, residencies, sharedLineup, services, sessions, socials, venues } from '@/data/site';
+import { site, genres, bio, services, sessions, socials, venues } from '@/data/site';
 import { getEvents, careerStats } from '@/lib/events';
 import { img, videoItem } from '@/lib/media';
 import { formatDuration } from '@/lib/player';
@@ -43,11 +43,7 @@ const live = await Promise.all(
 
 const latest = sessions[0];
 const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
-const collage = [
-  { src: img('home/home-02.jpeg'), alt: 'Z4YLON mezclando en una Denon Prime 4 iluminada en azul' },
-  { src: img('home/home-07.jpeg'), alt: 'Z4YLON celebrando con el público en un festival nocturno' },
-  { src: img('home/home-04.jpg'), alt: 'Escenario del Holi Colours Festival con Z4YLON en cabina' },
-];
+
 ---
 
 <Base heroOverlap>
@@ -109,88 +105,32 @@ const collage = [
   </section>
 
 
-  <!-- INTRO + STATS -->
-
-<section class="section" id="intro" aria-labelledby="intro-title">
-  <div class="container intro">
-    <div class="intro__copy">
-      <div class="intro__text" data-reveal>
-        <p class="eyebrow">Trayectoria</p>
-        <h2 class="h2" id="intro-title">Shows que forman parte del <span class="accent">ocio nocturno</span></h2>
-        <p class="lead">{bio.lead}</p>
-        <p class="prose">{bio.paragraphs[0]} {bio.paragraphs[1]}</p>
-      </div>
-    </div>
-
-    <div class="stats" data-reveal style="--delay:120ms">
-      {
-        [...stats].map((s) => (
-          <div class="stat">
-            <dt class="stat__label">{s.label}</dt>
-            <dd class="stat__value">
-              <span aria-hidden="true">
-                <span class="stat__prefix">{s.prefix}</span>
-                <span data-count={s.value}>{new Intl.NumberFormat('es-ES').format(s.value)}</span>
-              </span>
-              <span class="sr-only">{s.prefix}{s.value} {s.label}</span>
-            </dd>
-          </div>
-        ))
-      }
-
-      <div class="stat stat--brand">
-        <dt class="stat__label">Colaboración de marca</dt>
-        <dd class="stat__value stats-brand__name">Martin Miller’s Gin</dd>
-      </div>
-    </div>
-
-  </div>
-  <div class="container hitos__grid">
-      <div class="hitos__collage" data-reveal aria-hidden="false">
+  <!-- HITOS -->
+  <section class="section section--tight" id="intro" aria-labelledby="hitos-title">
+    <div class="container">
+      <SectionHeader eyebrow="Hitos" title="Trayectoria" id="hitos-title" />
+      <div class="stats stats--trajectory" data-reveal>
         {
-          collage.map((c, i) => (
-            <figure class:list={['hitos__img', `hitos__img--${i + 1}`]}>
-              <Picture src={c.src} formats={['avif', 'webp']} widths={[360, 600, 900]} sizes="(min-width: 1024px) 30vw, 60vw" alt={c.alt} layout="none" />
-            </figure>
+          [...stats].map((s) => (
+            <div class="stat">
+              <dt class="stat__label">{s.label}</dt>
+              <dd class="stat__value">
+                <span aria-hidden="true">
+                  <span class="stat__prefix">{s.prefix}</span>
+                  <span data-count={s.value}>{new Intl.NumberFormat('es-ES').format(s.value)}</span>
+                </span>
+                <span class="sr-only">{s.prefix}{s.value} {s.label}</span>
+              </dd>
+            </div>
           ))
         }
-      </div>
-      <div>
-        <SectionHeader title="Eventos <span class='accent'>destacados</span>" id="hitos-title" />
-        <ol class="hitos__list" role="list">
-          {
-            highlights.map((h, i) => (
-              <li data-reveal style={`--delay:${i * 60}ms`}>
-                <span class="hitos__year mono">{h.year}</span>
-                <span class="hitos__event">
-                  <strong>{h.event}</strong>
-                  <span class="muted">{h.place}</span>
-                </span>
-                <span class="hitos__aud">{h.audience}</span>
-              </li>
-            ))
-          }
-        </ol>
-        <div class="residencies" data-reveal>
-          <h2 class="h2">RESIDENCIAS <span class="accent">ANTERIORES</span></h2>
-          <ul role="list" class="residencies__list">
-            {residencies.map((r) => (
-              <li>
-                <strong>{r.name}</strong>
-                <span class="muted">{r.place}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div class="lineup" data-reveal>
-          <p class="eyebrow">Ha compartido cartel con</p>
-          <ul role="list">{sharedLineup.map((a) => <li>{a}</li>)}</ul>
+        <div class="stat stat--brand">
+          <dt class="stat__label">Colaboración de marca</dt>
+          <dd class="stat__value stats-brand__name">Martin Miller’s Gin</dd>
         </div>
       </div>
     </div>
-
-</section>
-
+  </section>
 
   <!-- ASÍ LO VIVIMOS -->
   <section class="section live" aria-labelledby="live-title">
