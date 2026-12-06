@@ -36,8 +36,8 @@ export default function PlaySessionButton({ sessionKey, title, variant = 'primar
         onClick={() => requestPlay(sessionKey)}
         aria-pressed={playing}
       >
-        <span>{playing ? 'Sonando' : label}</span>
-        <Icon name={playing ? 'volume' : 'play'} size={34} />
+        <span className="mix-show-button__label">{playing ? 'Sonando' : label}</span>
+        <span className="mix-show-button__icon"><Icon name={playing ? 'volume' : 'play'} size={18} /></span>
         <span className="sr-only">: {title}</span>
       </button>
     );
