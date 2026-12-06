@@ -247,6 +247,11 @@ const collage = [
                   <ul role="list" class="feature-mix__tags" aria-label="Estilos">
                     {latest.tags.map((t) => <li class="chip">{t}</li>)}
                   </ul>
+                  <div class="feature-mix__follow-block">
+                    <h4>No te pierdas el próximo show</h4>
+                    <p>Sigue a Z4YLON en Bandsintown y recibe un aviso por email y en el móvil cada vez que anuncie una fecha.</p>
+                    <a class="btn btn--sm" href={site.bandsintown} target="_blank" rel="noopener noreferrer">Seguir en Bandsintown <Icon name="arrowUpRight" size={16} /></a>
+                  </div>
                 </div>
               </details>
             </div>
@@ -972,6 +977,27 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     background: var(--surface);
     box-shadow: var(--shadow);
   }
+  .feature-mix__follow-block {
+    display: grid;
+    gap: 0.55rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+  }
+  .feature-mix__follow-block h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .feature-mix__follow-block p {
+    margin: 0;
+    max-width: 58ch;
+    color: var(--text-2);
+    font-size: 0.92rem;
+  }
+  .feature-mix__follow-block .btn {
+    justify-self: start;
+    margin-top: 0.2rem;
+  }
   :global(.mix-show-button) {
     display: inline-flex;
     align-items: center;
@@ -1017,7 +1043,7 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   @media (min-width: 761px) {
     .feature-mix__body:has(.feature-mix__details[open]) {
-      padding-bottom: 7rem;
+      padding-bottom: 10rem;
     }
   }
   @media (max-width: 760px) {
