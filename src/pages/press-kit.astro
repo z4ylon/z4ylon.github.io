@@ -99,12 +99,66 @@ const collage = [
   </section>
 
     <section class="section section--tight style" id="estilo" aria-labelledby="estilo-title">
-    <div class="container style__grid">
-      <div data-reveal>
+    <div class="container style__layout">
+      <div class="style__heading" data-reveal>
         <p class="eyebrow">Estilo</p>
         <h2 class="h2" id="estilo-title">DJ Open Format</h2>
       </div>
-      <div class="prose" data-reveal style="--delay:100ms">
+
+      <!-- PROPUESTA VISUAL · ESTILO OPEN FORMAT -->
+      <div class="style-showcase" data-reveal aria-label="Estilos musicales de Z4YLON">
+        <div class="style-showcase__intro">
+          <p class="eyebrow">Una selección · múltiples generaciones</p>
+          <p class="style-showcase__statement">De los grandes clásicos a los sonidos que <span class="accent">mueven la pista.</span></p>
+        </div>
+        <div class="style-showcase__groups">
+          <article class="style-group style-group--wide">
+            <span class="style-group__number">01</span>
+            <div>
+              <p class="style-group__label">Clásicos &amp; hits</p>
+              <h3>80s <i>·</i> 90s <i>·</i> 2000s</h3>
+              <p class="style-group__genres">POP <span>·</span> ROCK</p>
+            </div>
+            <span class="style-group__context">Weddings · Events</span>
+          </article>
+          <article class="style-group">
+            <span class="style-group__number">02</span>
+            <div>
+              <p class="style-group__label">Urban &amp; latin</p>
+              <h3>R&amp;B <i>·</i> REGGAETÓN</h3>
+              <p class="style-group__genres">DEMBOW</p>
+            </div>
+          </article>
+          <article class="style-group">
+            <span class="style-group__number">03</span>
+            <div>
+              <p class="style-group__label">Dance &amp; electronic</p>
+              <h3>NU DISCO <i>·</i> EDM</h3>
+              <p class="style-group__genres">EURODANCE</p>
+            </div>
+          </article>
+          <article class="style-group">
+            <span class="style-group__number">04</span>
+            <div>
+              <p class="style-group__label">House sounds</p>
+              <h3>HOUSE <i>·</i> AFRO</h3>
+              <p class="style-group__genres">DEEP <span>·</span> TROPICAL</p>
+            </div>
+          </article>
+          <article class="style-group">
+            <span class="style-group__number">05</span>
+            <div>
+              <p class="style-group__label">Club &amp; bass</p>
+              <h3>TECHNO <i>·</i> BASS</h3>
+              <p class="style-group__genres">BREAKS <span>·</span> HARD</p>
+            </div>
+            <span class="style-group__context">Clubs · Festivals</span>
+          </article>
+        </div>
+        <p class="style-showcase__footer">Una sesión construida a medida del público, el momento y el evento.</p>
+      </div>
+
+      <div class="style__legacy prose" data-reveal style="--delay:100ms">
         {musicStyle.slice(1).map((p) => <p>{p}</p>)}
         <ul role="list" class="style__genres" aria-label="Géneros habituales">
           {genres.map((g) => <li class="chip">{g}</li>)}
@@ -711,12 +765,119 @@ const collage = [
   }
 
 
-  .style__grid {
+  .style__layout {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: var(--space-l);
-    padding-block: var(--space-l);
-    border-block: 1px solid var(--line);
+  }
+  .style__heading {
+    padding-bottom: var(--space-m);
+    border-bottom: 1px solid var(--line);
+  }
+  .style-showcase {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    padding-block: clamp(1rem, 2vw, 1.75rem) var(--space-l);
+    border-bottom: 1px solid var(--line);
+  }
+  .style-showcase__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: var(--space-l);
+    align-items: end;
+  }
+  .style-showcase__intro .eyebrow { margin: 0; }
+  .style-showcase__statement {
+    max-width: 17ch;
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 3.6rem);
+    font-weight: 900;
+    font-variation-settings: 'wdth' 70;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+  }
+  .style-showcase__groups {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .style-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    min-width: 0;
+    min-height: 220px;
+    padding: clamp(0.85rem, 1.5vw, 1.4rem);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(155deg, var(--surface), transparent 75%);
+    transition: background 180ms ease, border-color 180ms ease;
+  }
+  .style-group:hover {
+    background: linear-gradient(155deg, rgb(153 0 51 / 0.16), transparent 78%);
+  }
+  .style-group__number {
+    color: var(--brand-hi);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+  .style-group__label {
+    margin: 0 0 0.65rem;
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .style-group h3 {
+    margin: 0;
+    font-size: clamp(1.15rem, 1.7vw, 1.8rem);
+    font-weight: 900;
+    font-variation-settings: 'wdth' 65;
+    line-height: 0.98;
+    overflow-wrap: anywhere;
+  }
+  .style-group h3 i {
+    color: var(--brand-hi);
+    font-style: normal;
+  }
+  .style-group__genres {
+    margin: 0.7rem 0 0;
+    color: var(--text-2);
+    font-size: clamp(0.8rem, 1vw, 1rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .style-group__genres span { color: var(--brand-hi); }
+  .style-group__context {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .style-showcase__footer {
+    margin: 0;
+    color: var(--text-2);
+    font-size: var(--step-0);
+  }
+  .style__legacy {
+    padding-top: var(--space-m);
+  }
+  @media (max-width: 1000px) {
+    .style-showcase__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .style-showcase__intro { grid-template-columns: 1fr; gap: 0.75rem; }
+    .style-showcase__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .style-group { min-height: 185px; }
+  }
+  @media (max-width: 380px) {
+    .style-showcase__groups { grid-template-columns: 1fr; }
+    .style-group { min-height: 150px; }
   }
   .style__genres {
     display: flex;
@@ -929,7 +1090,6 @@ const collage = [
   @media (max-width: 860px) {
     .bio,
     .hitos-cols,
-    .style__grid,
     .gear,
     .rider,
     .marca {
