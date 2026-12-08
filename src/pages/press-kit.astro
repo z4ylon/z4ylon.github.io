@@ -310,18 +310,12 @@ const collage = [
         </ol>
         <p class="rules__outro">{brandGuidelines.outro}</p>
       </div>
+      <div class="marca__visual">
       <figure class="marca__logos" data-reveal>
         <Image src={img('brand/logo-3d-bevel.png')} alt="Logo oficial de Z4YLON en versión 3D" widths={[400, 800]} sizes="(min-width: 900px) 40vw, 90vw" />
         <Image src={img('brand/isotipo-3d.png')} alt="Isotipo reducido de Z4YLON en 3D" widths={[160, 320]} sizes="160px" class="marca__iso" />
         <figcaption class="muted">Versiones completa y reducida del logo oficial en 3D.</figcaption>
       </figure>
-    </div>
-  </section><!-- MEDIA -->
-  <section class="section" id="media" aria-labelledby="media-title">
-    <div class="container">
-      <SectionHeader eyebrow="Más de Z4YLON" title="Fotos de prensa" id="media-title" lead="Imágenes oficiales para cartelería y medios. Abre una foto y usa el botón de descarga para obtenerla en alta resolución." />
-      <MediaGallery client:idle={{ timeout: 1500 }} items={pressPhotos} layout="masonry" min="260px" label="Fotos de prensa" sizes="(min-width: 1024px) 30vw, 50vw" />
-
       <div class="brand-assets" data-reveal>
         {
           brandAssets.map((b) => (
@@ -335,6 +329,13 @@ const collage = [
           ))
         }
       </div>
+      </div>
+    </div>
+  </section><!-- MEDIA -->
+  <section class="section" id="media" aria-labelledby="media-title">
+    <div class="container">
+      <SectionHeader eyebrow="Más de Z4YLON" title="Fotos de prensa" id="media-title" lead="Imágenes oficiales para cartelería y medios. Abre una foto y usa el botón de descarga para obtenerla en alta resolución." />
+      <MediaGallery client:idle={{ timeout: 1500 }} items={pressPhotos} layout="masonry" min="260px" label="Fotos de prensa" sizes="(min-width: 1024px) 30vw, 50vw" />
     </div>
   </section>
 
@@ -929,11 +930,17 @@ const collage = [
   .split :global(.section-header) {
     margin-bottom: 3rem;
   }
+  .marca__visual {
+    display: grid;
+    align-content: start;
+    gap: var(--space-m);
+    min-width: 0;
+  }
   .brand-assets {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 1rem;
-    margin-top: var(--space-l);
+    margin-top: 0;
   }
   .asset {
     display: grid;
