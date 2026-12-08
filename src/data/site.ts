@@ -77,8 +77,8 @@ export const bio = {
 
 export const musicStyle = [
   'Z4YLON se caracteriza por su versatilidad en cabina, desarrollándose como DJ Open Format y adaptando su selección musical a cada tipo de público y contexto.',
-  'Su rango abarca desde sonidos urbanos y comerciales hasta propuestas underground, construyendo sets dinámicos que priorizan la energía de pista, el local, el público y la conexión con la audiencia.',
-  'Su criterio musical, técnica y lectura del ambiente le permiten ofrecer experiencias consistentes, dinámicas y adaptadas que invitan al público a quedarse hasta el final y a repetir.',
+  'Una propuesta musical versátil que conecta generaciones, estilos y ambientes. Desde los grandes clásicos y los éxitos actuales hasta la música urbana y la electrónica, cada sesión se construye a medida del público y del evento.',
+  'Adaptabilidad, lectura de pista y selección musical para crear experiencias que se recuerdan.',
 ];
 
 export const highlights = [
