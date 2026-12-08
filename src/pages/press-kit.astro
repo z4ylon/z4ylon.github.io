@@ -115,9 +115,7 @@ const collage = [
             <div class="style-group__body">
               <span class="style-group__number">01</span>
               <p class="style-group__label">Clásicos &amp; hits</p>
-              <h3>80s <i>·</i> 90s <i>·</i> 2000s</h3>
-              <p class="style-group__genres">POP <span>·</span> ROCK</p>
-              <span class="style-group__context">Weddings · Events</span>
+              <h3>80s <i>·</i> 90s <i>·</i> 2000s <i>·</i> POP <i>·</i> ROCK</h3>
             </div>
           </article>
           <article class="style-group">
@@ -125,8 +123,7 @@ const collage = [
             <div class="style-group__body">
               <span class="style-group__number">02</span>
               <p class="style-group__label">Urban &amp; latin</p>
-              <h3>R&amp;B <i>·</i> REGGAETÓN</h3>
-              <p class="style-group__genres">DEMBOW</p>
+              <h3>R&amp;B <i>·</i> REGGAETÓN <i>·</i> DEMBOW</h3>
             </div>
           </article>
           <article class="style-group">
@@ -134,8 +131,7 @@ const collage = [
             <div class="style-group__body">
               <span class="style-group__number">03</span>
               <p class="style-group__label">Dance &amp; electronic</p>
-              <h3>NU DISCO <i>·</i> EDM</h3>
-              <p class="style-group__genres">EURODANCE</p>
+              <h3>NU DISCO <i>·</i> EDM <i>·</i> EURODANCE</h3>
             </div>
           </article>
           <article class="style-group">
@@ -143,8 +139,7 @@ const collage = [
             <div class="style-group__body">
               <span class="style-group__number">04</span>
               <p class="style-group__label">House sounds</p>
-              <h3>HOUSE <i>·</i> AFRO</h3>
-              <p class="style-group__genres">DEEP <span>·</span> TROPICAL</p>
+              <h3>HOUSE <i>·</i> AFRO <i>·</i> DEEP <i>·</i> TROPICAL</h3>
             </div>
           </article>
           <article class="style-group">
@@ -152,9 +147,7 @@ const collage = [
             <div class="style-group__body">
               <span class="style-group__number">05</span>
               <p class="style-group__label">Club &amp; bass</p>
-              <h3>TECHNO <i>·</i> BASS</h3>
-              <p class="style-group__genres">BREAKS <span>·</span> HARD</p>
-              <span class="style-group__context">Clubs · Festivals</span>
+              <h3>TECHNO <i>·</i> BASS <i>·</i> BREAKS <i>·</i> HARD</h3>
             </div>
           </article>
         </div>
@@ -814,9 +807,18 @@ const collage = [
   .style-group :global(picture) {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    position: relative;
+    aspect-ratio: 9 / 16;
     overflow: hidden;
     background: var(--surface-2);
+  }
+  .style-group :global(picture)::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 12%, transparent 42%);
   }
   .style-group :global(img) {
     display: block;
@@ -828,7 +830,7 @@ const collage = [
   .style-group:hover :global(img) { transform: scale(1.035); }
   .style-group__body {
     display: grid;
-    grid-template-rows: auto minmax(2.2em, auto) minmax(2.2em, auto) minmax(1.4em, auto) auto;
+    grid-template-rows: auto minmax(2.2em, auto) auto;
     align-content: start;
     gap: 0.55rem;
     min-width: 0;
@@ -851,33 +853,16 @@ const collage = [
   .style-group h3 {
     align-self: start;
     margin: 0;
-    font-size: clamp(1rem, 1.45vw, 1.65rem);
+    font-size: clamp(0.78rem, 1.12vw, 1.2rem);
     font-weight: 900;
     font-variation-settings: 'wdth' 65;
     line-height: 0.98;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    text-wrap: pretty;
   }
   .style-group h3 i {
     color: var(--brand-hi);
     font-style: normal;
-  }
-  .style-group__genres {
-    align-self: start;
-    margin: 0;
-    color: var(--text-2);
-    font-size: clamp(0.75rem, 0.95vw, 0.95rem);
-    font-weight: 800;
-    letter-spacing: 0.04em;
-  }
-  .style-group__genres span { color: var(--brand-hi); }
-  .style-group__context {
-    align-self: end;
-    min-height: 1.2em;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
   @media (max-width: 1000px) {
     .style-showcase__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -889,7 +874,6 @@ const collage = [
   }
   @media (max-width: 380px) {
     .style-showcase__groups { grid-template-columns: 1fr; }
-    .style-group :global(picture) { aspect-ratio: 5 / 4; }
   }
   .hitos-cols {
     display: grid;
