@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T13:54:13.031Z",
+  "fetchedAt": "2026-12-09T15:53:37.067Z",
   "upcoming": [
     {
       "id": "109193959",
@@ -47,6 +47,22 @@
         "Z4YLON"
       ],
       "url": "https://www.bandsintown.com/e/109193967",
+      "soldOut": false
+    },
+    {
+      "id": "109262400",
+      "date": "2027-09-11T09:00:00",
+      "end": "2027-09-11T23:30:00",
+      "title": "EVENTO PRIVADO: Boda (TBA, Spain)",
+      "venue": "EVENTO PRIVADO: Boda (TBA, Spain)",
+      "city": "Córdoba",
+      "region": "",
+      "country": "Spain",
+      "description": "",
+      "lineup": [
+        "Z4YLON"
+      ],
+      "url": "https://www.bandsintown.com/e/109262400",
       "soldOut": false
     },
     {
