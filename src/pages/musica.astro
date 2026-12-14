@@ -92,6 +92,21 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
 
   <section class="section" id="playlists" aria-labelledby="playlists-title">
     <div class="container">
+      <article class="feature-playlist" data-reveal>
+        <div class="feature-playlist__body">
+          <p class="eyebrow">Selección musical</p>
+          <h3 class="h2">Z4YLON EN SPOTIFY</h3>
+          <p class="feature-playlist__text">Descubre nuevos sonidos con una selecta lista de tracks enfocados a la escena bass de artistas internacionales.</p>
+        </div>
+        <iframe
+          class="feature-playlist__embed"
+          src="https://open.spotify.com/embed/playlist/36evEgDDe1JrvWjOXKD2CN?utm_source=generator&theme=0"
+          title="Playlist Z4YLON en Spotify"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </article>
       <SectionHeader eyebrow="Spotify" title="#THEZ4YLONPLAYLIST" id="playlists-title" lead="Selecciones mensuales con los temas que están sonando en cabina." />
       <div class="playlists">
         {playlists.map((p, i) => <SpotifyEmbed client:idle={{ timeout: 1500 }} id={p.id} title={p.title} edition={p.edition} cover={playlistCovers[i]} />)}
@@ -416,6 +431,39 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     flex-wrap: wrap;
     gap: 0.4rem;
   }
+  .feature-playlist {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-l);
+    align-items: center;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: var(--radius-l);
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(70% 90% at 0% 0%, rgb(40 160 160 / 0.14), transparent 60%),
+      linear-gradient(180deg, var(--surface), var(--bg-2));
+  }
+  .feature-playlist__body {
+    display: grid;
+    justify-items: start;
+    gap: 0.8rem;
+    min-width: 0;
+  }
+  .feature-playlist__text {
+    color: var(--text-2);
+    max-width: 52ch;
+  }
+  .feature-playlist__embed {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 352px;
+    border: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg);
+  }
   .playlists {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -483,7 +531,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     transform: scale(1.015);
   }
   @media (max-width: 800px) {
-    .mix--feature, .playlists { grid-template-columns: 1fr; }
+    .feature-playlist, .mix--feature, .playlists { grid-template-columns: 1fr; }
     .mix__cover { max-width: 420px; width: 100%; }
     .mix--compact { grid-template-columns: 1fr; gap: var(--space-l); padding: clamp(1.25rem, 3vw, 2rem); }
     .mix--compact .mix__cover { max-width: 420px; }
