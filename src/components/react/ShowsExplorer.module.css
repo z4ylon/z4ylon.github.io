@@ -267,17 +267,30 @@
 .yearGroup + .yearGroup {
   margin-top: var(--space-l);
 }
+.yearTitle,
+.yearText {
+  color: transparent;
+  background: linear-gradient(135deg, var(--brand-hi), var(--brand-900));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .yearTitle {
   display: inline-block;
   font-size: var(--step-3);
   font-weight: 900;
   font-variation-settings: 'wdth' 62;
-  color: transparent;
-  background: none;
   border: 0;
   padding: 0;
-  -webkit-text-stroke: 1px var(--brand-hi);
   margin-bottom: 0.25rem;
+}
+
+.yearText {
+  font-family: var(--font-mono);
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 .empty {
   display: flex;
