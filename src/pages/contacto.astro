@@ -182,7 +182,11 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     font-size: 0.68rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--brand-hi);
+    color: transparent;
+  background-image: linear-gradient(135deg, var(--brand-hi), var(--brand-700));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   }
   .channels__text .muted {
     font-size: 0.85rem;
@@ -235,7 +239,11 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
   .process__n {
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    color: var(--brand-hi);
+    color: transparent;
+  background-image: linear-gradient(135deg, var(--brand-hi), var(--brand-700));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   }
   .process__title {
     font-size: var(--step-1);
