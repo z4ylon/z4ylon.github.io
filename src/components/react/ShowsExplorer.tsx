@@ -154,7 +154,22 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
       </div>
     );
 
-  if (variant === 'compact') return <div className={s.root}>{upcomingList}</div>;
+  if (variant === 'compact') return (
+    <div className={s.root}>
+      {upcoming.length > 0 ? (
+        upcomingGrouped.map(([y, list]) => (
+          <section key={y} className={s.yearGroup} aria-label={`Shows de ${y}`}>
+            <h3 className={s.yearTitle}>{y}</h3>
+            <ol className={s.list} role="list">
+              {list.map((e) => (
+                <EventRow key={e.id} e={e} upcoming />
+              ))}
+            </ol>
+          </section>
+        ))
+      ) : upcomingList}
+    </div>
+  );
 
   const tabs = [
     { id: 'upcoming', label: 'Próximos', count: upcoming.length },
