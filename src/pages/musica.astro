@@ -109,7 +109,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
       </article>
       <SectionHeader eyebrow="Spotify" title="#THEZ4YLONPLAYLIST" id="playlists-title" lead="Selecciones mensuales con los temas que están sonando en cabina." />
       <div class="playlists">
-        {playlists.map((p, i) => <SpotifyEmbed client:idle={{ timeout: 1500 }} id={p.id} title={p.title} edition={p.edition} cover={playlistCovers[i]} />)}
+        {playlists.map((p, i) => <SpotifyEmbed client:idle={{ timeout: 1500 }} id={p.id} title={p.title} edition={p.edition} description={p.description} cover={playlistCovers[i]} />)}
       </div>
     </div>
   </section>
