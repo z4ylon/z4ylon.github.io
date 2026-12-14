@@ -154,13 +154,25 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
       // también al volver mediante la navegación interna o el historial del navegador.
       function keepTrajectoryVideoMuted() {
         document.querySelectorAll<HTMLVideoElement>('.hitos-video__media').forEach((video) => {
+          video.autoplay = true;
+          video.playsInline = true;
           video.defaultMuted = true;
           video.muted = true;
           video.volume = 0;
-          video.addEventListener('play', () => {
-            video.muted = true;
-            video.volume = 0;
-          });
+
+          if (video.dataset.muteGuard !== 'true') {
+            video.addEventListener('play', () => {
+              video.muted = true;
+              video.volume = 0;
+            });
+            video.dataset.muteGuard = 'true';
+          }
+
+          // Fuerza el inicio también en la primera carga y al volver a la pestaña.
+          if (video.paused) {
+            const playback = video.play();
+            playback?.catch(() => {});
+          }
         });
       }
 
