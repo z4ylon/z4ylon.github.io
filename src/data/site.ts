@@ -293,10 +293,34 @@ export const sessions = [
 export type Session = (typeof sessions)[number];
 
 export const playlists = [
-  { id: '2SSbBJfw2iVYApYvy7Jv7U', title: '#THEZ4YLONPLAYLIST', edition: 'ENE 2022 · Special Birthday', cover: 'ene2022' },
-  { id: '47p32chTNlE4flRcXOkkc8', title: '#THEZ4YLONPLAYLIST', edition: 'DIC 2021', cover: 'dec2021' },
-  { id: '1MRan6cAYSDUry2vitq9jg', title: '#THEZ4YLONPLAYLIST', edition: 'NOV 2021', cover: 'nov2021' },
-  { id: '3CS845yON1vWXkLxsfMJ2w', title: '#THEZ4YLONPLAYLIST', edition: 'OCT 2021', cover: 'sep2021' },
+  {
+    id: '2SSbBJfw2iVYApYvy7Jv7U',
+    title: '#THEZ4YLONPLAYLIST',
+    edition: 'ENE 2022 · Special Birthday',
+    description: 'Edición especial con 30 grandes tracks de diversos géneros de música electrónica que te inundarán el cuerpo de energía y buenas vibras. Destacan artistas como PACCU, GORDO, LOVRA, Icona Pop, Noise Vision, Henry Fong, Michael Sparks, Valentino Khan, Twoloud, Matroda y Subsock & Evangelos entre otros.',
+    cover: 'ene2022',
+  },
+  {
+    id: '47p32chTNlE4flRcXOkkc8',
+    title: '#THEZ4YLONPLAYLIST',
+    edition: 'DIC 2021',
+    description: 'Los 15 grandes tracks de diversos géneros de música electrónica contemporánea que he descubierto este mes, incluidas en esta vibrante playlist. Destacan grandes artistas como Cat Dealers, Dom Dolla, MEDUZA, Vintage Culture, Matroda, San Pacho y Elternhouse entre muchos otros.',
+    cover: 'dec2021',
+  },
+  {
+    id: '1MRan6cAYSDUry2vitq9jg',
+    title: '#THEZ4YLONPLAYLIST',
+    edition: 'NOV 2021',
+    description: 'Los 15 grandes tracks de diversos géneros de música electrónica contemporánea que he descubierto este mes, incluidas en esta vibrante playlist. Destacan grandes artistas como Dua Lipa, Cat Dealers, GARABATTO, Bhaskar, Matroda, Vintage Culture, Nina Kraviz y Oliver Heldens entre muchos otros.',
+    cover: 'nov2021',
+  },
+  {
+    id: '3CS845yON1vWXkLxsfMJ2w',
+    title: '#THEZ4YLONPLAYLIST',
+    edition: 'OCT 2021',
+    description: 'Los 15 grandes tracks de diversos géneros de música electrónica contemporánea que he descubierto este mes, incluidas en esta vibrante playlist. Destacan grandes artistas como Martin Garrix, Calvin Harris, Castion, Oliver Heldens, Swedish House Mafia, Dog Blood, Ferreck Dawn y G.T.A. entre otros.',
+    cover: 'sep2021',
+  },
 ] as const;
 
 /** Descripción de cada flyer de src/assets/flyers (flyer-01 … flyer-24), usada como texto alternativo */
