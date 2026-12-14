@@ -11,7 +11,7 @@ type Props = {
   bandsintownUrl: string;
 };
 
-const PAGE = 18;
+const PAGE = 10;
 
 function genresOf(e: ShowEvent) {
   const line = e.description.split('\n').find((l) => /^[A-ZÁÉÍÓÚÑ&' ]+( ?[-–] ?[A-ZÁÉÍÓÚÑ&' ]+){1,}$/.test(l.trim()));
@@ -32,7 +32,7 @@ function EventRow({ e, upcoming }: { e: ShowEvent; upcoming?: boolean }) {
         <span className={s.weekday}>{p.weekday}</span>
         <span className={s.day}>{String(p.day).padStart(2, '0')}</span>
         <span className={s.month}>
-          {p.month} {p.year}
+          {p.month} <span className={s.yearText}>{p.year}</span>
         </span>
       </time>
       <div className={s.info}>
@@ -245,7 +245,7 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
 
         {filtered.length > limit && (
           <div className={s.moreWrap}>
-            <button type="button" className="btn btn--ghost" onClick={() => setLimit((l) => l + PAGE * 2)}>
+            <button type="button" className="btn btn--ghost" onClick={() => setLimit((l) => l + PAGE)}>
               <Icon name="plus" /> Mostrar más ({filtered.length - limit} restantes)
             </button>
           </div>
