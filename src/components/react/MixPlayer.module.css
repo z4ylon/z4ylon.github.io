@@ -21,7 +21,11 @@
     border-color 0.25s;
 }
 .fab:hover {
-  border-color: var(--brand-hi);
+  border-color: transparent;
+  background-image: linear-gradient(135deg, var(--brand-hi), var(--brand-700));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .fab[data-hidden] {
   opacity: 0;
@@ -61,7 +65,11 @@
   font-size: 0.66rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--brand-hi);
+  color: transparent;
+  background-image: linear-gradient(135deg, var(--brand-hi), var(--brand-700));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .fabTitle {
   font-weight: 700;
@@ -157,7 +165,11 @@
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--brand-hi);
+  color: transparent;
+  background-image: linear-gradient(135deg, var(--brand-hi), var(--brand-700));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .title {
   font-size: 0.98rem;
@@ -198,7 +210,11 @@
     background 0.2s;
 }
 .start:hover {
-  border-color: var(--brand-hi);
+  border-color: transparent;
+  background-image: linear-gradient(135deg, var(--brand-hi), var(--brand-700));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   background: rgb(212 18 74 / 0.08);
 }
 .startNote {
