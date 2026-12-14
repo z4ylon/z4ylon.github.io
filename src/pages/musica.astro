@@ -466,8 +466,22 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
   }
   .playlists {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-l) clamp(1rem, 3vw, 2.5rem);
+    grid-template-columns: 1fr;
+    gap: var(--space-l);
+  }
+  .playlists .feature-playlist {
+    margin-bottom: 0;
+  }
+  .feature-playlist__preview {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+  }
+  :global(.feature-playlist__preview img) {
+    display: block;
+    width: 100%;
+    height: 352px;
+    object-fit: cover;
   }
   .listen-row {
     display: flex;
