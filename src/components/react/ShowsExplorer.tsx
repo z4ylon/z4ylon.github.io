@@ -114,6 +114,17 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
     });
   }, [past, query, year]);
 
+  const upcomingGrouped = useMemo(() => {
+    const out: [string, ShowEvent[]][] = [];
+    for (const e of upcoming) {
+      const y = e.date.slice(0, 4);
+      const last = out[out.length - 1];
+      if (last && last[0] === y) last[1].push(e);
+      else out.push([y, [e]]);
+    }
+    return out;
+  }, [upcoming]);
+
   const grouped = useMemo(() => {
     const out: [string, ShowEvent[]][] = [];
     for (const e of filtered.slice(0, limit)) {
@@ -183,7 +194,20 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
       </div>
 
       <div role="tabpanel" id={`${uid}-panel-upcoming`} aria-labelledby={`${uid}-tab-upcoming`} hidden={tab !== 'upcoming'}>
-        {upcomingList}
+        {upcoming.length > 0 ? (
+          upcomingGrouped.map(([y, list]) => (
+            <section key={y} className={s.yearGroup} aria-labelledby={`${uid}-upcoming-y-${y}`}>
+              <h3 id={`${uid}-upcoming-y-${y}`} className={s.yearTitle}>
+                {y}
+              </h3>
+              <ol className={s.list} role="list">
+                {list.map((e) => (
+                  <EventRow key={e.id} e={e} upcoming />
+                ))}
+              </ol>
+            </section>
+          ))
+        ) : upcomingList}
       </div>
 
       <div role="tabpanel" id={`${uid}-panel-past`} aria-labelledby={`${uid}-tab-past`} hidden={tab !== 'past'}>
