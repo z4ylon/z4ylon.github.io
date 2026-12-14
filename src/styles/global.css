@@ -270,7 +270,8 @@ ol[role='list'] {
   content: '';
   width: 1.75em;
   height: 1px;
-  background: currentColor;
+  flex: 0 0 1.75em;
+  background: var(--brand-hi);
 }
 .lead {
   font-size: var(--step-1);
