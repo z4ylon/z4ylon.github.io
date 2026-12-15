@@ -34,6 +34,7 @@ export const socials = [
   { id: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@z4ylon', handle: '@z4ylon' },
   { id: 'x', label: 'X (Twitter)', href: 'https://x.com/z4ylon', handle: '@z4ylon' },
   { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/Z4ylon-DJ-Organizador-de-eventos-449745535390461/', handle: 'Z4ylon DJ' },
+  { id: 'bandsintown', label: 'Bandsintown', href: 'https://www.bandsintown.com/a/15497266', handle: 'Z4YLON' },
   { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@z4ylon', handle: '@z4ylon' },
   { id: 'twitch', label: 'Twitch', href: 'https://www.twitch.tv/z4ylon_music', handle: 'z4ylon_music' },
   { id: 'spotify', label: 'Spotify', href: 'https://open.spotify.com/user/quh6ze127xb54v109907rib37', handle: 'Z4YLON' },
