@@ -101,7 +101,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
           referrerpolicy="strict-origin-when-cross-origin"
         ></iframe>
       </article>
-      <SectionHeader eyebrow="Selección musical" title="Z4YLON EN SPOTIFY" id="playlists-title" lead="Selecciones mensuales con los temas que están sonando en cabina." />
+      <SectionHeader eyebrow="Selección musical" title="Z4YLON EN SPOTIFY · Z4YLON 2027 BANGERS" id="playlists-title" />
       <div class="playlists">
         {playlists.map((p) => <SpotifyEmbed client:idle={{ timeout: 1500 }} id={p.id} title={p.title} edition={p.edition} description={p.description} />)}
       </div>
