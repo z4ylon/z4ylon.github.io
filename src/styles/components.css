@@ -878,3 +878,38 @@
     height: 16px;
   }
 }
+
+
+/* Footer: enlaces principales con el mismo tratamiento que la navegación superior */
+.site-footer__nav .site-footer__menu-link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: var(--text-2);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.site-footer__nav .site-footer__menu-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.1rem;
+  height: 2px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-out);
+}
+.site-footer__nav .site-footer__menu-link:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+.site-footer__nav .site-footer__menu-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
