@@ -274,16 +274,6 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
                 </select>
               </div>
             </div>
-            <p className={s.resultCount}
-              {filterLabels.map((f) => (
-                <button key={f.id} type="button" className={s.year} aria-pressed={eventFilter === f.id} onClick={() => setEventFilter(f.id)}>{f.label}</button>
-              ))}
-              <label className="sr-only" htmlFor={`${uid}-upcoming-year`}>Filtrar por año</label>
-              <select id={`${uid}-upcoming-year`} className={s.yearSelect} value={year} onChange={(e) => setYear(e.target.value)}>
-                <option value="all">Filtrar por año</option>
-                {years.map((y) => <option key={y} value={y}>{y}</option>)}
-              </select>
-            </div>
             <p className={s.resultCount} role="status" aria-live="polite">
               {filteredUpcoming.length} {filteredUpcoming.length === 1 ? 'show' : 'shows'}
               {eventFilter !== 'all' ? ` · ${filterLabels.find((f) => f.id === eventFilter)?.label}` : ''}{year !== 'all' ? ` · ${year}` : ''}{upcomingQuery ? ` que coinciden con “${upcomingQuery}”` : ' próximos'}
