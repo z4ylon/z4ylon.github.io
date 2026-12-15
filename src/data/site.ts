@@ -32,11 +32,11 @@ export const nav = [
 export const socials = [
   { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/z4ylon/', handle: '@z4ylon' },
   { id: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@z4ylon', handle: '@z4ylon' },
+  { id: 'x', label: 'X (Twitter)', href: 'https://x.com/z4ylon', handle: '@z4ylon' },
+  { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/Z4ylon-DJ-Organizador-de-eventos-449745535390461/', handle: 'Z4ylon DJ' },
   { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@z4ylon', handle: '@z4ylon' },
   { id: 'twitch', label: 'Twitch', href: 'https://www.twitch.tv/z4ylon_music', handle: 'z4ylon_music' },
-  { id: 'x', label: 'X (Twitter)', href: 'https://x.com/z4ylon', handle: '@z4ylon' },
   { id: 'spotify', label: 'Spotify', href: 'https://open.spotify.com/user/quh6ze127xb54v109907rib37', handle: 'Z4YLON' },
-  { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/Z4ylon-DJ-Organizador-de-eventos-449745535390461/', handle: 'Z4ylon DJ' },
   { id: 'mixcloud', label: 'Mixcloud', href: 'https://www.mixcloud.com/Z4YLON/', handle: 'Z4YLON' },
   { id: 'soundcloud', label: 'SoundCloud', href: 'https://soundcloud.com/z4ylon', handle: 'z4ylon' },
 ] as const;
