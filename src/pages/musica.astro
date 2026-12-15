@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
@@ -12,12 +12,6 @@ import { formatDuration } from '@/lib/player';
 import { longDate } from '@/lib/format';
 
 const covers = { afro: 'music/mc-afro-2026.jpg', techbass: 'music/mc-techbass-2023.jpg', zoewie: 'music/mc-zoewie-2018.jpg' } as const;
-const playlistCovers = await Promise.all(
-  playlists.map(async (p) => {
-    const r = await getImage({ src: img(`music/playlist-${p.cover}.png`), widths: [480, 800, 1200], format: 'webp' });
-    return { src: r.src, srcset: r.srcSet.attribute };
-  }),
-);
 const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud'].includes(s.id));
 const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
 ---
@@ -109,7 +103,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
       </article>
       <SectionHeader eyebrow="Spotify" title="#THEZ4YLONPLAYLIST" id="playlists-title" lead="Selecciones mensuales con los temas que están sonando en cabina." />
       <div class="playlists">
-        {playlists.map((p, i) => <SpotifyEmbed client:idle={{ timeout: 1500 }} id={p.id} title={p.title} edition={p.edition} description={p.description} cover={playlistCovers[i]} />)}
+        {playlists.map((p) => <SpotifyEmbed client:idle={{ timeout: 1500 }} id={p.id} title={p.title} edition={p.edition} description={p.description} />)}
       </div>
     </div>
   </section>
@@ -431,7 +425,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     flex-wrap: wrap;
     gap: 0.4rem;
   }
-  .feature-playlist {
+  :global(.feature-playlist) {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: var(--space-l);
@@ -444,17 +438,17 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
       radial-gradient(70% 90% at 0% 0%, rgb(40 160 160 / 0.14), transparent 60%),
       linear-gradient(180deg, var(--surface), var(--bg-2));
   }
-  .feature-playlist__body {
+  :global(.feature-playlist__body) {
     display: grid;
     justify-items: start;
     gap: 0.8rem;
     min-width: 0;
   }
-  .feature-playlist__text {
+  :global(.feature-playlist__text) {
     color: var(--text-2);
     max-width: 52ch;
   }
-  .feature-playlist__embed {
+  :global(.feature-playlist__embed) {
     display: block;
     width: 100%;
     min-width: 0;
@@ -469,15 +463,15 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     grid-template-columns: 1fr;
     gap: var(--space-l);
   }
-  .playlists .feature-playlist {
+  :global(.playlists :global(.feature-playlist)) {
     margin-bottom: 0;
   }
-  .feature-playlist__preview {
+  :global(.feature-playlist__preview) {
     position: relative;
     padding: 0;
     overflow: hidden;
   }
-  :global(.feature-playlist__preview img) {
+  :global(:global(.feature-playlist__preview) img) {
     display: block;
     width: 100%;
     height: 352px;
@@ -545,7 +539,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     transform: scale(1.015);
   }
   @media (max-width: 800px) {
-    .feature-playlist, .mix--feature, .playlists { grid-template-columns: 1fr; }
+    :global(.feature-playlist), .mix--feature, .playlists { grid-template-columns: 1fr; }
     .mix__cover { max-width: 420px; width: 100%; }
     .mix--compact { grid-template-columns: 1fr; gap: var(--space-l); padding: clamp(1.25rem, 3vw, 2rem); }
     .mix--compact .mix__cover { max-width: 420px; }
