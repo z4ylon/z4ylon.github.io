@@ -18,9 +18,9 @@ type EventFilter = 'all' | 'festival' | 'private' | 'wedding' | 'digital';
 const filterLabels: { id: EventFilter; label: string }[] = [
   { id: 'all', label: 'Todos' },
   { id: 'festival', label: 'Festivales' },
-  { id: 'private', label: 'Eventos privados' },
   { id: 'wedding', label: 'Bodas' },
-  { id: 'digital', label: 'Eventos digitales' },
+  { id: 'private', label: 'Eventos privados' },
+  { id: 'digital', label: 'Online' },
 ];
 
 function matchesFilter(e: ShowEvent, filter: EventFilter) {
@@ -124,7 +124,11 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
     }
   }, [initialUpcoming]);
 
-  const years = useMemo(() => [...new Set([...past, ...upcoming].map((e) => e.date.slice(0, 4)))].sort((a, b) => b.localeCompare(a)), [past, upcoming]);
+  const years = useMemo(() => [...new Set(past.map((e) => e.date.slice(0, 4)))].sort((a, b) => b.localeCompare(a)), [past]);
+  const upcomingYears = useMemo(() => {
+    const currentYear = new Date().getFullYear();
+    return [...new Set(upcoming.map((e) => e.date.slice(0, 4)).filter((y) => Number(y) >= currentYear))].sort((a, b) => a.localeCompare(b));
+  }, [upcoming]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
@@ -259,8 +263,18 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
                   onChange={(e) => setUpcomingQuery(e.target.value)}
                 />
               </div>
+              <div className={s.filterOptions} role="group" aria-label="Filtrar próximos shows">
+                {filterLabels.map((f) => (
+                  <button key={f.id} type="button" className={s.year} aria-pressed={eventFilter === f.id} onClick={() => { setEventFilter(f.id); setYear('all'); }}>{f.label}</button>
+                ))}
+                <label className="sr-only" htmlFor={`${uid}-upcoming-year`}>Filtrar por año</label>
+                <select id={`${uid}-upcoming-year`} className={s.yearSelect} value={year} onChange={(e) => setYear(e.target.value)}>
+                  <option value="all">Filtrar por año</option>
+                  {upcomingYears.map((y) => <option key={y} value={y}>{y}</option>)}
+                </select>
+              </div>
             </div>
-            <div className={s.filterOptions} role="group" aria-label="Filtrar próximos shows">
+            <p className={s.resultCount}
               {filterLabels.map((f) => (
                 <button key={f.id} type="button" className={s.year} aria-pressed={eventFilter === f.id} onClick={() => setEventFilter(f.id)}>{f.label}</button>
               ))}
@@ -312,9 +326,9 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
               }}
             />
           </div>
-        <div className={s.filterOptions} role="group" aria-label="Filtrar archivo">
+          <div className={s.filterOptions} role="group" aria-label="Filtrar archivo">
           {filterLabels.map((f) => (
-            <button key={f.id} type="button" className={s.year} aria-pressed={eventFilter === f.id} onClick={() => { setEventFilter(f.id); setLimit(PAGE); }}>{f.label}</button>
+            <button key={f.id} type="button" className={s.year} aria-pressed={eventFilter === f.id} onClick={() => { setEventFilter(f.id); setYear('all'); setLimit(PAGE); }}>{f.label}</button>
           ))}
           <label className="sr-only" htmlFor={`${uid}-archive-year`}>Filtrar por año</label>
           <select id={`${uid}-archive-year`} className={s.yearSelect} value={year} onChange={(e) => { setYear(e.target.value); setLimit(PAGE); }}>
