@@ -742,7 +742,7 @@
 }
 .site-footer__nav {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: 0.9fr 0.65fr 1.45fr 1fr 1fr;
   gap: clamp(1rem, 2vw, 1.5rem);
 }
 @media (max-width: 1100px) {
