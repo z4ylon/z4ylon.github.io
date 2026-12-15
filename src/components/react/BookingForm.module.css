@@ -52,6 +52,14 @@
 .field textarea:hover {
   border-color: rgb(255 255 255 / 0.3);
 }
+.field select:hover {
+  border-color: var(--brand-700);
+}
+.field select option:hover,
+.field select option:checked {
+  background: var(--brand-700);
+  color: #fff;
+}
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
