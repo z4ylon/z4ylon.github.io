@@ -68,7 +68,14 @@ const eventsLd = events.upcoming
   <section class="section" id="agenda" aria-labelledby="agenda-title">
     <div class="container">
       <span id="archivo"></span>
-      <SectionHeader eyebrow="Agenda" title="Próximos shows y archivo" id="agenda-title" lead="Datos sincronizados con Bandsintown. Los eventos privados se muestran sin datos personales." />
+      <div class="section-header section-heading" data-reveal>
+        <p class="eyebrow">Agenda</p>
+        <h2 class="h2" id="agenda-title">Próximos shows y archivo</h2>
+        <details class="section-info">
+          <summary class="btn btn--sm">+ INFO</summary>
+          <p class="lead">Datos sincronizados con Bandsintown. Los eventos privados se muestran sin datos personales.</p>
+        </details>
+      </div>
       <ShowsExplorer client:load upcoming={events.upcoming} past={events.past} bandsintownUrl={site.bandsintown} />
     </div>
   </section>
@@ -76,7 +83,14 @@ const eventsLd = events.upcoming
   <section class="section map" id="mapa" aria-labelledby="mapa-title">
     <div class="container map__grid">
       <div>
-        <SectionHeader eyebrow="Mapa de eventos" title="Dónde ha sonado Z4YLON" id="mapa-title" lead="Número de shows por territorio y formato según el archivo público del artista." />
+        <div class="section-header section-heading section-heading--map" data-reveal>
+          <p class="eyebrow">Mapa de eventos</p>
+          <h2 class="h2" id="mapa-title">Dónde ha sonado Z4YLON</h2>
+          <details class="section-info">
+            <summary class="btn btn--sm">+ INFO</summary>
+            <p class="lead">Número de shows por territorio y formato según el archivo público del artista.</p>
+          </details>
+        </div>
         <ul role="list" class="regions" data-reveal>
           {
             regions.map((r) => (
@@ -122,11 +136,49 @@ const eventsLd = events.upcoming
 </Base>
 
 <style>
-  #agenda :global(.section-header .lead),
-  .map :global(.section-header .lead) {
+  .section-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    row-gap: 0.5rem;
+    align-items: center;
+  }
+  .section-heading > .eyebrow {
+    grid-column: 1 / -1;
+  }
+  .section-heading > h2 {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .section-info {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+  .section-info summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  .section-info summary::-webkit-details-marker {
+    display: none;
+  }
+  .section-info .lead {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
     font-size: 0.75rem;
     color: var(--muted);
     line-height: 1.4;
+  }
+  .section-heading--map > h2 {
+    white-space: nowrap;
+    font-size: clamp(1.2rem, 3.2vw, var(--step-2));
+  }
+  .regions__count {
+    background: linear-gradient(90deg, var(--brand-hi), var(--brand-700));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   .hero-stats {
