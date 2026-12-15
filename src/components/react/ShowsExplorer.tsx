@@ -15,6 +15,14 @@ const PAGE = 10;
 
 type EventFilter = 'all' | 'festival' | 'private' | 'wedding' | 'digital';
 
+const filterLabels: { id: EventFilter; label: string }[] = [
+  { id: 'all', label: 'Todos' },
+  { id: 'festival', label: 'Festivales' },
+  { id: 'private', label: 'Eventos privados' },
+  { id: 'wedding', label: 'Bodas' },
+  { id: 'digital', label: 'Eventos digitales' },
+];
+
 function matchesFilter(e: ShowEvent, filter: EventFilter) {
   const text = `${e.title} ${e.venue} ${e.description}`;
   const priv = privateInfo(e.title) ?? privateInfo(e.venue);
@@ -196,14 +204,6 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
       ) : upcomingList}
     </div>
   );
-
-  const filterLabels: { id: EventFilter; label: string }[] = [
-    { id: 'all', label: 'Todos' },
-    { id: 'festival', label: 'Festivales' },
-    { id: 'private', label: 'Eventos privados' },
-    { id: 'wedding', label: 'Bodas' },
-    { id: 'digital', label: 'Eventos digitales' },
-  ];
 
   const tabs = [
     { id: 'upcoming', label: 'Próximos', count: upcoming.length },
