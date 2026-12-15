@@ -1,7 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
-import SectionHeader from '@/components/SectionHeader.astro';
 import Icon from '@/components/Icon.astro';
 import ShowsExplorer from '@/components/react/ShowsExplorer';
 import { getEvents, cityStats, isPrivate } from '@/lib/events';
@@ -68,15 +67,9 @@ const eventsLd = events.upcoming
   <section class="section" id="agenda" aria-labelledby="agenda-title">
     <div class="container">
       <span id="archivo"></span>
-      <div class="section-header section-heading" data-reveal>
+      <div class="section-header" data-reveal>
         <p class="eyebrow">Agenda</p>
-        <div class="section-heading__row">
-          <h2 class="h2" id="agenda-title">Próximos shows y archivo</h2>
-          <details class="section-info">
-          <summary class="btn btn--sm">+ INFO</summary>
-            <p class="lead">Datos sincronizados con Bandsintown. Los eventos privados se muestran sin datos personales.</p>
-          </details>
-        </div>
+        <h2 class="h2" id="agenda-title">Próximos shows y archivo</h2>
       </div>
       <ShowsExplorer client:load upcoming={events.upcoming} past={events.past} bandsintownUrl={site.bandsintown} />
     </div>
@@ -85,15 +78,9 @@ const eventsLd = events.upcoming
   <section class="section map" id="mapa" aria-labelledby="mapa-title">
     <div class="container map__grid">
       <div>
-        <div class="section-header section-heading section-heading--map" data-reveal>
+        <div class="section-header section-heading--map" data-reveal>
           <p class="eyebrow">Mapa de eventos</p>
-          <div class="section-heading__row">
-            <h2 class="h2" id="mapa-title">Dónde ha sonado Z4YLON</h2>
-            <details class="section-info">
-            <summary class="btn btn--sm">+ INFO</summary>
-              <p class="lead">Número de shows por territorio y formato según el archivo público del artista.</p>
-            </details>
-          </div>
+          <h2 class="h2" id="mapa-title">Dónde ha sonado Z4YLON</h2>
         </div>
         <ul role="list" class="regions" data-reveal>
           {
@@ -140,40 +127,9 @@ const eventsLd = events.upcoming
 </Base>
 
 <style>
-  .section-heading {
-    display: grid;
-    gap: 0.5rem;
-  }
-  .section-heading__row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-width: 0;
-  }
-  .section-heading__row > h2 {
-    min-width: 0;
-  }
-  .section-info {
-    flex: none;
-  }
-  .section-info summary {
-    cursor: pointer;
-    list-style: none;
-  }
-  .section-info summary::-webkit-details-marker {
-    display: none;
-  }
-  .section-info .lead {
-    max-width: 58ch;
-    margin-top: 0.5rem;
-    font-size: 0.75rem;
-    color: var(--muted);
-    line-height: 1.4;
-  }
-  .section-heading--map .section-heading__row > h2 {
+  .section-heading--map > h2 {
     white-space: nowrap;
-    font-size: clamp(0.95rem, 3.2vw, var(--step-2));
+    font-size: clamp(1.05rem, 2.3vw, var(--step-2));
   }
   .regions__count {
     background: linear-gradient(90deg, var(--brand-hi), var(--brand-700));
