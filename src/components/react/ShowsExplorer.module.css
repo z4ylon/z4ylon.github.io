@@ -253,8 +253,7 @@
 }
 .yearSelect:hover,
 .yearSelect:focus-visible {
-  border-color: var(--brand-700);
-  background-color: var(--brand-700);
+  border-color: var(--brand-hi);
   color: #fff;
   outline: none;
 }
@@ -264,7 +263,7 @@
 }
 .yearSelect option:hover,
 .yearSelect option:checked {
-  background: var(--brand-700);
+  background-color: var(--brand-700);
   color: #fff;
 }
 .year {
