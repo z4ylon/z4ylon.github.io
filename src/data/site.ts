@@ -24,8 +24,8 @@ export const nav = [
   { href: u('/'), label: 'Inicio' },
   { href: u('/shows'), label: 'Shows' },
   { href: u('/musica'), label: 'Música' },
-  { href: u('/press-kit'), label: 'Press Kit' },
   { href: u('/diseno'), label: 'Diseño gráfico' },
+  { href: u('/press-kit'), label: 'Press Kit' },
   { href: u('/contacto'), label: 'Contacto' },
 ] as const;
 
