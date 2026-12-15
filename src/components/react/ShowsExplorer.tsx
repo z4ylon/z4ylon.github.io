@@ -116,10 +116,10 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
   }, [past, query, year]);
 
   const filteredUpcoming = useMemo(() => {
-    const q = upcomingQuery.trim().toLowerCase().normalize('NFD').replace(/\\p{Diacritic}/gu, '');
+    const q = upcomingQuery.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
     if (!q) return upcoming;
     return upcoming.filter((e) => {
-      const hay = `${e.title} ${e.venue} ${e.city} ${e.description}`.toLowerCase().normalize('NFD').replace(/\\p{Diacritic}/gu, '');
+      const hay = `${e.title} ${e.venue} ${e.city} ${e.description}`.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
       return hay.includes(q);
     });
   }, [upcoming, upcomingQuery]);
