@@ -104,16 +104,11 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
         </div>
         <div class="news__actions">
           <iframe
-            class="news__signup news__signup--desktop"
-            src="https://bandsintown.com/artist/15497266/email_signup_form?headerTextColor=rgba(255,255,255,1)&backgroundColor=rgba(13,13,18,1)&ctaBackgroundColor=rgba(153,0,51,1)&text-color=%23ffffff&bg-color=%230d0d12&cta-bg-color=%23990033&cta-text-color=%23ffffff&title=&headerText=&headerTextStyle=normal&font=Archivo&ctaIcon=show&ctaBorderRadius=999px&ctaBorderWidth=0px&ctaBorderColor=rgba(153,0,51,1)&ctaFontColor=rgba(255,255,255,1)&alignment=right&emailInputField=show&ctaLabel=Suscribirme&layout=wide&locale=es"
-            title="Suscripción a la newsletter de Z4YLON"
-            loading="lazy"
-            scrolling="no"
-          ></iframe>
-          <iframe
-            class="news__signup news__signup--mobile"
-            src="https://bandsintown.com/artist/15497266/email_signup_form?headerTextColor=rgba(255,255,255,1)&backgroundColor=rgba(13,13,18,1)&ctaBackgroundColor=rgba(153,0,51,1)&text-color=%23ffffff&bg-color=%230d0d12&cta-bg-color=%23990033&cta-text-color=%23ffffff&title=&headerText=&headerTextStyle=normal&font=Archivo&ctaIcon=show&ctaBorderRadius=999px&ctaBorderWidth=0px&ctaBorderColor=rgba(153,0,51,1)&ctaFontColor=rgba(255,255,255,1)&alignment=right&emailInputField=show&ctaLabel=Suscribirme&layout=narrow&locale=es"
-            title="Suscripción a la newsletter de Z4YLON"
+            class="news__signup"
+            src="https://bandsintown.com/artist/15497266/email_signup_form?headerTextColor=rgba(0,0,0,1)&backgroundColor=rgba(255,255,255,1)&ctaBackgroundColor=rgba(0,180,179,1)&title=MAILING LIST&headerText=Sign up to get the latest updates&font=Helvetica&ctaIcon=show&ctaBorderRadius=4px&ctaBorderWidth=2px&ctaBorderColor=rgba(0,180,179,1)&ctaFontColor=rgba(255,255,255,1)&alignment=center&emailInputField=show&ctaLabel=Subscribe&layout=narrow&locale=en"
+            width="100%"
+            height="220"
+            title="newsletter-widget"
             loading="lazy"
             scrolling="no"
           ></iframe>
@@ -300,17 +295,11 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
   .news__signup {
     display: block;
     width: min(100%, 440px);
+    height: 220px;
     border: 0;
     border-radius: var(--radius);
     background: var(--bg-2);
     overflow: hidden;
-  }
-  .news__signup--desktop {
-    height: 76px;
-  }
-  .news__signup--mobile {
-    display: none;
-    height: 132px;
   }
   .news__socials {
     width: 100%;
@@ -348,13 +337,6 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     }
     .news__actions {
       justify-items: stretch;
-    }
-    .news__signup--desktop {
-      display: none;
-    }
-    .news__signup--mobile {
-      display: block;
-      width: 100%;
     }
     .news__socials {
       justify-content: space-between;
