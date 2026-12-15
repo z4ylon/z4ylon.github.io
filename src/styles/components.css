@@ -86,6 +86,9 @@
   gap: 0.75rem;
 }
 .site-header__presskit {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.5rem;
   color: var(--text-2);
   font-size: 0.82rem;
   font-weight: 700;
@@ -93,6 +96,23 @@
   text-transform: uppercase;
   text-decoration: none;
   transition: color 0.2s;
+}
+.site-header__presskit::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.1rem;
+  height: 2px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-out);
+}
+.site-header__presskit:hover::after,
+.site-header__presskit[aria-current='page']::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 .site-header__presskit:hover,
 .site-header__presskit[aria-current='page'] {
