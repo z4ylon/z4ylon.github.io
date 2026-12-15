@@ -23,7 +23,7 @@ const isCurrent = (href: string) => (href === home ? path === home : path === hr
     <nav class="site-nav" aria-label="Principal">
       <ul role="list">
         {
-          nav.slice(0, -1).map((item) => (
+          nav.slice(0, 4).map((item) => (
             <li>
               <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
                 {item.label}
@@ -35,6 +35,7 @@ const isCurrent = (href: string) => (href === home ? path === home : path === hr
     </nav>
 
 <div class="site-header__actions">
+  <a href={u('/press-kit')} class="site-header__presskit" aria-current={isCurrent(u('/press-kit')) ? 'page' : undefined}>Press Kit</a>
   <a
     href={u('/contacto')}
     class="btn btn--sm site-header__cta"
