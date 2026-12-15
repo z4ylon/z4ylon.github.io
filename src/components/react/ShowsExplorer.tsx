@@ -218,6 +218,7 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
     setTab(tabs[next].id);
+    setYear('all');
     tabRefs.current[next]?.focus();
   };
 
@@ -237,7 +238,7 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
             aria-selected={tab === t.id}
             tabIndex={tab === t.id ? 0 : -1}
             className={s.tab}
-            onClick={() => setTab(t.id)}
+            onClick={() => { setTab(t.id); setYear('all'); }}
             onKeyDown={(e) => onTabKey(e, i)}
           >
             {t.label}
