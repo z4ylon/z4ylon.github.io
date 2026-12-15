@@ -104,10 +104,18 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
         </div>
         <div class="news__actions">
           <iframe
-            class="news__signup"
-            src="https://bandsintown.com/artist/15497266/email_signup_form?headerTextColor=rgba(13,13,18,1)&backgroundColor=rgba(13,13,18,1)&ctaBackgroundColor=rgba(153,0,51,1)&title=&headerText=&headerTextStyle=normal&font=Helvetica&ctaIcon=hide&ctaBorderRadius=999px&ctaBorderWidth=0px&ctaBorderColor=rgba(153,0,51,1)&ctaFontColor=rgba(255,255,255,1)&alignment=left&emailInputField=show&ctaLabel=Suscribirme&layout=narrow&locale=es"
+            class="news__signup news__signup--desktop"
+            src="https://bandsintown.com/artist/15497266/email_signup_form?headerTextColor=rgba(13,13,18,1)&backgroundColor=rgba(13,13,18,1)&ctaBackgroundColor=rgba(153,0,51,1)&title=&headerText=&headerTextStyle=normal&font=Archivo&ctaIcon=hide&ctaBorderRadius=999px&ctaBorderWidth=0px&ctaBorderColor=rgba(153,0,51,1)&ctaFontColor=rgba(255,255,255,1)&alignment=left&emailInputField=show&ctaLabel=Suscribirme&layout=wide&locale=es"
             title="Suscripción a la newsletter de Z4YLON"
             loading="lazy"
+            scrolling="no"
+          ></iframe>
+          <iframe
+            class="news__signup news__signup--mobile"
+            src="https://bandsintown.com/artist/15497266/email_signup_form?headerTextColor=rgba(13,13,18,1)&backgroundColor=rgba(13,13,18,1)&ctaBackgroundColor=rgba(153,0,51,1)&title=&headerText=&headerTextStyle=normal&font=Archivo&ctaIcon=hide&ctaBorderRadius=999px&ctaBorderWidth=0px&ctaBorderColor=rgba(153,0,51,1)&ctaFontColor=rgba(255,255,255,1)&alignment=left&emailInputField=show&ctaLabel=Suscribirme&layout=narrow&locale=es"
+            title="Suscripción a la newsletter de Z4YLON"
+            loading="lazy"
+            scrolling="no"
           ></iframe>
           <ul role="list" class="social-row news__socials" aria-label="Redes sociales">
             {
@@ -292,10 +300,17 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
   .news__signup {
     display: block;
     width: min(100%, 440px);
-    height: 112px;
     border: 0;
     border-radius: var(--radius);
     background: var(--bg-2);
+    overflow: hidden;
+  }
+  .news__signup--desktop {
+    height: 76px;
+  }
+  .news__signup--mobile {
+    display: none;
+    height: 132px;
   }
   .news__socials {
     width: 100%;
@@ -334,9 +349,12 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     .news__actions {
       justify-items: stretch;
     }
-    .news__signup {
+    .news__signup--desktop {
+      display: none;
+    }
+    .news__signup--mobile {
+      display: block;
       width: 100%;
-      height: 112px;
     }
     .news__socials {
       justify-content: space-between;
