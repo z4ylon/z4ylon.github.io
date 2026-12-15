@@ -88,20 +88,20 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     <div class="container">
       <article class="feature-playlist" data-reveal>
         <div class="feature-playlist__body">
-          <p class="eyebrow">Selección musical</p>
-          <h3 class="h2">Z4YLON EN SPOTIFY</h3>
+          <p class="eyebrow">2027</p>
+          <h3 class="h2">Z4YLON 2027 BANGERS</h3>
           <p class="feature-playlist__text">Descubre nuevos sonidos con una selecta lista de tracks enfocados a la escena bass de artistas internacionales.</p>
         </div>
         <iframe
           class="feature-playlist__embed"
           src="https://open.spotify.com/embed/playlist/36evEgDDe1JrvWjOXKD2CN?utm_source=generator&theme=0"
-          title="Playlist Z4YLON en Spotify"
+          title="Z4YLON 2027 BANGERS · Spotify"
           loading="lazy"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           referrerpolicy="strict-origin-when-cross-origin"
         ></iframe>
       </article>
-      <SectionHeader eyebrow="Spotify" title="#THEZ4YLONPLAYLIST" id="playlists-title" lead="Selecciones mensuales con los temas que están sonando en cabina." />
+      <SectionHeader eyebrow="Selección musical" title="Z4YLON EN SPOTIFY" id="playlists-title" lead="Selecciones mensuales con los temas que están sonando en cabina." />
       <div class="playlists">
         {playlists.map((p) => <SpotifyEmbed client:idle={{ timeout: 1500 }} id={p.id} title={p.title} edition={p.edition} description={p.description} />)}
       </div>
