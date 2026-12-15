@@ -86,6 +86,7 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
   const [past, setPast] = useState(initialPast);
   const [tab, setTab] = useState<'upcoming' | 'past'>('upcoming');
   const [query, setQuery] = useState('');
+  const [upcomingQuery, setUpcomingQuery] = useState('');
   const [year, setYear] = useState<string>('all');
   const [limit, setLimit] = useState(PAGE);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -114,16 +115,25 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
     });
   }, [past, query, year]);
 
+  const filteredUpcoming = useMemo(() => {
+    const q = upcomingQuery.trim().toLowerCase().normalize('NFD').replace(/\\p{Diacritic}/gu, '');
+    if (!q) return upcoming;
+    return upcoming.filter((e) => {
+      const hay = `${e.title} ${e.venue} ${e.city} ${e.description}`.toLowerCase().normalize('NFD').replace(/\\p{Diacritic}/gu, '');
+      return hay.includes(q);
+    });
+  }, [upcoming, upcomingQuery]);
+
   const upcomingGrouped = useMemo(() => {
     const out: [string, ShowEvent[]][] = [];
-    for (const e of upcoming) {
+    for (const e of filteredUpcoming) {
       const y = e.date.slice(0, 4);
       const last = out[out.length - 1];
       if (last && last[0] === y) last[1].push(e);
       else out.push([y, [e]]);
     }
     return out;
-  }, [upcoming]);
+  }, [filteredUpcoming]);
 
   const grouped = useMemo(() => {
     const out: [string, ShowEvent[]][] = [];
@@ -210,18 +220,43 @@ export default function ShowsExplorer({ upcoming: initialUpcoming, past: initial
 
       <div role="tabpanel" id={`${uid}-panel-upcoming`} aria-labelledby={`${uid}-tab-upcoming`} hidden={tab !== 'upcoming'}>
         {upcoming.length > 0 ? (
-          upcomingGrouped.map(([y, list]) => (
-            <section key={y} className={s.yearGroup} aria-labelledby={`${uid}-upcoming-y-${y}`}>
-              <h3 id={`${uid}-upcoming-y-${y}`} className={s.yearTitle}>
-                {y}
-              </h3>
-              <ol className={s.list} role="list">
-                {list.map((e) => (
-                  <EventRow key={e.id} e={e} upcoming />
-                ))}
-              </ol>
-            </section>
-          ))
+          <>
+            <div className={s.filters}>
+              <div className={s.search}>
+                <Icon name="search" size={18} />
+                <label className="sr-only" htmlFor={`${uid}-upcoming-q`}>
+                  Buscar entre los próximos shows
+                </label>
+                <input
+                  id={`${uid}-upcoming-q`}
+                  type="search"
+                  placeholder="Buscar sala, ciudad o estilo…"
+                  value={upcomingQuery}
+                  onChange={(e) => setUpcomingQuery(e.target.value)}
+                />
+              </div>
+            </div>
+            <p className={s.resultCount} role="status" aria-live="polite">
+              {filteredUpcoming.length} {filteredUpcoming.length === 1 ? 'show' : 'shows'}
+              {upcomingQuery ? ` que coinciden con “${upcomingQuery}”` : ' próximos'}
+            </p>
+            {filteredUpcoming.length > 0 ? (
+              upcomingGrouped.map(([y, list]) => (
+                <section key={y} className={s.yearGroup} aria-labelledby={`${uid}-upcoming-y-${y}`}>
+                  <h3 id={`${uid}-upcoming-y-${y}`} className={s.yearTitle}>
+                    {y}
+                  </h3>
+                  <ol className={s.list} role="list">
+                    {list.map((e) => (
+                      <EventRow key={e.id} e={e} upcoming />
+                    ))}
+                  </ol>
+                </section>
+              ))
+            ) : (
+              <p className={s.empty}>No hay próximos shows que coincidan con la búsqueda.</p>
+            )}
+          </>
         ) : upcomingList}
       </div>
 
