@@ -7,11 +7,11 @@ import logo from '@/assets/brand/logo-full.png';
 import home03 from '@/assets/home/home-03.jpg';
 
 const columns = [
-  { title: 'Shows', links: [['Próximos shows', '/shows'], ['Archivo de eventos', '/shows#archivo'], ['Mapa de eventos', '/shows#mapa']] },
-  { title: 'Música', links: [['Sesiones DJ', '/musica#sesiones'], ['Playlists', '/musica#playlists']] },
-  { title: 'Press Kit', links: [['Dossier oficial', '/press-kit#dossier'], ['Más de Z4YLON', '/press-kit#media'], ['Flyers de eventos', '/press-kit#flyers'], ['Rider técnico', '/press-kit#rider']] },
-  { title: 'Diseño gráfico', links: [['Logos', '/diseno#logos'], ['Visuales', '/diseno#visuales'], ['Flyers', '/diseno#flyers'], ['Merchandising', '/diseno#merch']] },
-  { title: 'Contacto', links: [['Contrata a Z4YLON', '/contacto'], ['FAQs', '/faqs'], ['Novedades', '/contacto#novedades']] },
+  { title: 'Shows', href: '/shows', links: [['Próximos shows', '/shows'], ['Archivo de eventos', '/shows#archivo'], ['Mapa de eventos', '/shows#mapa']] },
+  { title: 'Música', href: '/musica', links: [['Sesiones DJ', '/musica#sesiones'], ['Playlists', '/musica#playlists']] },
+  { title: 'Diseño gráfico', href: '/diseno', links: [['Logos', '/diseno#logos'], ['Visuales', '/diseno#visuales'], ['Flyers', '/diseno#flyers'], ['Merchandising', '/diseno#merch']] },
+  { title: 'Press Kit', href: '/press-kit', links: [['Dossier oficial', '/press-kit#dossier'], ['Más de Z4YLON', '/press-kit#media'], ['Flyers de eventos', '/press-kit#flyers'], ['Rider técnico', '/press-kit#rider']] },
+  { title: 'Contacto', href: '/contacto', links: [['Contrata a Z4YLON', '/contacto'], ['FAQs', '/faqs'], ['Novedades', '/contacto#novedades']] },
 ];
 const year = new Date().getFullYear();
 ---
@@ -49,7 +49,7 @@ const year = new Date().getFullYear();
         {
           columns.map((c) => (
             <div>
-              <h2 class="site-footer__title">{c.title}</h2>
+              <h2 class="site-footer__title"><a class="site-footer__menu-link" href={u(c.href)}>{c.title}</a></h2>
               <ul role="list">
                 {c.links.map(([label, href]) => (
                   <li>
