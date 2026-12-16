@@ -265,7 +265,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
   }
   .news {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     gap: var(--space-l);
     align-items: center;
     padding: clamp(1.5rem, 4vw, 3rem);
@@ -294,7 +294,8 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
   }
   .news__signup {
     display: block;
-    width: min(100%, 440px);
+    width: 100%;
+    max-width: none;
     height: 220px;
     border: 0;
     border-radius: var(--radius);
