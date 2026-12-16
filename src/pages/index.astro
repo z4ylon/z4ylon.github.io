@@ -44,7 +44,6 @@ const live = await Promise.all(
 
 const latest = sessions[0];
 const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
-const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud'].includes(s.id));
 
 ---
 
@@ -92,9 +91,10 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud'].inclu
     <div class="container">
       <div class="split-header">
         <SectionHeader eyebrow="Agenda" title="Próximos <span class='accent'>shows</span>" id="shows-title" />
-        <a class="link-arrow" href={u('/shows')}>Archivo: {events.past.length} shows desde 2015 <Icon name="arrowRight" /></a>
+        <a class="link-arrow home-desktop-link" href={u('/shows')}>Archivo: {events.past.length} shows desde 2015 <Icon name="arrowRight" /></a>
       </div>
       <ShowsExplorer client:idle={{ timeout: 1500 }} variant="compact" upcoming={events.upcoming} past={[]} bandsintownUrl={site.bandsintown} />
+      <a class="link-arrow home-mobile-link" href={u('/shows')}>Archivo: {events.past.length} shows desde 2015 <Icon name="arrowRight" /></a>
       <div class="shows-home__cta" data-reveal>
         <p><strong>Contrata a Z4YLON</strong> y haz que tu evento quede marcado en la memoria de tus invitados.</p>
         <a class="btn btn--light" href={u('/contacto?servicio=show')}>Contratar show</a>
@@ -108,7 +108,7 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud'].inclu
     <div class="container">
       <div class="music-home__header">
         <SectionHeader eyebrow="Hitos" title="Trayectoria" id="hitos-title" />
-        <a class="link-arrow" href={u('/press-kit#hitos')}>Conocer trayectoria completa <Icon name="arrowRight" /></a>
+        <a class="link-arrow home-desktop-link" href={u('/press-kit#hitos')}>Conocer trayectoria completa <Icon name="arrowRight" /></a>
       </div>
     </div>
     <div class="hitos-video" data-reveal>
@@ -136,6 +136,9 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud'].inclu
         </div>
       </div>
     </div>
+    <div class="container">
+      <a class="link-arrow home-mobile-link" href={u('/press-kit#hitos')}>Conocer trayectoria completa <Icon name="arrowRight" /></a>
+    </div>
   </section>
 
   <!-- ASÍ LO VIVIMOS -->
@@ -151,7 +154,7 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud'].inclu
     <div class="container">
       <div class="music-home__header">
         <SectionHeader eyebrow="Sesiones y Playlist" title="Así lo <span class='accent'>escuchas</span>" id="music-home-title" />
-        <a class="link-arrow" href={u('/musica')}>Descubrir más música <Icon name="arrowRight" /></a>
+        <a class="link-arrow home-desktop-link" href={u('/musica')}>Descubrir más música <Icon name="arrowRight" /></a>
       </div>
 
       <div class="music-home__cards">
@@ -204,26 +207,10 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud'].inclu
         </article>
       </div>
 
-      <div class="music-home__listen-row" data-reveal>
-        <h2 class="h3 music-home__listen-title">Escucha y sigue a Z4YLON en</h2>
-        <ul role="list" class="music-home__listen">
-          {
-            listen.map((s) => (
-              <li>
-                <a href={s.href} target="_blank" rel="noopener noreferrer">
-                  <span class="music-home__listen-copy"><strong>{s.label}</strong></span>
-                  <span class="music-home__listen-icon"><Icon name={s.id} size={19} /></span>
-                  <span class="sr-only"> (nueva pestaña)</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+      <a class="link-arrow home-mobile-link" href={u('/musica')}>Descubrir más música <Icon name="arrowRight" /></a>
+      <NewsCard />
     </div>
   </section>
-
-  <NewsCard />
 
   <!-- ALL IN ONE -->
   <section class="section services" aria-labelledby="services-title">
@@ -943,6 +930,7 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
+  .home-mobile-link { display: none; }
   /* SESIONES Y PLAYLISTS */
   .music-home__header {
     display: flex;
@@ -1307,6 +1295,9 @@ grid-template-columns: repeat(2, minmax(0, 1fr));
     .feature-mix__cover {
       max-width: 320px;
     }
+    .feature-mix__body { padding-block: 1.1rem; }
+    .home-desktop-link { display: none; }
+    .home-mobile-link { display: inline-flex; margin-top: var(--space-l); }
   }
 
   @media (max-width: 520px) {
