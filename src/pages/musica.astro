@@ -540,6 +540,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
   }
   @media (max-width: 800px) {
     :global(.feature-playlist), .mix--feature, .playlists { grid-template-columns: 1fr; }
+    .mix--feature .mix__body { padding-block: 1.1rem; }
     .mix__cover { max-width: 420px; width: 100%; }
     .mix--compact { grid-template-columns: 1fr; gap: var(--space-l); padding: clamp(1.25rem, 3vw, 2rem); }
     .mix--compact .mix__cover { max-width: 420px; }
