@@ -9,7 +9,6 @@ import NewsCard from '@/components/NewsCard.astro';
 import AmbientVideo from '@/components/react/AmbientVideo';
 import ShowsExplorer from '@/components/react/ShowsExplorer';
 import MediaGallery from '@/components/react/MediaGallery';
-import PlaySessionButton from '@/components/react/PlaySessionButton';
 import { site, genres, bio, services, sessions, socials, venues } from '@/data/site';
 import { getEvents, careerStats } from '@/lib/events';
 import { img, videoItem } from '@/lib/media';
@@ -63,14 +62,6 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud'].inclu
           <Image src={logo} alt={site.name} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 44vw, 90vw" loading="eager" fetchpriority="high" class="hero__logo" layout="none" />
           <span class="hero__claim">Música, show y diseño.<br /><span class="accent">Una sola firma.</span></span>
         </h1>
-        <p class="hero__lead">
-          DJ Open Format con más de una década en el ocio nocturno: de clubs y festivales a bodas y eventos privados. Dirección técnica, estética y operativa de tu evento bajo un mismo control.
-        </p>
-        <div class="hero__actions">
-          <a class="btn" href={u('/contacto?servicio=show')}>Contratar show <Icon name="arrowRight" /></a>
-          <PlaySessionButton client:idle={{ timeout: 1500 }} sessionKey={latest.key} title={latest.title} variant="ghost" label="Escuchar última sesión" />
-        </div>
-
         {
           next && (
             <a class="hero__next" href={u('/shows')}>
@@ -81,6 +72,10 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud'].inclu
             </a>
           )
         }
+
+        <div class="hero__actions">
+          <a class="btn" href={u('/contacto?servicio=show')}>Contratar show <Icon name="arrowRight" /></a>
+        </div>
       </div>
 
       <div class="hero__photo">
