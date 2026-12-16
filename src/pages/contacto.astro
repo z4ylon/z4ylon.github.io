@@ -110,7 +110,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
             rel="noopener noreferrer"
           >
             <Icon name="bandsintown" size={22} />
-            <span>SUSCRIBIRME</span>
+            <span>SUSCRIBIRME AL NEWSLETTER</span>
             <Icon name="arrowUpRight" size={17} />
             <span class="sr-only"> (se abre en una nueva pestaña)</span>
           </a>
@@ -290,7 +290,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
   .news__actions {
     display: grid;
     gap: 1rem;
-    justify-items: start;
+    justify-items: end;
     width: 100%;
     min-width: 0;
   }
@@ -317,9 +317,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     font-weight: 800;
     letter-spacing: 0.1em;
     text-decoration: none;
-    box-shadow:
-      0 12px 34px -9px color-mix(in srgb, var(--brand-hi) 75%, transparent),
-      0 0 24px color-mix(in srgb, var(--brand-hi) 34%, transparent);
+    box-shadow: none;
     transition:
       transform 0.25s var(--ease-out),
       box-shadow 0.25s,
@@ -333,7 +331,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     border-radius: inherit;
     background: inherit;
     filter: blur(16px);
-    opacity: 0.65;
+    opacity: 0;
     transition: opacity 0.25s;
   }
   .news__follow:hover {
@@ -389,10 +387,13 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
       padding: 1.25rem;
     }
     .news__actions {
-      justify-items: stretch;
+      justify-items: end;
+    }
+    .news__follow {
+      justify-self: end;
     }
     .news__socials {
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 0.15rem;
     }
     .news__socials a {
