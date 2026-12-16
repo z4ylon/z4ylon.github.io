@@ -5,6 +5,7 @@ import Base from '@/layouts/Base.astro';
 import Icon from '@/components/Icon.astro';
 import Marquee from '@/components/Marquee.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
+import NewsCard from '@/components/NewsCard.astro';
 import AmbientVideo from '@/components/react/AmbientVideo';
 import ShowsExplorer from '@/components/react/ShowsExplorer';
 import MediaGallery from '@/components/react/MediaGallery';
@@ -225,6 +226,8 @@ const listen = socials.filter((s) => ['spotify', 'mixcloud', 'soundcloud'].inclu
       </div>
     </div>
   </section>
+
+  <NewsCard />
 
   <!-- ALL IN ONE -->
   <section class="section services" aria-labelledby="services-title">
