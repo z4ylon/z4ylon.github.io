@@ -46,6 +46,7 @@ jobs:
           # Demo: que los buscadores no la indexen. Quitar al publicar la versión oficial.
           PUBLIC_NOINDEX: 'false'
           PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
+          PUBLIC_BANDSINTOWN_APP_ID: ${{ secrets.BANDSINTOWN_APP_ID }}
 
       - uses: actions/upload-pages-artifact@v5
         with:
