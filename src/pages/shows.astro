@@ -24,7 +24,7 @@ const regions = [
     r.name === 'Digital'
       ? all.filter((e) => !e.city).length
       : all.filter((e) => r.match.includes(e.city)).length,
-}));
+})).sort((a, b) => b.count - a.count);
 
 const eventsLd = events.upcoming
   .filter((e) => !isPrivate(e))
