@@ -6,6 +6,7 @@ import SectionHeader from '@/components/SectionHeader.astro';
 import FaqList from '@/components/FaqList.astro';
 import Icon from '@/components/Icon.astro';
 import BookingForm from '@/components/react/BookingForm';
+import NewsCard from '@/components/NewsCard.astro';
 import { site, socials, contactRoles, process, faqs } from '@/data/site';
 import { img } from '@/lib/media';
 
@@ -94,41 +95,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     </div>
   </section>
 
-  <section class="section section--tight" id="novedades" aria-labelledby="news-title">
-    <div class="container">
-      <div class="news" data-reveal>
-        <div class="news__content">
-          <p class="eyebrow">Novedades</p>
-          <h2 class="h2" id="news-title">Sé el primero en enterarte</h2>
-          <p class="news__description">Recibe las últimas novedades, fechas de próximos shows y contenido exclusivo. Suscríbete en Bandsintown y sigue a Z4YLON en redes.</p>
-        </div>
-        <div class="news__actions">
-          <a
-            class="news__follow"
-            href={`https://www.bandsintown.com/artist-subscribe/15497266?app_id=${import.meta.env.PUBLIC_BANDSINTOWN_APP_ID}&came_from=267&utm_source=public_api&utm_medium=api&utm_campaign=track`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Icon name="bandsintown" size={22} />
-            <span>SUSCRIBIRME AL NEWSLETTER</span>
-            <Icon name="arrowUpRight" size={17} />
-            <span class="sr-only"> (se abre en una nueva pestaña)</span>
-          </a>
-          <ul role="list" class="social-row news__socials" aria-label="Redes sociales">
-            {
-              socials.map((s) => (
-                <li>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} (nueva pestaña)`}>
-                    <Icon name={s.id} size={20} />
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+  <NewsCard />
 </Base>
 
 <style>
@@ -265,107 +232,6 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     gap: var(--space-l);
     align-items: start;
   }
-  .news {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: var(--space-l);
-    align-items: center;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    border-radius: var(--radius-l);
-    border: 1px solid var(--line);
-    background:
-      radial-gradient(60% 80% at 100% 0%, rgb(212 18 74 / 0.2), transparent 70%),
-      var(--bg-2);
-  }
-  .news > div:first-child {
-    display: grid;
-    gap: 1rem;
-  }
-  .news__description {
-    color: var(--text-2);
-    font-size: 0.95rem;
-    line-height: 1.5;
-    max-width: 52ch;
-  }
-  .news__actions {
-    display: grid;
-    gap: 1rem;
-    justify-items: end;
-    width: 100%;
-    min-width: 0;
-  }
-  .news__content {
-    display: grid;
-    gap: 1rem;
-    min-width: 0;
-  }
-  .news__follow {
-    position: relative;
-    isolation: isolate;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.8rem;
-    min-height: 54px;
-    padding: 0.95rem 1.5rem;
-    border: 1px solid rgb(255 255 255 / 0.12);
-    border-radius: 999px;
-    background: linear-gradient(115deg, var(--brand-hi), var(--brand-700) 58%, var(--brand-900));
-    color: #fff;
-    font-family: var(--font-display);
-    font-size: 0.82rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-decoration: none;
-    box-shadow: none;
-    transition:
-      transform 0.25s var(--ease-out),
-      box-shadow 0.25s,
-      filter 0.25s;
-  }
-  .news__follow::before {
-    content: '';
-    position: absolute;
-    inset: 5px;
-    z-index: -1;
-    border-radius: inherit;
-    background: inherit;
-    filter: blur(16px);
-    opacity: 0;
-    transition: opacity 0.25s;
-  }
-  .news__follow:hover {
-    color: #fff;
-    transform: translateY(-2px);
-    filter: brightness(1.1);
-    box-shadow:
-      0 16px 38px -8px color-mix(in srgb, var(--brand-hi) 82%, transparent),
-      0 0 30px color-mix(in srgb, var(--brand-hi) 48%, transparent);
-  }
-  .news__follow:hover::before {
-    opacity: 0.9;
-  }
-  .news__follow :global(svg) {
-    flex: none;
-  }
-  .news__follow :global(svg:last-of-type) {
-    opacity: 0.7;
-    margin-left: 0.15rem;
-  }
-  .news__socials {
-    width: 100%;
-    flex-wrap: nowrap;
-    justify-content: flex-end;
-    gap: 0.3rem;
-  }
-  .news__socials a {
-    width: 38px;
-    height: 38px;
-  }
-  .news__socials svg {
-    width: 18px;
-    height: 18px;
-  }
   @media (max-width: 1000px) {
     .process {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -374,37 +240,12 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
   @media (max-width: 860px) {
     .contact,
     .faq-grid,
-    .news {
-      grid-template-columns: 1fr;
-    }
     .contact__side {
       position: relative;
       top: 0;
     }
   }
   @media (max-width: 480px) {
-    .news {
-      padding: 1.25rem;
-    }
-    .news__actions {
-      justify-items: end;
-    }
-    .news__follow {
-      justify-self: end;
-    }
-    .news__socials {
-      justify-content: flex-end;
-      gap: 0.15rem;
-    }
-    .news__socials a {
-      width: 26px;
-      height: 26px;
-      flex: 0 1 26px;
-    }
-    .news__socials svg {
-      width: 15px;
-      height: 15px;
-    }
     .channels a {
       grid-template-columns: auto minmax(0, 1fr);
     }
