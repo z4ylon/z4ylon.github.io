@@ -100,18 +100,20 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
         <div class="news__content">
           <p class="eyebrow">Novedades</p>
           <h2 class="h2" id="news-title">Sé el primero en enterarte</h2>
-          <p class="news__description">Recibe las últimas novedades, fechas de próximos shows y contenido exclusivo. Suscríbete a la newsletter y sigue a Z4YLON en redes.</p>
+          <p class="news__description">Recibe las últimas novedades, fechas de próximos shows y contenido exclusivo. Suscríbete en Bandsintown y sigue a Z4YLON en redes.</p>
         </div>
         <div class="news__actions">
-          <iframe
-            class="news__signup"
-            src="https://bandsintown.com/artist/15497266/email_signup_form?headerTextColor=rgba(13,13,18,1)&backgroundColor=rgba(13,13,18,1)&ctaBackgroundColor=rgba(153,0,51,1)&title=&headerTextStyle=normal&headerText=&font=Archivo&ctaIcon=hide&ctaBorderRadius=999px&ctaBorderWidth=0px&ctaBorderColor=rgba(153,0,51,1)&ctaFontColor=rgba(255,255,255,1)&alignment=right&emailInputField=show&ctaLabel=SUSCRIBIRME&layout=narrow&locale=es"
-            width="100%"
-            height="180"
-            title="newsletter-widget"
-            loading="lazy"
-            scrolling="no"
-          ></iframe>
+          <a
+            class="news__follow"
+            href={`https://www.bandsintown.com/artist-subscribe/15497266?app_id=${import.meta.env.PUBLIC_BANDSINTOWN_APP_ID}&came_from=267&utm_source=public_api&utm_medium=api&utm_campaign=track`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="bandsintown" size={22} />
+            <span>SUSCRIBIRME</span>
+            <Icon name="arrowUpRight" size={17} />
+            <span class="sr-only"> (se abre en una nueva pestaña)</span>
+          </a>
           <ul role="list" class="social-row news__socials" aria-label="Redes sociales">
             {
               socials.map((s) => (
@@ -297,15 +299,60 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     gap: 1rem;
     min-width: 0;
   }
-  .news__signup {
-    display: block;
-    width: 100%;
-    max-width: none;
-    height: 180px;
-    border: 0;
-    border-radius: var(--radius);
-    background: var(--bg-2);
-    overflow: hidden;
+  .news__follow {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    min-height: 54px;
+    padding: 0.95rem 1.5rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 999px;
+    background: linear-gradient(115deg, var(--brand-hi), var(--brand-700) 58%, var(--brand-900));
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    box-shadow:
+      0 12px 34px -9px color-mix(in srgb, var(--brand-hi) 75%, transparent),
+      0 0 24px color-mix(in srgb, var(--brand-hi) 34%, transparent);
+    transition:
+      transform 0.25s var(--ease-out),
+      box-shadow 0.25s,
+      filter 0.25s;
+  }
+  .news__follow::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    z-index: -1;
+    border-radius: inherit;
+    background: inherit;
+    filter: blur(16px);
+    opacity: 0.65;
+    transition: opacity 0.25s;
+  }
+  .news__follow:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow:
+      0 16px 38px -8px color-mix(in srgb, var(--brand-hi) 82%, transparent),
+      0 0 30px color-mix(in srgb, var(--brand-hi) 48%, transparent);
+  }
+  .news__follow:hover::before {
+    opacity: 0.9;
+  }
+  .news__follow :global(svg) {
+    flex: none;
+  }
+  .news__follow :global(svg:last-of-type) {
+    opacity: 0.7;
+    margin-left: 0.15rem;
   }
   .news__socials {
     width: 100%;
@@ -340,10 +387,6 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
   @media (max-width: 480px) {
     .news {
       padding: 1.25rem;
-    }
-    .news__signup {
-      width: 100%;
-      height: 180px;
     }
     .news__actions {
       justify-items: stretch;
