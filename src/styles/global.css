@@ -453,6 +453,10 @@ ol[role='list'] {
     clip-path: inset(0 100% 0 0);
   }
 
+  .js h2.h2.heading-animated .heading-fill-layer .accent {
+    -webkit-text-fill-color: currentColor;
+  }
+
   .js h2.h2.heading-animated.heading-visible .heading-fill-layer {
     animation: heading-fill-left 1.75s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
   }
