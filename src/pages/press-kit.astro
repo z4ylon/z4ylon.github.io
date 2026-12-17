@@ -71,8 +71,7 @@ const collage = [
     eyebrow="Press kit 2026"
     title="Press <span class='accent'>kit</span>"
     lead="Todo lo que promotores, medios y marcas necesitan."
-    image={img('presskit/photo-rojo.jpg')}
-    imagePosition="center 25%"
+    image={img('presskit/photo-rojo.jpg')} imagePosition="center 50%"
     sections={[
       { href: '#esencia', label: 'Esencia' },
       { href: '#estilo', label: 'Estilo' },
@@ -86,7 +85,8 @@ const collage = [
   >
     <div class="hero-actions">
       <a class="btn" href={site.dossierPdf} download>
-        <Icon name="download" /> Descargar dossier <span class="btn-meta">PDF · 16 MB</span>
+        <Icon name="download" imageWidth="100%" imageHeight="86%" imageTop="7%" imageFit="contain"
+  /> Descargar dossier <span class="btn-meta">PDF · 16 MB</span>
       </a>
       <a class="btn btn--ghost" href="#dossier"><Icon name="eye" /> Ver online</a>
     </div>
