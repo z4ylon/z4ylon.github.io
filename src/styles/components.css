@@ -348,9 +348,9 @@
     to { opacity: 1; }
   }
 }
-.page-hero__bg--fade-left img {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 100%);
+.page-hero__bg--fade-left {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 42%);
 }
 .page-hero__bg img {
   width: 100%;
