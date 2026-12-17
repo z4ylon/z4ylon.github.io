@@ -108,7 +108,7 @@ export function careerStats(events: EventsData) {
     { value: years, prefix: '+', label: 'años entre cabinas' },
     { value: 4000, prefix: '+', label: 'asistentes en un solo show' },
     { value: past.length, prefix: '', label: 'shows realizados' },
-    { value: cities.length, prefix: '', label: 'ciudades con actuaciones' },
+    { value: cities.length, prefix: '', label: 'municipios con actuaciones' },
     { value: venues.size, prefix: '', label: 'espacios registrados' },
   ];
 }
