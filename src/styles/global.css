@@ -438,9 +438,19 @@ ol[role='list'] {
     -webkit-text-stroke: 1px currentColor;
   }
 
-  /* Mantiene el titular visible aunque el observador todavía no se haya activado. */
+  /* Evita que el texto aparezca sin animación antes de que responda el observador. */
   .js .heading-animated:not(.heading-visible) {
-    clip-path: none;
+    visibility: hidden;
+  }
+
+  .js .heading-animated.heading-visible {
+    visibility: visible;
+  }
+
+  /* Trazo reforzado en los cinco hero y en el cierre del footer. */
+  .js .page-hero h1.display.heading-animated,
+  .js .site-footer__big.heading-animated {
+    -webkit-text-stroke-width: 2px;
   }
 
   .js .heading-animated .accent {
