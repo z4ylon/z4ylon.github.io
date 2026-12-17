@@ -459,10 +459,11 @@ ol[role='list'] {
   }
 
   .js .heading-animated.heading-visible {
-    animation: heading-reveal-up 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: heading-reveal-up 1.3s cubic-bezier(0.16, 1, 0.3, 1) var(--nav-stagger, 0ms) forwards;
   }
 
-  .js .mobile-nav__links a.heading-animated {
+  .js .mobile-nav__label.heading-animated {
+    display: inline-block;
     -webkit-text-stroke-width: 1px;
   }
 
@@ -481,12 +482,8 @@ ol[role='list'] {
     clip-path: inset(-0.2em 100% -0.08em 0);
   }
 
-  .js .mobile-nav__links a.heading-animated .heading-fill-layer {
-    display: flex;
-    align-items: baseline;
-    gap: inherit;
-    padding: inherit;
-    box-sizing: border-box;
+  .js .mobile-nav__label.heading-animated .heading-fill-layer {
+    display: block;
     white-space: nowrap;
   }
 
@@ -500,7 +497,7 @@ ol[role='list'] {
   }
 
   .js .heading-animated.heading-visible .heading-fill-layer {
-    animation: heading-fill-left 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    animation: heading-fill-left 1.75s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--nav-stagger, 0ms)) forwards;
   }
 
   @keyframes heading-reveal-up {
