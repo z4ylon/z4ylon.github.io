@@ -14,12 +14,13 @@ interface Props {
   imageTop?: string;
   imageFit?: 'cover' | 'contain';
   imageFadeLeft?: boolean;
+  className?: string;
   sections?: { href: string; label: string }[];
 }
-const { eyebrow, title, lead, image, imageAlt = '', imagePosition = 'center', imageWidth = '100%', imageHeight = '100%', imageTop = '0%', imageFit = 'cover', imageFadeLeft = false, sections } = Astro.props;
+const { eyebrow, title, lead, image, imageAlt = '', imagePosition = 'center', imageWidth = '100%', imageHeight = '100%', imageTop = '0%', imageFit = 'cover', imageFadeLeft = false, className, sections } = Astro.props;
 ---
 
-<section class="page-hero grain" aria-labelledby="page-title" style={`--page-hero-image-width:${imageWidth};--page-hero-image-height:${imageHeight};--page-hero-image-top:${imageTop}`}>
+<section class:list={["page-hero grain", className]} aria-labelledby="page-title" style={`--page-hero-image-width:${imageWidth};--page-hero-image-height:${imageHeight};--page-hero-image-top:${imageTop}`}>
   {
     image && (
       <div class:list={["page-hero__bg", imageFadeLeft && "page-hero__bg--fade-left"]} aria-hidden={imageAlt ? undefined : 'true'}>
