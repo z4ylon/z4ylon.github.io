@@ -48,3 +48,56 @@ const { eyebrow, title, lead, image, imageAlt = '', imagePosition = 'center', im
     }
   </div>
 </section>
+
+<script>
+  function updateHeroImageFade() {
+    document.querySelectorAll<HTMLElement>('.page-hero__bg--fade-left').forEach((background) => {
+      const image = background.querySelector('img');
+      if (!image) return;
+
+      const update = () => {
+        if (!image.naturalWidth || !image.naturalHeight) return;
+
+        const backgroundRect = background.getBoundingClientRect();
+        const imageRect = image.getBoundingClientRect();
+        const style = getComputedStyle(image);
+        const position = style.objectPosition.split(/\\s+/);
+        const fraction = (value: string | undefined, axis: 'x' | 'y') => {
+          if (!value) return 0.5;
+          if (value.endsWith('%')) return Math.min(1, Math.max(0, parseFloat(value) / 100));
+          if (axis === 'x') return value === 'left' ? 0 : value === 'right' ? 1 : 0.5;
+          return value === 'top' ? 0 : value === 'bottom' ? 1 : 0.5;
+        };
+
+        let visibleWidth = imageRect.width;
+        let visibleHeight = imageRect.height;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        if (style.objectFit === 'contain') {
+          const scale = Math.min(imageRect.width / image.naturalWidth, imageRect.height / image.naturalHeight);
+          visibleWidth = image.naturalWidth * scale;
+          visibleHeight = image.naturalHeight * scale;
+          offsetX = (imageRect.width - visibleWidth) * fraction(position[0], 'x');
+          offsetY = (imageRect.height - visibleHeight) * fraction(position[1], 'y');
+        }
+
+        background.style.setProperty('--fade-left', `${imageRect.left - backgroundRect.left + offsetX}px`);
+        background.style.setProperty('--fade-top', `${imageRect.top - backgroundRect.top + offsetY}px`);
+        background.style.setProperty('--fade-width', `${visibleWidth}px`);
+        background.style.setProperty('--fade-height', `${visibleHeight}px`);
+      };
+
+      if (image.complete) update();
+      else if (image.dataset.fadeLoadBound !== 'true') {
+        image.dataset.fadeLoadBound = 'true';
+        image.addEventListener('load', update, { once: true });
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', updateHeroImageFade);
+  window.addEventListener('resize', updateHeroImageFade, { passive: true });
+  updateHeroImageFade();
+</script>
+
