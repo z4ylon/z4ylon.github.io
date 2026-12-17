@@ -337,15 +337,15 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .js .page-hero__bg {
-    clip-path: inset(0 100% 0 0);
+    opacity: 0;
   }
 
   .js .page-hero.hero-bg-visible .page-hero__bg {
-    animation: hero-bg-reveal 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: hero-bg-fade 1.65s ease-out forwards;
   }
 
-  @keyframes hero-bg-reveal {
-    to { clip-path: inset(0 0 0 0); }
+  @keyframes hero-bg-fade {
+    to { opacity: 1; }
   }
 }
 .page-hero__bg img {
@@ -406,16 +406,18 @@
   background: rgb(7 7 10 / 0.4);
   backdrop-filter: blur(6px);
   transition:
-    border-color 0.2s,
-    background 0.2s;
+    color 0.25s,
+    border-color 0.25s,
+    background 0.25s,
+    box-shadow 0.25s;
 }
 .page-hero__toc a:hover {
   border-color: transparent;
-  background-image: linear-gradient(135deg, var(--brand-hi), var(--brand-700));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background: rgb(212 18 74 / 0.15);
+  background: linear-gradient(135deg, var(--brand-hi), var(--brand-900));
+  color: #fff;
+  box-shadow:
+    0 12px 34px -7px color-mix(in srgb, var(--brand-hi) 70%, transparent),
+    0 0 24px color-mix(in srgb, var(--brand-hi) 38%, transparent);
 }
 
 /* ───────────── Marquee ───────────── */
@@ -693,15 +695,15 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .js .site-footer__cta::before {
-    clip-path: inset(0 100% 0 0);
+    opacity: 0;
   }
 
   .js .site-footer__cta.footer-bg-visible::before {
-    animation: footer-bg-reveal 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: footer-bg-fade 1.65s ease-out forwards;
   }
 
-  @keyframes footer-bg-reveal {
-    to { clip-path: inset(0 0 0 0); }
+  @keyframes footer-bg-fade {
+    to { opacity: 1; }
   }
 }
 
