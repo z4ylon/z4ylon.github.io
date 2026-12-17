@@ -361,7 +361,7 @@ const collage = [
   <section class="section" id="flyers" aria-labelledby="flyers-title">
     <div class="container">
       <SectionHeader eyebrow="Flyers de eventos" title="En cartel" id="flyers-title" lead="Una muestra de los carteles de sus shows, diseñados en su mayoría por el propio artista." />
-      <MediaGallery client:idle={{ timeout: 1500 }} items={flyers} layout="grid" ratio="9 / 16" min="170px" label="Flyers de eventos" sizes="(min-width: 1024px) 16vw, 45vw" />
+      <MediaGallery client:idle={{ timeout: 1500 }} items={flyers} layout="grid" ratio="9 / 16" mobileInitialCount={8} min="170px" label="Flyers de eventos" sizes="(min-width: 1024px) 16vw, 45vw" />
     </div>
   </section>
 
