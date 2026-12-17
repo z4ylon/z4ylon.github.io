@@ -12,12 +12,12 @@ import { img, imageItem, videoItem } from '@/lib/media';
 
 const logos = [
   ['Z4YLON', 'Logotipo de Z4YLON'],
-  ['Monograma S', 'Logotipo con monograma “S” caligráfico'],
+  ['Secret Benidorm', 'Logotipo de Secret Benidorm'],
   ['Paranoia Exclusive Club', 'Logotipo de Paranoia Exclusive Club'],
   ['ELVER M', 'Logotipo del artista ELVER M'],
   ['Álvaro Cotán', 'Logotipo de Álvaro Cotán'],
   ['DJ Janu', 'Logotipo de DJ Janu'],
-  ['Escudo JJ', 'Logotipo con escudo y monograma'],
+  ['overload sqvad', 'Logotipo de Overload SQVAD'],
   ['Premium Updates', 'Logotipo de Premium Updates'],
   ['CAS3RIO', 'Logotipo de CAS3RIO'],
   ['D!SNOKTIA', 'Logotipo de D!snoktia'],
@@ -78,7 +78,11 @@ const highlights = [
           logos.map(([name, alt], i) => (
             <li data-reveal style={`--delay:${(i % 4) * 60}ms`}>
               <figure>
-                <Image src={img(`design/logo-${String(i + 1).padStart(2, '0')}.png`)} alt={alt} widths={[240, 400]} sizes="(min-width: 1024px) 20vw, 40vw" />
+                {i === 6 ? (
+                  <img src="https://static.wixstatic.com/media/e9960b_28545e03a51949d1a52a8f01333aac5d~mv2.png/v1/crop/x_11,y_3,w_14047,h_3569/fill/w_544,h_138,al_c,q_95,enc_avif,quality_auto/OverloadSQVAD.png" alt={alt} loading="lazy" decoding="async" />
+                ) : (
+                  <Image src={img(`design/logo-${String(i + 1).padStart(2, '0')}.png`)} alt={alt} widths={[240, 400]} sizes="(min-width: 1024px) 20vw, 40vw" />
+                )}
                 <figcaption>{name}</figcaption>
               </figure>
             </li>
