@@ -971,3 +971,13 @@
   transform: scaleX(1);
   transform-origin: left;
 }
+
+
+/* Press Kit: navegación en dos filas definidas (5 + 4 accesos) */
+@media (min-width: 761px) {
+  .page-hero--press-kit .page-hero__toc ul {
+    display: grid;
+    grid-template-columns: repeat(5, max-content);
+    gap: 0.5rem;
+  }
+}
