@@ -499,7 +499,8 @@ ol[role='list'] {
 
   @keyframes heading-fill-left {
     to {
-      clip-path: inset(-0.2em 0 -0.08em 0);
+      /* Deja un pequeño margen a la derecha para no cortar el último carácter. */
+      clip-path: inset(-0.2em -0.12em -0.08em 0);
     }
   }
 }
