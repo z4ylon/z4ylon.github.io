@@ -13,15 +13,16 @@ interface Props {
   imageHeight?: string;
   imageTop?: string;
   imageFit?: 'cover' | 'contain';
+  imageFadeLeft?: boolean;
   sections?: { href: string; label: string }[];
 }
-const { eyebrow, title, lead, image, imageAlt = '', imagePosition = 'center', imageWidth = '100%', imageHeight = '100%', imageTop = '0%', imageFit = 'cover', sections } = Astro.props;
+const { eyebrow, title, lead, image, imageAlt = '', imagePosition = 'center', imageWidth = '100%', imageHeight = '100%', imageTop = '0%', imageFit = 'cover', imageFadeLeft = false, sections } = Astro.props;
 ---
 
 <section class="page-hero grain" aria-labelledby="page-title" style={`--page-hero-image-width:${imageWidth};--page-hero-image-height:${imageHeight};--page-hero-image-top:${imageTop}`}>
   {
     image && (
-      <div class="page-hero__bg" aria-hidden={imageAlt ? undefined : 'true'}>
+      <div class:list={["page-hero__bg", imageFadeLeft && "page-hero__bg--fade-left"]} aria-hidden={imageAlt ? undefined : 'true'}>
         <Image src={image} alt={imageAlt} widths={[640, 1024, 1600, 2000]} sizes="100vw" loading="eager" fetchpriority="high" layout="full-width" style={`object-position:${imagePosition};width:var(--page-hero-image-width);height:var(--page-hero-image-height);top:var(--page-hero-image-top);right:0;left:auto;object-fit:${imageFit};margin-left:auto`} />
       </div>
     )
