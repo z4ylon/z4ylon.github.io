@@ -74,11 +74,11 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
 
   <section class="section section--tight" aria-labelledby="faq-title">
     <div class="container faq-grid">
-      <div>
+      <div class="faq-grid__intro">
         <SectionHeader eyebrow="FAQs" title="¿Quieres saber más?" id="faq-title" lead="Accede a cualquier duda ya resuelta." />
-        <a class="btn btn--primary" href={u('/faqs')}>Ver todas las FAQs <Icon name="arrowRight" /></a>
       </div>
       <FaqList items={quickFaqs} />
+      <a class="btn btn--primary faq-grid__more" href={u('/faqs')}>Ver todas las FAQs <Icon name="arrowRight" /></a>
     </div>
   </section>
 
@@ -170,6 +170,8 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     color: var(--brand-hi);
   }
   .contact__form {
+    width: 100%;
+    min-width: 0;
     padding: clamp(1.25rem, 3vw, 2.5rem);
     display: grid;
     gap: 1rem;
@@ -187,7 +189,9 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
   }
   @media (max-width: 860px) {
     .contact,
-    .faq-grid,
+    .faq-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .contact__side {
       position: relative;
       top: 0;
