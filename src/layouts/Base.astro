@@ -123,7 +123,7 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
       function animateSectionHeadings() {
         if (reduce.matches) return;
 
-        const headings = document.querySelectorAll<HTMLElement>('h2.h2:not([data-heading-ready]):not(.heading-fill-layer)');
+        const headings = document.querySelectorAll<HTMLElement>('h2.h2, .page-hero h1.display, .hero__claim, .site-footer__big');
 
         headings.forEach((heading) => {
           heading.dataset.headingReady = 'true';
@@ -138,7 +138,7 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
           heading.append(fill);
         });
 
-        const pending = document.querySelectorAll<HTMLElement>('h2.heading-animated:not(.heading-visible)');
+        const pending = document.querySelectorAll<HTMLElement>('.heading-animated:not(.heading-visible)');
         if (!('IntersectionObserver' in window) || reduce.matches) {
           pending.forEach((heading) => heading.classList.add('heading-visible'));
           return;
