@@ -973,11 +973,17 @@
 }
 
 
-/* Press Kit: navegación en dos filas definidas (5 + 4 accesos) */
+/* Press Kit: dos filas independientes con separación natural entre botones */
 @media (min-width: 761px) {
-  .page-hero--press-kit .page-hero__toc ul {
+  .page-hero--press-kit .page-hero__toc-rows {
     display: grid;
-    grid-template-columns: repeat(5, max-content);
     gap: 0.5rem;
+  }
+
+  .page-hero--press-kit .page-hero__toc-rows ul {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    margin-top: 0;
   }
 }
