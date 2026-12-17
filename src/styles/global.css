@@ -485,6 +485,8 @@ ol[role='list'] {
     display: flex;
     align-items: baseline;
     gap: inherit;
+    padding: inherit;
+    box-sizing: border-box;
     white-space: nowrap;
   }
 
