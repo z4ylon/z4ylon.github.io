@@ -995,4 +995,9 @@
     min-height: 100svh;
     min-height: 100dvh;
   }
+
+  /* Mantiene el contenido en su posición original aunque el fondo ocupe toda la pantalla. */
+  .page-hero--full-mobile .page-hero__content {
+    transform: translateY(calc(-1 * (100dvh - clamp(420px, 62vh, 640px))));
+  }
 }
