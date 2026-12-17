@@ -533,7 +533,7 @@ border-left: 1px solid var(--line);
   height: clamp(28rem, 38vw, 36rem);
   margin-inline: calc(50% - 50vw);
   overflow: hidden;
-  background: var(--bg-2);
+  background: var(--bg);
 }
 
 .hitos-video::before {
@@ -552,7 +552,17 @@ border-left: 1px solid var(--line);
   height: 100%;
   object-fit: cover;
   object-position: center;
-  filter: grayscale(1);
+  filter: contrast(1.2) brightness(0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .hitos-video__media {
+    opacity: 0;
+  }
+
+  .js .hitos-video.is-video-ready .hitos-video__media {
+    animation: hero-bg-fade 1.65s ease-out forwards;
+  }
 }
 
 .hitos-video__stats {
