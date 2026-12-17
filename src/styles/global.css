@@ -428,7 +428,11 @@ ol[role='list'] {
     color: var(--text);
     -webkit-text-fill-color: transparent;
     -webkit-text-stroke: 1px currentColor;
-    clip-path: inset(100% 0 0);
+  }
+
+  /* Mantiene el titular visible aunque el observador todavía no se haya activado. */
+  .js h2.h2.heading-animated:not(.heading-visible) {
+    clip-path: none;
   }
 
   .js h2.h2.heading-animated .accent {
