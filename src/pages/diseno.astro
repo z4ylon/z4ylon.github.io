@@ -72,7 +72,7 @@ const highlights = [
   <!-- LOGOS -->
   <section class="section" id="logos" aria-labelledby="logos-title">
     <div class="container">
-      <SectionHeader eyebrow="01 · Logos" title="Identidades que se recuerdan" id="logos-title" lead="Más de 12 años creando identidades visuales desde la experiencia real en escenarios y eventos. Logotipos para DJs, salas, promotoras y marcas: vectorizados, adaptados a redes y listos para cualquier soporte. Haz que tu marca sea reconocible." />
+      <SectionHeader eyebrow="Logos" title="Identidades que se recuerdan" id="logos-title" lead="Más de 12 años creando identidades visuales desde la experiencia real en escenarios y eventos. Logotipos para DJs, salas, promotoras y marcas: vectorizados, adaptados a redes y listos para cualquier soporte. Haz que tu marca sea reconocible." />
       <ul role="list" class="logos">
         {
           logos.map(([name, alt], i) => (
@@ -95,7 +95,7 @@ const highlights = [
   <!-- VISUALES -->
   <section class="section" id="visuales" aria-labelledby="visuales-title">
     <div class="container">
-      <SectionHeader eyebrow="02 · Visuales" title="Tu marca en las pantallas" id="visuales-title" lead="Muestra a los asistentes de tu show visuales con tu marca: desde loops cortos con tu logo en 2D hasta versiones más largas de máxima calidad con logo en 3D." />
+      <SectionHeader eyebrow="Visuales" title="Tu marca en las pantallas" id="visuales-title" lead="Muestra a los asistentes de tu show visuales con tu marca: desde loops cortos con tu logo en 2D hasta versiones más largas de máxima calidad con logo en 3D." />
       <MediaGallery client:idle={{ timeout: 1500 }} items={visuals} layout="grid" ratio="16 / 9" min="300px" hoverPreview label="Visuales para shows" sizes="(min-width: 1024px) 30vw, 90vw" />
       <div class="service-foot">
         <FaqList items={designFaqs.visuales} compact />
@@ -108,7 +108,7 @@ const highlights = [
   <section class="section" id="flyers" aria-labelledby="flyers-title">
     <div class="container">
       <div class="split">
-        <SectionHeader eyebrow="03 · Flyers" title="El impacto que merece tu evento" id="flyers-title" lead="Potencia tu visión con flyers, videoflyers y portadas adaptadas a redes sociales o impresión. Pulsa un flyer para ampliarlo." />
+        <SectionHeader eyebrow="Flyers" title="El impacto que merece tu evento" id="flyers-title" lead="Potencia tu visión con flyers, videoflyers y portadas adaptadas a redes sociales o impresión. Pulsa un flyer para ampliarlo." />
         <a class="btn" href={u('/contacto?servicio=flyers')}>Solicitar flyers <Icon name="arrowRight" /></a>
       </div>
       <MediaGallery client:idle={{ timeout: 1500 }} items={flyers} layout="reel" ratio="9 / 16" label="Flyers diseñados por Z4YLON" sizes="260px" />
@@ -119,7 +119,7 @@ const highlights = [
   <!-- MERCH -->
   <section class="section" id="merch" aria-labelledby="merch-title">
     <div class="container">
-      <SectionHeader eyebrow="04 · Merchandising" title="Tu marca, también en la mano" id="merch-title" />
+      <SectionHeader eyebrow="Merchandising" title="Tu marca, también en la mano" id="merch-title" />
       <div class="merch">
         <article class="merch__card" data-reveal>
           <div class="merch__media merch__media--center">
