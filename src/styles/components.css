@@ -411,19 +411,13 @@
 }
 .page-hero--press-kit .page-hero__toc ul {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, max-content);
+  justify-content: start;
   gap: 0.5rem;
-  width: min(100%, 760px);
-}
-.page-hero--press-kit .page-hero__toc a {
-  display: flex;
-  width: 100%;
-  justify-content: center;
-  text-align: center;
 }
 @media (max-width: 640px) {
   .page-hero--press-kit .page-hero__toc ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, max-content);
   }
 }
 .page-hero__toc a {
