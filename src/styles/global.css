@@ -422,6 +422,14 @@ ol[role='list'] {
 
 /* ───────────── Animación de titulares de sección ───────────── */
 @media (prefers-reduced-motion: no-preference) {
+  /* Evita mostrar el texto plano antes de preparar sus capas de animación. */
+  .js.headings-pending h2.h2,
+  .js.headings-pending .page-hero h1.display,
+  .js.headings-pending .hero__claim,
+  .js.headings-pending .site-footer__big {
+    visibility: hidden;
+  }
+
   .js .heading-animated {
     position: relative;
     isolation: isolate;
