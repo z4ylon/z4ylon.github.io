@@ -422,7 +422,7 @@ ol[role='list'] {
 
 /* ───────────── Animación de titulares de sección ───────────── */
 @media (prefers-reduced-motion: no-preference) {
-  .js h2.h2.heading-animated {
+  .js .heading-animated {
     position: relative;
     isolation: isolate;
     color: var(--text);
@@ -431,19 +431,19 @@ ol[role='list'] {
   }
 
   /* Mantiene el titular visible aunque el observador todavía no se haya activado. */
-  .js h2.h2.heading-animated:not(.heading-visible) {
+  .js .heading-animated:not(.heading-visible) {
     clip-path: none;
   }
 
-  .js h2.h2.heading-animated .accent {
+  .js .heading-animated .accent {
     -webkit-text-stroke-color: currentColor;
   }
 
-  .js h2.h2.heading-animated.heading-visible {
+  .js .heading-animated.heading-visible {
     animation: heading-reveal-up 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  .js h2.h2.heading-animated .heading-fill-layer {
+  .js .heading-animated .heading-fill-layer {
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -459,7 +459,7 @@ ol[role='list'] {
   }
 
   /* El degradado se aplica al relleno de los acentos, por encima del stroke. */
-  .js h2.h2.heading-animated .heading-fill-layer .accent {
+  .js .heading-animated .heading-fill-layer .accent {
     color: transparent;
     background-image: linear-gradient(90deg, var(--brand-hi), var(--brand-700));
     background-clip: text;
@@ -467,7 +467,7 @@ ol[role='list'] {
     -webkit-text-fill-color: transparent;
   }
 
-  .js h2.h2.heading-animated.heading-visible .heading-fill-layer {
+  .js .heading-animated.heading-visible .heading-fill-layer {
     animation: heading-fill-left 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
   }
 
