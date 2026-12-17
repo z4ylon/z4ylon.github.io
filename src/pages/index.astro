@@ -269,7 +269,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     object-fit: cover;
     opacity: 0;
     transition: opacity 1.65s ease-out;
-    filter: grayscale(1) contrast(1.2) brightness(0.45);
+    filter: contrast(1.2) brightness(0.45);
   }
   .hero__media :global(.hero__video.is-ready) {
     opacity: 1;
@@ -558,7 +558,7 @@ border-left: 1px solid var(--line);
   height: 100%;
   object-fit: cover;
   object-position: center;
-  filter: contrast(1.2) brightness(0.45);
+  filter: grayscale(1) contrast(1.2) brightness(0.45);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -664,6 +664,15 @@ border-left: 1px solid var(--line);
   line-height: 1.2;
   text-align: center;
   overflow-wrap: anywhere;
+}
+
+/* El panel 6x1 mantiene el mismo cristal que la barra superior */
+.hitos-video .hitos-video__stats {
+  position: absolute;
+  z-index: 4;
+  background-color: rgb(7 7 10 / 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 @media (max-width: 1000px) {
