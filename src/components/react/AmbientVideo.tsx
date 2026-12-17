@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 
-type Props = { src: string; poster: string; className?: string };
+type Props = { src: string; className?: string };
 
 /**
  * Vídeo decorativo de fondo. No se reproduce si el usuario prefiere movimiento reducido
  * e incluye un botón de pausa (WCAG 2.2.2: pausar, detener, ocultar).
  */
-export default function AmbientVideo({ src, poster, className }: Props) {
+export default function AmbientVideo({ src, className }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const wantsPlay = useRef(false);
@@ -43,7 +43,17 @@ export default function AmbientVideo({ src, poster, className }: Props) {
 
   return (
     <>
-      <video ref={ref} className={className} src={src} poster={poster} loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
+      <video
+        ref={ref}
+        className={className}
+        src={src}
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        tabIndex={-1}
+        onLoadedData={(event) => event.currentTarget.classList.add('is-ready')}
+      />
       <button type="button" className="ambient-toggle" onClick={toggle} aria-label={playing ? 'Pausar vídeo de fondo' : 'Reproducir vídeo de fondo'}>
         <Icon name={playing ? 'pause' : 'play'} size={14} />
       </button>
