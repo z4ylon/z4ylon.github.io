@@ -86,6 +86,9 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
     <ClientRouter fallback="swap" />
     <script is:inline>
       document.documentElement.classList.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('headings-pending');
+      }
     </script>
   </head>
   <body data-hero-overlap={heroOverlap || undefined}>
@@ -121,9 +124,14 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
       }
 
       function animateSectionHeadings() {
-        if (reduce.matches) return;
+        if (reduce.matches) {
+          document.documentElement.classList.remove('headings-pending');
+          return;
+        }
 
-        const headings = document.querySelectorAll<HTMLElement>('h2.h2, .page-hero h1.display, .hero__claim, .site-footer__big');
+        const headings = document.querySelectorAll<HTMLElement>(
+          'h2.h2:not([data-heading-ready]):not(.heading-fill-layer), .page-hero h1.display:not([data-heading-ready]):not(.heading-fill-layer), .hero__claim:not([data-heading-ready]):not(.heading-fill-layer), .site-footer__big:not([data-heading-ready]):not(.heading-fill-layer)',
+        );
 
         headings.forEach((heading) => {
           heading.dataset.headingReady = 'true';
@@ -141,6 +149,7 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
         const pending = document.querySelectorAll<HTMLElement>('.heading-animated:not(.heading-visible)');
         if (!('IntersectionObserver' in window) || reduce.matches) {
           pending.forEach((heading) => heading.classList.add('heading-visible'));
+          document.documentElement.classList.remove('headings-pending');
           return;
         }
 
@@ -156,6 +165,7 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
           { rootMargin: '0px 0px -10% 0px', threshold: 0.12 },
         );
         pending.forEach((heading) => io.observe(heading));
+        document.documentElement.classList.remove('headings-pending');
       }
 
       function counters() {
@@ -186,7 +196,10 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
       }
 
       // El router sustituye los atributos de <html> al navegar: se restaura la marca de JS
-      document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('js'));
+      document.addEventListener('astro:after-swap', () => {
+        document.documentElement.classList.add('js');
+        if (!reduce.matches) document.documentElement.classList.add('headings-pending');
+      });
 
       // Los vídeos ambientales de la página de inicio deben permanecer siempre silenciados,
       // también al volver mediante la navegación interna o el historial del navegador.
