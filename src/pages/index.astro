@@ -18,14 +18,13 @@ import { longDate } from '@/lib/format';
 import { parts, privateInfo } from '@/lib/format';
 import logo from '@/assets/brand/logo-full.png';
 import heroPhoto from '@/assets/presskit/photo-2026.jpg';
-import smokePoster from '@/assets/posters/bg-smoke.jpg';
+
 
 const events = await getEvents();
 const stats = careerStats(events);
 const next = events.upcoming[0];
 const nextPriv = next ? privateInfo(next.title) : null;
 const nextLabel = next ? (nextPriv ? `Evento privado · ${nextPriv.place ?? next.city}` : `${next.venue} · ${next.city}`) : '';
-const poster = await getImage({ src: smokePoster, width: 1280, format: 'webp' });
 
 const liveCaptions: Record<number, string> = {
   1: 'Holi Colours Festival · Ciudad Real',
@@ -51,7 +50,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
   <!-- HERO -->
   <section class="hero grain" aria-labelledby="hero-title">
     <div class="hero__media">
-      <AmbientVideo client:load src={u('/media/visuals/visual-09.mp4')} poster={poster.src} className="hero__video" />
+      <AmbientVideo client:load src={u('/media/visuals/visual-09.mp4')} className="hero__video" />
     </div>
     <div class="hero__glow" aria-hidden="true"></div>
 
@@ -261,12 +260,19 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     position: absolute;
     inset: 0;
     z-index: -3;
+    background: var(--bg);
+    overflow: hidden;
   }
   .hero__media :global(.hero__video) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.65s ease-out;
     filter: contrast(1.2) brightness(0.45);
+  }
+  .hero__media :global(.hero__video.is-ready) {
+    opacity: 1;
   }
   .hero__glow {
     position: absolute;
