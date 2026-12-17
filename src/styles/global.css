@@ -454,15 +454,21 @@ ol[role='list'] {
     color: var(--text);
     -webkit-text-fill-color: currentColor;
     -webkit-text-stroke: 0 transparent;
-    clip-path: inset(0 100% 0 0);
+    /* El margen vertical evita cortar las tildes durante el barrido. */
+    clip-path: inset(-0.2em 100% -0.08em 0);
   }
 
+  /* El degradado se aplica al relleno de los acentos, por encima del stroke. */
   .js h2.h2.heading-animated .heading-fill-layer .accent {
-    -webkit-text-fill-color: currentColor;
+    color: transparent;
+    background-image: linear-gradient(90deg, var(--brand-hi), var(--brand-700));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   .js h2.h2.heading-animated.heading-visible .heading-fill-layer {
-    animation: heading-fill-left 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: heading-fill-left 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
   }
 
   @keyframes heading-reveal-up {
@@ -474,7 +480,7 @@ ol[role='list'] {
 
   @keyframes heading-fill-left {
     to {
-      clip-path: inset(0);
+      clip-path: inset(-0.2em 0 -0.08em 0);
     }
   }
 }
