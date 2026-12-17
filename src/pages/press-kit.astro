@@ -47,7 +47,17 @@ const brandAssets = [
   { label: 'Isotipo 3D (PNG transparente)', src: img('brand/isotipo-3d.png'), file: u('/press/z4ylon-isotipo.png') },
 ];
 const eventsData = await getEvents();
-const trajectoryStats = careerStats(eventsData);
+const trajectoryStats = careerStats(eventsData).map((stat) => ({
+  ...stat,
+  label: ({
+    'años entre cabinas': 'Años entre Cabinas',
+    'asistentes en un solo show': 'Asistentes en un Solo Show',
+    'shows realizados': 'Shows Realizados',
+    'municipios con actuaciones': 'Municipios con Actuaciones',
+    'espacios registrados': 'Espacios Registrados',
+  } as Record<string, string>)[stat.label] ?? stat.label,
+}));
+trajectoryStats.splice(2, 0, { value: 5, prefix: '', label: 'Festivales Realizados' });
 
 const collage = [
   { src: img('home/home-02.jpeg'), alt: 'Z4YLON mezclando en una Denon Prime 4 iluminada en azul' },
@@ -178,7 +188,11 @@ const collage = [
           ))
         }
         <div class="stat stat--brand">
-          <dt class="stat__label">Colaboración de marca</dt>
+          <dt class="stat__label">Proyecto Realizado</dt>
+          <dd class="stat__value stats-brand__name">OVERLOAD SQVAD</dd>
+        </div>
+        <div class="stat stat--brand">
+          <dt class="stat__label">Colaboración de Marca</dt>
           <dd class="stat__value stats-brand__name">Martin Miller’s Gin</dd>
         </div>
       </div>
