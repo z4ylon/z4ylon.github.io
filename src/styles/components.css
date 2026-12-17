@@ -409,17 +409,6 @@
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
-.page-hero--press-kit .page-hero__toc ul {
-  display: grid;
-  grid-template-columns: repeat(5, max-content);
-  justify-content: start;
-  gap: 0.5rem;
-}
-@media (max-width: 640px) {
-  .page-hero--press-kit .page-hero__toc ul {
-    grid-template-columns: repeat(2, max-content);
-  }
-}
 .page-hero__toc a {
   display: inline-flex;
   align-items: center;
