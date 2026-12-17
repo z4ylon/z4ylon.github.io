@@ -136,7 +136,7 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
         }
 
         const headings = document.querySelectorAll<HTMLElement>(
-          'h2.h2:not([data-heading-ready]):not(.heading-fill-layer), h2.style-showcase__statement:not([data-heading-ready]):not(.heading-fill-layer), .page-hero h1.display:not([data-heading-ready]):not(.heading-fill-layer), .hero__claim:not([data-heading-ready]):not(.heading-fill-layer), .site-footer__big:not([data-heading-ready]):not(.heading-fill-layer), .site-nav a:not([data-heading-ready]):not(.heading-fill-layer), .mobile-nav__links a:not([data-heading-ready]):not(.heading-fill-layer)',
+          'h2.h2:not([data-heading-ready]):not(.heading-fill-layer), h2.style-showcase__statement:not([data-heading-ready]):not(.heading-fill-layer), .page-hero h1.display:not([data-heading-ready]):not(.heading-fill-layer), .hero__claim:not([data-heading-ready]):not(.heading-fill-layer), .site-footer__big:not([data-heading-ready]):not(.heading-fill-layer), .mobile-nav__links a:not([data-heading-ready]):not(.heading-fill-layer)',
         );
 
         headings.forEach((heading) => {
@@ -229,6 +229,13 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
           video.defaultMuted = true;
           video.muted = true;
           video.volume = 0;
+
+          const revealVideo = () => video.closest('.hitos-video')?.classList.add('is-video-ready');
+          if (video.readyState >= 2) revealVideo();
+          else if (video.dataset.fadeLoadBound !== 'true') {
+            video.addEventListener('loadeddata', revealVideo, { once: true });
+            video.dataset.fadeLoadBound = 'true';
+          }
 
           if (video.dataset.muteGuard !== 'true') {
             video.addEventListener('play', () => {
