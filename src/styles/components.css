@@ -356,6 +356,18 @@
   opacity: 0.55;
   filter: grayscale(0.2) contrast(1.05);
 }
+.page-hero--shows .page-hero__bg img {
+  width: 56%;
+  left: auto;
+  right: 0;
+}
+
+@media (max-width: 760px) {
+  .page-hero--shows .page-hero__bg img {
+    width: 100%;
+  }
+}
+
 .page-hero__bg--fade-left::after {
   content: '';
   position: absolute;
