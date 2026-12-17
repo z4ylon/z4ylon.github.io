@@ -987,3 +987,12 @@
     margin-top: 0;
   }
 }
+
+
+/* Hero a pantalla completa en móvil para las páginas principales. */
+@media (max-width: 760px) {
+  .page-hero--full-mobile {
+    min-height: 100svh;
+    min-height: 100dvh;
+  }
+}
