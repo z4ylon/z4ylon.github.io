@@ -424,6 +424,7 @@ ol[role='list'] {
 @media (prefers-reduced-motion: no-preference) {
   /* Evita mostrar el texto plano antes de preparar sus capas de animación. */
   .js.headings-pending h2.h2,
+  .js.headings-pending h2.style-showcase__statement,
   .js.headings-pending .page-hero h1.display,
   .js.headings-pending .hero__claim,
   .js.headings-pending .site-footer__big {
