@@ -154,7 +154,11 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
 
         const pending = document.querySelectorAll<HTMLElement>('.heading-animated:not(.heading-visible)');
         if (!('IntersectionObserver' in window) || reduce.matches) {
-          pending.forEach((heading) => heading.classList.add('heading-visible'));
+          pending.forEach((heading) => {
+            heading.classList.add('heading-visible');
+            heading.closest('.page-hero')?.classList.add('hero-bg-visible');
+            heading.closest('.site-footer__cta')?.classList.add('footer-bg-visible');
+          });
           document.documentElement.classList.remove('headings-pending');
           return;
         }
@@ -163,7 +167,10 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
           (entries) => {
             for (const entry of entries) {
               if (entry.isIntersecting) {
-                (entry.target as HTMLElement).classList.add('heading-visible');
+                const heading = entry.target as HTMLElement;
+                heading.classList.add('heading-visible');
+                heading.closest('.page-hero')?.classList.add('hero-bg-visible');
+                heading.closest('.site-footer__cta')?.classList.add('footer-bg-visible');
                 io.unobserve(entry.target);
               }
             }
