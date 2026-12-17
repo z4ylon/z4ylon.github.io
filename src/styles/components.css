@@ -338,37 +338,14 @@
 @media (prefers-reduced-motion: no-preference) {
   .js .page-hero__bg {
     clip-path: inset(0 100% 0 0);
-    transform: translateX(-3%);
   }
 
   .js .page-hero.hero-bg-visible .page-hero__bg {
     animation: hero-bg-reveal 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  .js .page-hero__bg::before {
-    content: '';
-    position: absolute;
-    z-index: 2;
-    inset: 0 auto 0 0;
-    width: clamp(2rem, 7vw, 7rem);
-    pointer-events: none;
-    opacity: 0;
-    background: linear-gradient(90deg, transparent, var(--bg));
-  }
-
-  .js .page-hero.hero-bg-visible .page-hero__bg::before {
-    animation: hero-bg-feather 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
   @keyframes hero-bg-reveal {
-    0% { clip-path: inset(0 100% 0 0); transform: translateX(-3%); }
-    100% { clip-path: inset(0 0 0 0); transform: translateX(0); }
-  }
-
-  @keyframes hero-bg-feather {
-    0% { opacity: 0.42; transform: translateX(0); }
-    88% { opacity: 0.42; transform: translateX(calc(100vw - 7rem)); }
-    100% { opacity: 0; transform: translateX(calc(100vw - 7rem)); }
+    to { clip-path: inset(0 0 0 0); }
   }
 }
 .page-hero__bg img {
@@ -717,7 +694,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .js .site-footer__cta::before {
     clip-path: inset(0 100% 0 0);
-    transform: translateX(-3%) scale(1.02);
   }
 
   .js .site-footer__cta.footer-bg-visible::before {
@@ -725,10 +701,7 @@
   }
 
   @keyframes footer-bg-reveal {
-    to {
-      clip-path: inset(0 0 0 0);
-      transform: translateX(0) scale(1.02);
-    }
+    to { clip-path: inset(0 0 0 0); }
   }
 }
 
