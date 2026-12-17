@@ -359,8 +359,11 @@
 .page-hero__bg--fade-left::after {
   content: '';
   position: absolute;
-  inset: 0;
   z-index: 1;
+  top: var(--page-hero-image-top);
+  left: calc(100% - var(--page-hero-image-width));
+  width: var(--page-hero-image-width);
+  height: var(--page-hero-image-height);
   pointer-events: none;
   background: linear-gradient(
     90deg,
