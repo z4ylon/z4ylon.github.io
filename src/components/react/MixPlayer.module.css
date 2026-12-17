@@ -9,11 +9,12 @@
   max-width: min(340px, calc(100vw - 2rem));
   padding: 0.45rem 1.1rem 0.45rem 0.45rem;
   border-radius: 999px;
-  background: rgb(7 7 10 / 0.5);
-  border: 1px solid var(--line-strong);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  box-shadow: var(--shadow);
+  background-color: rgb(7 7 10 / 0.32);
+  background-image: none;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  -webkit-backdrop-filter: blur(12px) saturate(1.35);
+  backdrop-filter: blur(12px) saturate(1.35);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.2);
   text-align: left;
   transition:
     transform 0.35s var(--ease-out),
@@ -22,7 +23,8 @@
 }
 .fab:hover {
   border-color: var(--brand-hi);
-  background-color: rgb(7 7 10 / 0.5);
+  background-color: rgb(7 7 10 / 0.32);
+  background-image: none;
 }
 .fab[data-hidden] {
   opacity: 0;
