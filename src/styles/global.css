@@ -462,6 +462,14 @@ ol[role='list'] {
     animation: heading-reveal-up 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
+  .js .site-nav a.heading-animated {
+    -webkit-text-stroke-width: 0.6px;
+  }
+
+  .js .mobile-nav__links a.heading-animated {
+    -webkit-text-stroke-width: 1px;
+  }
+
   .js .heading-animated .heading-fill-layer {
     position: absolute;
     inset: 0;
