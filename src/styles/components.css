@@ -992,8 +992,15 @@
 /* Hero a pantalla completa en móvil para las páginas principales. */
 @media (max-width: 760px) {
   .page-hero--full-mobile {
+    height: 100svh;
+    height: 100dvh;
     min-height: 100svh;
     min-height: 100dvh;
+    box-sizing: border-box;
+  }
+
+  .page-hero--design .page-hero__bg img {
+    object-position: 70% 50% !important;
   }
 
   /* Mantiene el contenido en su posición original aunque el fondo ocupe toda la pantalla. */
