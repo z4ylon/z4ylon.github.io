@@ -124,6 +124,12 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
       }
 
       function animateSectionHeadings() {
+        // Espera a que terminen de cargar todos los recursos de la página antes de revelar los titulares.
+        if (document.readyState !== 'complete') {
+          window.addEventListener('load', animateSectionHeadings, { once: true });
+          return;
+        }
+
         if (reduce.matches) {
           document.documentElement.classList.remove('headings-pending');
           return;
