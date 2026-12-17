@@ -277,7 +277,7 @@
   transform: scale(1.035);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 484px) {
   .social-row {
     flex-wrap: nowrap;
     justify-content: center;
@@ -920,7 +920,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 484px) {
   .site-footer__socials {
     flex-wrap: nowrap;
     gap: 0.25rem;
