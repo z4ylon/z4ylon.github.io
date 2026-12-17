@@ -136,15 +136,21 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
         }
 
         const headings = document.querySelectorAll<HTMLElement>(
-          'h2.h2:not([data-heading-ready]):not(.heading-fill-layer), h2.style-showcase__statement:not([data-heading-ready]):not(.heading-fill-layer), .page-hero h1.display:not([data-heading-ready]):not(.heading-fill-layer), .hero__claim:not([data-heading-ready]):not(.heading-fill-layer), .site-footer__big:not([data-heading-ready]):not(.heading-fill-layer)',
+          'h2.h2:not([data-heading-ready]):not(.heading-fill-layer), h2.style-showcase__statement:not([data-heading-ready]):not(.heading-fill-layer), .page-hero h1.display:not([data-heading-ready]):not(.heading-fill-layer), .hero__claim:not([data-heading-ready]):not(.heading-fill-layer), .site-footer__big:not([data-heading-ready]):not(.heading-fill-layer), .site-nav a:not([data-heading-ready]):not(.heading-fill-layer), .mobile-nav__links a:not([data-heading-ready]):not(.heading-fill-layer)',
         );
 
         headings.forEach((heading) => {
           heading.dataset.headingReady = 'true';
 
-          const fill = heading.cloneNode(true) as HTMLElement;
-          fill.removeAttribute('id');
-          fill.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+          const fill = heading.matches('a')
+            ? document.createElement('span')
+            : (heading.cloneNode(true) as HTMLElement);
+          if (heading.matches('a')) {
+            fill.innerHTML = heading.innerHTML;
+          } else {
+            fill.removeAttribute('id');
+            fill.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+          }
           fill.classList.add('heading-fill-layer');
           fill.setAttribute('aria-hidden', 'true');
           fill.dataset.headingReady = 'true';
