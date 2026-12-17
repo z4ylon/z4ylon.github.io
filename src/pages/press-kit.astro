@@ -6,7 +6,7 @@ import PageHero from '@/components/PageHero.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import Icon from '@/components/Icon.astro';
 import MediaGallery from '@/components/react/MediaGallery';
-import { site, bio, equipment, rider, brandGuidelines, flyerCaptions, highlights, residencies, sharedLineup } from '@/data/site';
+import { site, bio, equipment, rider, process, brandGuidelines, flyerCaptions, highlights, residencies, sharedLineup } from '@/data/site';
 import { getEvents, careerStats } from '@/lib/events';
 import { img, imageItem } from '@/lib/media';
 
@@ -72,6 +72,7 @@ const collage = [
     title="Press <span class='accent'>kit</span>"
     lead="Todo lo que promotores, medios y marcas necesitan."
     image={img('presskit/photo-rojo.jpg')} imagePosition="right top" imageWidth="159.12%" imageHeight="195.5%" imageTop="0%" imageFit="contain" imageFadeLeft
+    className="page-hero--press-kit"
     sections={[
       { href: '#esencia', label: 'Esencia' },
       { href: '#estilo', label: 'Estilo' },
@@ -80,16 +81,9 @@ const collage = [
       { href: '#marca', label: 'Marca' },
       { href: '#media', label: 'Más de Z4YLON' },
       { href: '#flyers', label: 'Flyers de eventos' },
-      { href: '#dossier', label: 'Dossier oficial' },
+      { href: '#dossier', label: 'Dossier en PDF' },
     ]}
-  >
-    <div class="hero-actions">
-      <a class="btn" href={site.dossierPdf} download>
-        <Icon name="download" /> Descargar dossier <span class="btn-meta">PDF · 16 MB</span>
-      </a>
-      <a class="btn btn--ghost" href="#dossier"><Icon name="eye" /> Ver online</a>
-    </div>
-  </PageHero>
+  />
 
   <!-- ESENCIA -->
   <section class="section" id="esencia" aria-labelledby="esencia-title">
@@ -223,7 +217,7 @@ const collage = [
             ))
           }
         </ol>
-        <a class="link-arrow" href={u('/shows')} style="margin-top: var(--space-l)">
+        <a class="link-arrow hitos__archive-link" href={u('/shows')}>
           Archivo: {eventsData.past.length} shows desde 2015 <Icon name="arrowRight" />
         </a>
         <div class="residencies" data-reveal>
@@ -245,7 +239,25 @@ const collage = [
     </div>
   </section>
 
-<!-- EQUIPO + RIDER -->
+<!-- CÓMO TRABAJA -->
+  <section class="section section--tight" aria-labelledby="process-title">
+    <div class="container">
+      <SectionHeader eyebrow="Cómo trabaja" title="De la primera llamada al <span class='accent'><strong>post-show</strong></span>" id="process-title" />
+      <ol role="list" class="process">
+        {
+          process.map((p, i) => (
+            <li data-reveal style={`--delay:${i * 60}ms`}>
+              <span class="process__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="process__title">{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- EQUIPO + RIDER -->
   <section class="section" id="rider" aria-labelledby="rider-title">
     <div class="container">
       <SectionHeader eyebrow="Equipo y rider" title="Técnica al servicio del show" id="rider-title" />
@@ -1135,5 +1147,62 @@ const collage = [
     .gear__features {
       grid-template-columns: 1fr;
     }
+  }
+
+  .hitos__archive-link {
+    display: flex;
+    width: fit-content;
+    margin: var(--space-l) 0 var(--space-l) auto;
+  }
+  .process {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    counter-reset: step;
+  }
+  .process li {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: 1.5rem 1.25rem 1.5rem 0;
+    border-top: 1px solid var(--line-strong);
+    color: var(--text-2);
+    font-size: 0.95rem;
+  }
+  .process li::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 0 4px rgb(212 18 74 / 0.25);
+  }
+  .process__n {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: transparent;
+    background-image: linear-gradient(135deg, var(--brand-hi), var(--brand-700));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .process__title {
+    font-size: var(--step-1);
+    color: var(--text);
+  }
+  @media (max-width: 1000px) {
+    .process { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .process { grid-template-columns: 1fr; }
+    .process li {
+      padding: 1.5rem 0 1.5rem 1.5rem;
+      border-top: 0;
+      border-left: 1px solid var(--line-strong);
+    }
+    .process li::before { left: -5px; top: 1.7rem; }
   }
 </style>
