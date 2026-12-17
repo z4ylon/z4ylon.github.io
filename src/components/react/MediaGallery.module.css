@@ -225,3 +225,18 @@
     display: none;
   }
 }
+
+
+/* Mostrar una selección inicial de galerías largas solo en móvil. */
+.mobileMore {
+  display: none;
+}
+@media (max-width: 760px) {
+  .list[data-mobile-collapsed='true'] > .item:nth-child(n + 9) {
+    display: none;
+  }
+  .mobileMore {
+    display: inline-flex;
+    margin-top: var(--space-l);
+  }
+}
