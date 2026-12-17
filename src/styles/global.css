@@ -462,12 +462,13 @@ ol[role='list'] {
   }
 
   .js h2.h2.heading-animated.heading-visible .heading-fill-layer {
-    animation: heading-fill-left 1.75s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+    animation: heading-fill-left 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   @keyframes heading-reveal-up {
     to {
-      clip-path: inset(0);
+      /* Un pequeño margen evita recortar el trazo superior de las tildes. */
+      clip-path: inset(-0.16em 0 0);
     }
   }
 
