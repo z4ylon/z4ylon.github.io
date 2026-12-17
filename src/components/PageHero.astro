@@ -16,8 +16,9 @@ interface Props {
   imageFadeLeft?: boolean;
   className?: string;
   sections?: { href: string; label: string }[];
+  sectionRows?: number;
 }
-const { eyebrow, title, lead, image, imageAlt = '', imagePosition = 'center', imageWidth = '100%', imageHeight = '100%', imageTop = '0%', imageFit = 'cover', imageFadeLeft = false, className, sections } = Astro.props;
+const { eyebrow, title, lead, image, imageAlt = '', imagePosition = 'center', imageWidth = '100%', imageHeight = '100%', imageTop = '0%', imageFit = 'cover', imageFadeLeft = false, className, sections, sectionRows } = Astro.props;
 ---
 
 <section class:list={["page-hero grain", className]} aria-labelledby="page-title" style={`--page-hero-image-width:${imageWidth};--page-hero-image-height:${imageHeight};--page-hero-image-top:${imageTop}`}>
@@ -37,13 +38,27 @@ const { eyebrow, title, lead, image, imageAlt = '', imagePosition = 'center', im
     {
       sections && (
         <nav class="page-hero__toc" aria-label="En esta página">
-          <ul role="list">
-            {sections.map((s) => (
-              <li>
-                <a href={s.href}>{s.label}</a>
-              </li>
-            ))}
-          </ul>
+          {sectionRows ? (
+            <div class="page-hero__toc-rows">
+              {Array.from({ length: Math.ceil(sections.length / sectionRows) }, (_, row) => (
+                <ul role="list">
+                  {sections.slice(row * sectionRows, (row + 1) * sectionRows).map((s) => (
+                    <li>
+                      <a href={s.href}>{s.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          ) : (
+            <ul role="list">
+              {sections.map((s) => (
+                <li>
+                  <a href={s.href}>{s.label}</a>
+                </li>
+              ))}
+            </ul>
+          )}
         </nav>
       )
     }
