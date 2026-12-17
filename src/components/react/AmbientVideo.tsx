@@ -15,16 +15,37 @@ export default function AmbientVideo({ src, className }: Props) {
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
+
+    // El silencio se declara también en el HTML para que el navegador lo conozca
+    // antes de que React hidrate el componente.
     v.muted = true;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const saveData = (navigator as any).connection?.saveData;
+
+    const startPlayback = () => {
+      if (!wantsPlay.current || document.hidden || !v.paused) return;
+      v.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    };
+
     if (!reduce.matches && !saveData) {
       wantsPlay.current = true;
-      v.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+      // Activa el autoplay nativo y conserva el intento explícito como respaldo.
+      v.autoplay = true;
+      startPlayback();
     }
-    const onVis = () => (document.hidden ? v.pause() : wantsPlay.current && v.play().catch(() => {}));
+
+    // Si el primer intento llega antes de que el vídeo esté listo, vuelve a intentarlo.
+    v.addEventListener('canplay', startPlayback);
+    const onVis = () => {
+      if (document.hidden) v.pause();
+      else startPlayback();
+    };
     document.addEventListener('visibilitychange', onVis);
-    return () => document.removeEventListener('visibilitychange', onVis);
+
+    return () => {
+      v.removeEventListener('canplay', startPlayback);
+      document.removeEventListener('visibilitychange', onVis);
+    };
   }, []);
 
   const toggle = () => {
@@ -33,9 +54,9 @@ export default function AmbientVideo({ src, className }: Props) {
     if (v.paused) {
       wantsPlay.current = true;
       v.play().then(() => setPlaying(true)).catch(() => {});
-    }
-    else {
+    } else {
       wantsPlay.current = false;
+      v.autoplay = false;
       v.pause();
       setPlaying(false);
     }
@@ -47,6 +68,7 @@ export default function AmbientVideo({ src, className }: Props) {
         ref={ref}
         className={className}
         src={src}
+        muted
         loop
         playsInline
         preload="auto"
