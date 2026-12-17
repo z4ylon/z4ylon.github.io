@@ -364,7 +364,7 @@
 
 @media (max-width: 760px) {
   .page-hero--shows .page-hero__bg img {
-    width: 100%;
+    width: 100% !important;
   }
 }
 
