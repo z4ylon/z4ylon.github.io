@@ -93,6 +93,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     align-items: start;
   }
   .contact__side {
+    min-width: 0;
     display: grid;
     gap: 1.25rem;
     position: sticky;
@@ -170,6 +171,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     color: var(--brand-hi);
   }
   .contact__form {
+    min-width: 0;
     width: 100%;
     min-width: 0;
     padding: clamp(1.25rem, 3vw, 2.5rem);
@@ -197,7 +199,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
       top: 0;
     }
   }
-  @media (max-width: 480px) {
+  @media (max-width: 484px) {
     .channels a {
       grid-template-columns: auto minmax(0, 1fr);
     }
