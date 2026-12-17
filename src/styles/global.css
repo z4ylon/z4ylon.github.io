@@ -462,10 +462,6 @@ ol[role='list'] {
     animation: heading-reveal-up 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  .js .site-nav a.heading-animated {
-    -webkit-text-stroke-width: 0.6px;
-  }
-
   .js .mobile-nav__links a.heading-animated {
     -webkit-text-stroke-width: 1px;
   }
@@ -483,6 +479,13 @@ ol[role='list'] {
     -webkit-text-stroke: 0 transparent;
     /* El margen vertical evita cortar las tildes durante el barrido. */
     clip-path: inset(-0.2em 100% -0.08em 0);
+  }
+
+  .js .mobile-nav__links a.heading-animated .heading-fill-layer {
+    display: flex;
+    align-items: baseline;
+    gap: inherit;
+    white-space: nowrap;
   }
 
   /* El degradado se aplica al relleno de los acentos, por encima del stroke. */
