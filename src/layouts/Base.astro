@@ -121,7 +121,9 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
       }
 
       function animateSectionHeadings() {
-        const headings = document.querySelectorAll<HTMLElement>('h2.h2:not([data-heading-ready])');
+        if (reduce.matches) return;
+
+        const headings = document.querySelectorAll<HTMLElement>('h2.h2:not([data-heading-ready]):not(.heading-fill-layer)');
 
         headings.forEach((heading) => {
           heading.dataset.headingReady = 'true';
@@ -131,7 +133,7 @@ const ld = [artistLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [
           fill.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
           fill.classList.add('heading-fill-layer');
           fill.setAttribute('aria-hidden', 'true');
-          fill.removeAttribute('data-heading-ready');
+          fill.dataset.headingReady = 'true';
           heading.classList.add('heading-animated');
           heading.append(fill);
         });
