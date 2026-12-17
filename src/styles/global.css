@@ -420,6 +420,56 @@ ol[role='list'] {
   border: 0;
 }
 
+/* ───────────── Animación de titulares de sección ───────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .js h2.h2.heading-animated {
+    position: relative;
+    isolation: isolate;
+    color: var(--text);
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1px currentColor;
+    clip-path: inset(100% 0 0);
+  }
+
+  .js h2.h2.heading-animated .accent {
+    -webkit-text-stroke-color: currentColor;
+  }
+
+  .js h2.h2.heading-animated.heading-visible {
+    animation: heading-reveal-up 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .js h2.h2.heading-animated .heading-fill-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    pointer-events: none;
+    color: var(--text);
+    -webkit-text-fill-color: currentColor;
+    -webkit-text-stroke: 0 transparent;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .js h2.h2.heading-animated.heading-visible .heading-fill-layer {
+    animation: heading-fill-left 1.75s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+  }
+
+  @keyframes heading-reveal-up {
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes heading-fill-left {
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
 /* Revelado al hacer scroll (solo si hay JS y no se pide movimiento reducido) */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] {
