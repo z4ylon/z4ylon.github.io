@@ -350,7 +350,7 @@ const collage = [
   </section><!-- MEDIA -->
   <section class="section" id="media" aria-labelledby="media-title">
     <div class="container">
-      <SectionHeader eyebrow="Más de Z4YLON" title="Fotos de prensa" id="media-title" lead="Imágenes oficiales para cartelería y medios. Abre una foto y usa el botón de descarga para obtenerla en alta resolución." />
+      <SectionHeader eyebrow="Más de Z4YLON" title="Fotos de prensa" id="media-title"  />
       <MediaGallery client:idle={{ timeout: 1500 }} items={pressPhotos} layout="masonry" min="260px" label="Fotos de prensa" sizes="(min-width: 1024px) 30vw, 50vw" />
     </div>
   </section>
@@ -367,7 +367,7 @@ const collage = [
   <section class="section" id="dossier" aria-labelledby="dossier-title">
     <div class="container">
       <div class="split">
-        <SectionHeader eyebrow="Dossier oficial" title="Consúltalo online" id="dossier-title" lead="Pulsa cualquier página para verla a pantalla completa y pasa de una a otra con las flechas del teclado o deslizando." />
+        <SectionHeader eyebrow="Dossier oficial" title="Consúltalo online" id="dossier-title" />
         <a class="btn" href={site.dossierPdf} download><Icon name="download" /> Descargar PDF</a>
       </div>
       <MediaGallery client:idle={{ timeout: 1500 }} items={dossier} layout="reel" ratio="1448 / 2048" label="Páginas del dossier oficial" sizes="260px" />
