@@ -76,9 +76,10 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     <div class="container faq-grid">
       <div class="faq-grid__intro">
         <SectionHeader eyebrow="FAQs" title="¿Quieres saber más?" id="faq-title" lead="Accede a cualquier duda ya resuelta." />
+        <a class="btn btn--primary faq-grid__more--desktop" href={u('/faqs')}>Ver todas las FAQs <Icon name="arrowRight" /></a>
       </div>
       <FaqList items={quickFaqs} />
-      <a class="btn btn--primary faq-grid__more" href={u('/faqs')}>Ver todas las FAQs <Icon name="arrowRight" /></a>
+      <a class="btn btn--primary faq-grid__more--mobile" href={u('/faqs')}>Ver todas las FAQs <Icon name="arrowRight" /></a>
     </div>
   </section>
 
@@ -184,6 +185,12 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     gap: var(--space-l);
     align-items: start;
   }
+  .faq-grid__more--mobile {
+    display: none;
+  }
+  .faq-grid__more--desktop {
+    margin-top: 1.5rem;
+  }
   @media (max-width: 1000px) {
     .process {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -197,6 +204,13 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT as string | undefined;
     .contact__side {
       position: relative;
       top: 0;
+    }
+    .faq-grid__more--desktop {
+      display: none;
+    }
+    .faq-grid__more--mobile {
+      display: inline-flex;
+      justify-self: start;
     }
   }
   @media (max-width: 484px) {
