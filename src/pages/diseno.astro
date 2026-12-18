@@ -116,25 +116,25 @@ const highlights = [
   <!-- PORTADAS PARA REDES SOCIALES -->
   <section class="section" id="portadas-redes" aria-labelledby="portadas-redes-title">
     <div class="container">
-      <div class="split">
-        <SectionHeader eyebrow="Portadas para Redes Sociales" title="Tu imagen también suena" id="portadas-redes-title" lead="Tu imagen también merece estar a la altura de tu sonido. Portadas personalizadas para sesiones DJ, podcasts, mixes y contenidos digitales. Diseños con identidad propia para destacar en redes, plataformas musicales y cada nuevo lanzamiento." />
-        <a class="btn" href={u('/contacto?servicio=portadas-redes')}>Solicitar portadas <Icon name="arrowRight" /></a>
-      </div>
+      <SectionHeader eyebrow="Portadas para Redes Sociales" title="Tu imagen también suena" id="portadas-redes-title" lead="Tu imagen también merece estar a la altura de tu sonido. Portadas personalizadas para sesiones DJ, podcasts, mixes y contenidos digitales. Diseños con identidad propia para destacar en redes, plataformas musicales y cada nuevo lanzamiento." />
       {socialCovers.length > 0 && (
         <MediaGallery client:idle={{ timeout: 1500 }} items={socialCovers} layout="reel" ratio="16 / 9" label="Portadas para redes sociales diseñadas por Z4YLON" sizes="320px" />
       )}
+      <div class="gallery-actions gallery-actions--end">
+        <a class="btn" href={u('/contacto?servicio=portadas-redes')}>Solicitar portadas <Icon name="arrowRight" /></a>
+      </div>
     </div>
   </section>
 
   <!-- FLYERS -->
   <section class="section" id="flyers" aria-labelledby="flyers-title">
     <div class="container">
-      <div class="split">
-        <SectionHeader eyebrow="Flyers" title="El impacto que merece tu evento" id="flyers-title" lead="Potencia tu visión con flyers, videoflyers y portadas adaptadas a redes sociales o impresión. Pulsa un flyer para ampliarlo." />
+      <SectionHeader eyebrow="Flyers" title="El impacto que merece tu evento" id="flyers-title" lead="Potencia tu visión con flyers, videoflyers y portadas adaptadas a redes sociales o impresión. Pulsa un flyer para ampliarlo." />
+      <MediaGallery client:idle={{ timeout: 1500 }} items={flyers} layout="reel" ratio="9 / 16" label="Flyers diseñados por Z4YLON" sizes="260px" />
+      <div class="gallery-actions">
+        <p class="more-link"><a class="link-arrow" href={u('/press-kit#flyers')}>Ver los 25 flyers de eventos <Icon name="arrowRight" /></a></p>
         <a class="btn" href={u('/contacto?servicio=flyers')}>Solicitar flyers <Icon name="arrowRight" /></a>
       </div>
-      <MediaGallery client:idle={{ timeout: 1500 }} items={flyers} layout="reel" ratio="9 / 16" label="Flyers diseñados por Z4YLON" sizes="260px" />
-      <p class="more-link"><a class="link-arrow" href={u('/press-kit#flyers')}>Ver los 25 flyers de eventos <Icon name="arrowRight" /></a></p>
     </div>
   </section>
 
@@ -282,7 +282,18 @@ const highlights = [
     margin-bottom: 3rem;
   }
   .more-link {
+    margin: 0;
+  }
+  .gallery-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
     margin-top: 1.5rem;
+  }
+  .gallery-actions--end {
+    justify-content: flex-end;
   }
   .merch {
     display: grid;
