@@ -169,10 +169,10 @@ export const brandGuidelines = {
 export const designClients = {
   intro: 'Más de 12 años de experiencia en diseño gráfico, creando y potenciando identidades visuales para:',
   groups: [
-    { label: 'Marcas y eventos', items: ["Martin Miller's Gin", 'Paranoia Exclusive Club', 'Secret Benidorm', 'Music & Dinner', 'Overload Sqvad', 'Janu & Friends'] },
+    { label: 'Marcas y eventos', items: ["Martin Miller's Gin", 'Paranoia Exclusive Club', 'Secret Benidorm', 'Music & Dinner', 'Overload Sqvad', 'Janu & Friends', 'Replika Events'] },
     { label: 'Discotecas y salas', items: ['Quality (Madrid)', 'One More Night Club (Madrid)', 'La Club', 'Mansión de Ikebana', 'Makao Street Food'] },
     { label: 'Festivales', items: ['Actuality Spring Fest 2018', 'Actuality Summer Fest 2018'] },
-    { label: 'Artistas', items: ['Vity Domínguez (Foro DJ)', 'DJ Janu', 'ELVER M'] },
+    { label: 'Artistas', items: ['Vity Domínguez (Foro DJ)', 'DJ Janu', 'ELVER M', 'Guille Dejota'] },
   ],
 };
 
