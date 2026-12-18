@@ -19,6 +19,9 @@
 }
 .root[data-layout='reel'] .list {
   display: flex;
+  /* Reserva espacio dentro del área desplazable para que el halo no se recorte. */
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--gutter);
@@ -34,15 +37,14 @@
 }
 .item {
   position: relative;
-  isolation: isolate;
 }
 .item::before {
   content: '';
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: -7px;
   border-radius: calc(var(--radius) + 7px);
-  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--brand-hi) 72%, transparent), transparent 72%);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--brand-hi) 68%, transparent) 0%, color-mix(in srgb, var(--brand-hi) 28%, transparent) 48%, transparent 76%);
   filter: blur(17px);
   opacity: 0;
   pointer-events: none;
@@ -50,10 +52,11 @@
 }
 .item:hover::before,
 .item:focus-within::before {
-  opacity: 0.9;
+  opacity: 0.85;
 }
 .thumb {
   position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   padding: 0;
@@ -61,6 +64,7 @@
   overflow: hidden;
   background: var(--surface);
   isolation: isolate;
+  transition: box-shadow 0.35s ease;
 }
 .root:not([data-layout='masonry']) .thumb {
   aspect-ratio: var(--ratio);
@@ -72,8 +76,7 @@
   object-fit: cover;
   transition:
     transform 0.7s var(--ease-out),
-    filter 0.4s,
-    box-shadow 0.35s ease;
+    filter 0.4s;
 }
 .preview {
   position: absolute;
