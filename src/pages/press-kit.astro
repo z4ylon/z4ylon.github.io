@@ -1177,8 +1177,9 @@ const collage = [
     animation: processPlayhead 2.85714s linear infinite;
   }
   @keyframes processPlayhead {
-    from { left: 0; }
-    to { left: 83.3333%; }
+    0% { left: 3.5px; }
+    83.333% { left: calc(83.3333% + 3.5px); }
+    100% { left: calc(83.3333% + 3.5px); }
   }
   .process li {
     position: relative;
@@ -1243,18 +1244,19 @@ const collage = [
   @media (max-width: 560px) {
     .process {
       grid-template-columns: 1fr;
-      grid-template-rows: repeat(6, minmax(9rem, 1fr));
+      grid-template-rows: repeat(6, 9rem);
     }
     .process::after {
-      top: 1.7rem;
+      top: calc(1.7rem + 3.5px);
       left: -8px;
       width: 17px;
       height: 2px;
       animation-name: processPlayheadMobile;
     }
     @keyframes processPlayheadMobile {
-      from { top: 1.7rem; }
-      to { top: calc(100% - 7.3rem); }
+      0% { top: calc(1.7rem + 3.5px); }
+      83.333% { top: calc(100% - 7.3rem + 3.5px); }
+      100% { top: calc(100% - 7.3rem + 3.5px); }
     }
     .process li {
       padding: 1.5rem 0 1.5rem 1.5rem;
