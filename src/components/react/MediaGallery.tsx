@@ -20,6 +20,8 @@ type Props = {
   ratio?: string;
   min?: string;
   sizes?: string;
+  /** Ancho de cada tarjeta cuando la galería usa formato carrusel. */
+  itemWidth?: string;
   /** Previsualiza los vídeos en silencio al pasar el ratón */
   hoverPreview?: boolean;
   /** Número de elementos visibles inicialmente solo en móvil. */
@@ -27,7 +29,7 @@ type Props = {
   label: string;
 };
 
-export default function MediaGallery({ items, layout = 'grid', ratio = '1 / 1', min = '220px', sizes = '(min-width: 1024px) 25vw, 50vw', hoverPreview = false, mobileInitialCount, label }: Props) {
+export default function MediaGallery({ items, layout = 'grid', ratio = '1 / 1', min = '220px', sizes = '(min-width: 1024px) 25vw, 50vw', hoverPreview = false, mobileInitialCount, itemWidth, label }: Props) {
   const [index, setIndex] = useState<number | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -102,7 +104,7 @@ export default function MediaGallery({ items, layout = 'grid', ratio = '1 / 1', 
         </div>
       )}
 
-      <ul ref={reelRef} className={s.list} data-mobile-collapsed={mobileInitialCount && !mobileExpanded ? "true" : undefined} role="list" aria-label={label} style={{ '--ratio': ratio, '--min': min } as CSSProperties}>
+      <ul ref={reelRef} className={s.list} data-mobile-collapsed={mobileInitialCount && !mobileExpanded ? "true" : undefined} role="list" aria-label={label} style={{ '--ratio': ratio, '--min': min, '--reel-item-width': itemWidth } as CSSProperties}>
         {items.map((item, i) => (
           <li key={i} className={s.item}>
             <button
