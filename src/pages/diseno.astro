@@ -41,7 +41,7 @@ const visualAlts = [
 const visuals = await Promise.all(visualAlts.map((a, i) => videoItem(`visual-${String(i + 1).padStart(2, '0')}`, 'visuals', a)));
 
 const flyerPicks = [4, 6, 3, 20, 23, 2, 16, 24];
-const socialCoverFiles = list('design/social-covers');
+const socialCoverFiles = list('thumbnails');
 const socialCovers = await Promise.all(socialCoverFiles.map(({ path }) => imageItem(path, `Portada para redes sociales diseñada por Z4YLON: ${path.split('/').pop()?.replace('.webp', '').replace(/[-_]/g, ' ')}`, { widths: [360, 540, 800] })));
 
 const flyers = await Promise.all([
@@ -68,6 +68,7 @@ const highlights = [
     sections={[
       { href: '#logos', label: 'Logos' },
       { href: '#visuales', label: 'Visuales' },
+      { href: '#portadas-redes', label: 'Portadas' },
       { href: '#flyers', label: 'Flyers' },
       { href: '#merch', label: 'Merchandising' },
     ]}
