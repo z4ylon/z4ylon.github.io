@@ -29,7 +29,7 @@
   margin-inline: calc(-1 * var(--gutter));
 }
 .root[data-layout='reel'] .item {
-  flex: 0 0 clamp(200px, 22vw, 290px);
+  flex: 0 0 var(--reel-item-width, clamp(200px, 22vw, 290px));
   scroll-snap-align: start;
 }
 .thumb {
