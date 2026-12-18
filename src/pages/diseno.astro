@@ -42,7 +42,11 @@ const visuals = await Promise.all(visualAlts.map((a, i) => videoItem(`visual-${S
 
 const flyerPicks = [4, 6, 3, 20, 23, 2, 16, 24];
 const socialCoverFiles = list('thumbnails');
-const socialCovers = await Promise.all(socialCoverFiles.map(({ path }) => imageItem(path, `Portada para redes sociales diseñada por Z4YLON: ${path.split('/').pop()?.replace('.webp', '').replace(/[-_]/g, ' ')}`, { widths: [360, 540, 800] })));
+const socialCovers = await Promise.all(
+  [...socialCoverFiles]
+    .sort((a, b) => Number(b.path.match(/EP(\d+)/i)?.[1] ?? 0) - Number(a.path.match(/EP(\d+)/i)?.[1] ?? 0))
+    .map(({ path }) => imageItem(path, `Portada para redes sociales diseñada por Z4YLON: ${path.split('/').pop()?.replace(/\.(webp|png|jpe?g)$/i, '').replace(/[-_]/g, ' ')}`, { widths: [360, 540, 800] })),
+);
 
 const flyers = await Promise.all([
   imageItem('presskit/extra.jpg', 'Flyer diseñado por Z4YLON: Fiesta de Fin de Año 2025, Terraza Oasis', { widths: [280, 420, 600] }),
@@ -118,7 +122,7 @@ const highlights = [
     <div class="container">
       <SectionHeader eyebrow="Portadas para Redes Sociales" title="Tu imagen también suena" id="portadas-redes-title" lead="Tu imagen también merece estar a la altura de tu sonido. Portadas personalizadas para sesiones DJ, podcasts, mixes y contenidos digitales. Diseños con identidad propia para destacar en redes, plataformas musicales y cada nuevo lanzamiento." />
       {socialCovers.length > 0 && (
-        <MediaGallery client:idle={{ timeout: 1500 }} items={socialCovers} layout="reel" ratio="16 / 9" label="Portadas para redes sociales diseñadas por Z4YLON" sizes="320px" />
+        <MediaGallery client:idle={{ timeout: 1500 }} items={socialCovers} layout="reel" ratio="16 / 9" itemWidth="clamp(300px, 30vw, 420px)" label="Portadas para redes sociales diseñadas por Z4YLON" sizes="(min-width: 1024px) 30vw, 90vw" />
       )}
       <div class="gallery-actions gallery-actions--end">
         <a class="btn" href={u('/contacto?servicio=portadas-redes')}>Solicitar portadas <Icon name="arrowRight" /></a>
@@ -150,7 +154,6 @@ const highlights = [
           <div class="merch__body">
             <h3 class="h3">Pegatinas</h3>
             <p>Gana interacción orgánica con tu público con pegatinas profesionales con tu logo y tus redes sociales.</p>
-            <a class="link-arrow" href={u('/contacto?servicio=pegatinas')}>Solicitar pegatinas <Icon name="arrowRight" /></a>
           </div>
         </article>
         <article class="merch__card" data-reveal style="--delay:80ms">
@@ -160,7 +163,6 @@ const highlights = [
           <div class="merch__body">
             <h3 class="h3">Tarjetas de presentación <span class="chip">Efecto metalizado</span></h3>
             <p>Crea tarjetas profesionales totalmente personalizadas y marca la diferencia en cada contacto.</p>
-            <a class="link-arrow" href={u('/contacto?servicio=tarjetas')}>Solicitar tarjetas <Icon name="arrowRight" /></a>
           </div>
         </article>
         <article class="merch__card" data-reveal style="--delay:160ms">
@@ -179,9 +181,11 @@ const highlights = [
           <div class="merch__body">
             <h3 class="h3">Destacados de Instagram</h3>
             <p>Haz que tus redes den un salto de imagen con imagotipos personalizados para tus historias destacadas.</p>
-            <a class="link-arrow" href={u('/contacto?servicio=destacados')}>Solicitar destacados <Icon name="arrowRight" /></a>
           </div>
         </article>
+      </div>
+      <div class="gallery-actions gallery-actions--end">
+        <a class="btn" href={u('/contacto?servicio=merchandising')}>Solicitar merchandising <Icon name="arrowRight" /></a>
       </div>
     </div>
   </section>
