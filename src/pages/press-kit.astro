@@ -208,7 +208,7 @@ const collage = [
         <ol class="hitos__list" role="list">
           {
             highlights.map((h, i) => (
-              <li data-reveal style={`--delay:${i * 60}ms`}>
+              <li data-reveal style={`--delay:${i * 60}ms;--pulse-delay:${i * (60 / 126)}s`}>
                 <span class="hitos__year mono">{h.year}</span>
                 <span class="hitos__event">
                   <strong>{h.event}</strong>
@@ -368,11 +368,11 @@ const collage = [
   <!-- DOSSIER -->
   <section class="section" id="dossier" aria-labelledby="dossier-title">
     <div class="container">
-      <div class="split">
-        <SectionHeader eyebrow="Dossier oficial" title="Consúltalo online" id="dossier-title" />
+      <SectionHeader eyebrow="Dossier oficial" title="Consúltalo online" id="dossier-title" />
+      <MediaGallery client:idle={{ timeout: 1500 }} items={dossier} layout="reel" ratio="1448 / 2048" label="Páginas del dossier oficial" sizes="260px" />
+      <div class="dossier-actions">
         <a class="btn" href={site.dossierPdf} download><Icon name="download" /> Descargar PDF</a>
       </div>
-      <MediaGallery client:idle={{ timeout: 1500 }} items={dossier} layout="reel" ratio="1448 / 2048" label="Páginas del dossier oficial" sizes="260px" />
     </div>
   </section>
 
@@ -1181,6 +1181,28 @@ const collage = [
     border-radius: 50%;
     background: var(--brand);
     box-shadow: 0 0 0 4px rgb(212 18 74 / 0.25);
+    animation: processPulse 2.85714s ease-in-out infinite;
+    animation-delay: calc(var(--pulse-delay, 0s));
+  }
+  @keyframes processPulse {
+    0%, 5% {
+      background: #fff;
+      box-shadow: 0 0 0 4px rgb(255 255 255 / 0.24), 0 0 13px 5px rgb(255 255 255 / 0.8);
+    }
+    12%, 100% {
+      background: var(--brand);
+      box-shadow: 0 0 0 4px rgb(212 18 74 / 0.25);
+    }
+  }
+  .dossier-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--space-l);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .process li::before {
+      animation: none;
+    }
   }
   .process__n {
     font-family: var(--font-mono);
