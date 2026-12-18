@@ -26,7 +26,6 @@
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--gutter);
   padding-inline: var(--gutter);
-  padding-bottom: 1rem;
   scrollbar-width: thin;
   scrollbar-color: var(--brand-700) transparent;
   margin-inline: calc(-1 * var(--gutter));
