@@ -8,7 +8,7 @@ import FaqList from '@/components/FaqList.astro';
 import Icon from '@/components/Icon.astro';
 import MediaGallery from '@/components/react/MediaGallery';
 import { designFaqs, designClients, flyerCaptions } from '@/data/site';
-import { img, imageItem, videoItem } from '@/lib/media';
+import { img, imageItem, videoItem, list } from '@/lib/media';
 
 const logos = [
   ['Z4YLON', 'Logotipo de Z4YLON'],
@@ -41,6 +41,9 @@ const visualAlts = [
 const visuals = await Promise.all(visualAlts.map((a, i) => videoItem(`visual-${String(i + 1).padStart(2, '0')}`, 'visuals', a)));
 
 const flyerPicks = [4, 6, 3, 20, 23, 2, 16, 24];
+const socialCoverFiles = list('design/social-covers');
+const socialCovers = await Promise.all(socialCoverFiles.map(({ path }) => imageItem(path, `Portada para redes sociales diseñada por Z4YLON: ${path.split('/').pop()?.replace(/\\.[^.]+$/, '').replace(/[-_]/g, ' ')}`, { widths: [360, 540, 800] })));
+
 const flyers = await Promise.all([
   imageItem('presskit/extra.jpg', 'Flyer diseñado por Z4YLON: Fiesta de Fin de Año 2025, Terraza Oasis', { widths: [280, 420, 600] }),
   ...flyerPicks.map((n) => imageItem(`flyers/flyer-${String(n).padStart(2, '0')}.webp`, `Flyer diseñado por Z4YLON: ${flyerCaptions[n - 1]}`, { widths: [280, 420, 600] })),
@@ -106,6 +109,19 @@ const highlights = [
         <FaqList items={designFaqs.visuales} compact />
         <a class="btn" href={u('/contacto?servicio=visuales')}>Solicitar visuales <Icon name="arrowRight" /></a>
       </div>
+    </div>
+  </section>
+
+  <!-- PORTADAS PARA REDES SOCIALES -->
+  <section class="section" id="portadas-redes" aria-labelledby="portadas-redes-title">
+    <div class="container">
+      <div class="split">
+        <SectionHeader eyebrow="Portadas para Redes Sociales" title="Tu imagen también suena" id="portadas-redes-title" lead="Tu imagen también merece estar a la altura de tu sonido. Portadas personalizadas para sesiones DJ, podcasts, mixes y contenidos digitales. Diseños con identidad propia para destacar en redes, plataformas musicales y cada nuevo lanzamiento." />
+        <a class="btn" href={u('/contacto?servicio=portadas-redes')}>Solicitar portadas <Icon name="arrowRight" /></a>
+      </div>
+      {socialCovers.length > 0 && (
+        <MediaGallery client:idle={{ timeout: 1500 }} items={socialCovers} layout="reel" ratio="16 / 9" label="Portadas para redes sociales diseñadas por Z4YLON" sizes="320px" />
+      )}
     </div>
   </section>
 
