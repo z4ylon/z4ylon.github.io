@@ -42,7 +42,7 @@ const visuals = await Promise.all(visualAlts.map((a, i) => videoItem(`visual-${S
 
 const flyerPicks = [4, 6, 3, 20, 23, 2, 16, 24];
 const socialCoverFiles = list('design/social-covers');
-const socialCovers = await Promise.all(socialCoverFiles.map(({ path }) => imageItem(path, `Portada para redes sociales diseñada por Z4YLON: ${path.split('/').pop()?.replace(/\\.[^.]+$/, '').replace(/[-_]/g, ' ')}`, { widths: [360, 540, 800] })));
+const socialCovers = await Promise.all(socialCoverFiles.map(({ path }) => imageItem(path, `Portada para redes sociales diseñada por Z4YLON: ${path.split('/').pop()?.replace('.webp', '').replace(/[-_]/g, ' ')}`, { widths: [360, 540, 800] })));
 
 const flyers = await Promise.all([
   imageItem('presskit/extra.jpg', 'Flyer diseñado por Z4YLON: Fiesta de Fin de Año 2025, Terraza Oasis', { widths: [280, 420, 600] }),
