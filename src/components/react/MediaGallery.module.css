@@ -32,6 +32,26 @@
   flex: 0 0 var(--reel-item-width, clamp(200px, 22vw, 290px));
   scroll-snap-align: start;
 }
+.item {
+  position: relative;
+  isolation: isolate;
+}
+.item::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -7px;
+  border-radius: calc(var(--radius) + 7px);
+  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--brand-hi) 72%, transparent), transparent 72%);
+  filter: blur(17px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.item:hover::before,
+.item:focus-within::before {
+  opacity: 0.9;
+}
 .thumb {
   position: relative;
   display: block;
@@ -52,7 +72,8 @@
   object-fit: cover;
   transition:
     transform 0.7s var(--ease-out),
-    filter 0.4s;
+    filter 0.4s,
+    box-shadow 0.35s ease;
 }
 .preview {
   position: absolute;
@@ -75,6 +96,12 @@
 }
 .thumb:hover img {
   transform: scale(1.05);
+}
+.thumb:hover,
+.thumb:focus-visible {
+  box-shadow:
+    0 12px 34px -7px color-mix(in srgb, var(--brand-hi) 55%, transparent),
+    0 0 24px color-mix(in srgb, var(--brand-hi) 32%, transparent);
 }
 .thumb:hover::after,
 .thumb:focus-visible::after {
