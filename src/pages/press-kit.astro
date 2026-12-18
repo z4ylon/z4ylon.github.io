@@ -1157,9 +1157,28 @@ const collage = [
     margin: var(--space-l) 0 var(--space-l) auto;
   }
   .process {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     counter-reset: step;
+  }
+  .process::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: -8px;
+    left: 0;
+    width: 2px;
+    height: 17px;
+    border-radius: 2px;
+    background: #fff;
+    box-shadow: 0 0 8px 2px rgb(255 255 255 / 0.65);
+    pointer-events: none;
+    animation: processPlayhead 2.85714s linear infinite;
+  }
+  @keyframes processPlayhead {
+    from { left: 0; }
+    to { left: calc(100% - (100% / 6)); }
   }
   .process li {
     position: relative;
@@ -1200,6 +1219,7 @@ const collage = [
     margin-top: var(--space-l);
   }
   @media (prefers-reduced-motion: reduce) {
+    .process::after,
     .process li::before {
       animation: none;
     }
@@ -1221,7 +1241,21 @@ const collage = [
     .process { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 560px) {
-    .process { grid-template-columns: 1fr; }
+    .process {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(6, minmax(9rem, 1fr));
+    }
+    .process::after {
+      top: 1.7rem;
+      left: -8px;
+      width: 17px;
+      height: 2px;
+      animation-name: processPlayheadMobile;
+    }
+    @keyframes processPlayheadMobile {
+      from { top: 1.7rem; }
+      to { top: calc(100% - 1.7rem); }
+    }
     .process li {
       padding: 1.5rem 0 1.5rem 1.5rem;
       border-top: 0;
