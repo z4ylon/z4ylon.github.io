@@ -90,15 +90,15 @@ const collage = [
   <!-- ESENCIA -->
   <section class="section" id="esencia" aria-labelledby="esencia-title">
     <div class="container bio">
+      <div class="bio__heading">
+        <SectionHeader eyebrow="Esencia" title="Jonathan, alias <span class='accent'>Z4YLON</span>" id="esencia-title" />
+      </div>
       <figure class="bio__photo" data-reveal>
         <Picture src={img('presskit/photo-23.jpg')} formats={['avif', 'webp']} widths={[400, 640, 900]} sizes="(min-width: 900px) 36vw, 90vw" alt="Z4YLON en silueta sobre fondo rojo" />
       </figure>
-      <div class="bio__text">
-        <SectionHeader eyebrow="Esencia" title="Jonathan, alias <span class='accent'>Z4YLON</span>" id="esencia-title" />
-        <div class="prose" data-reveal>
-          <p class="lead">{bio.lead}</p>
-          {bio.paragraphs.map((p) => <p>{p}</p>)}
-        </div>
+      <div class="bio__copy prose" data-reveal>
+        <p class="lead">{bio.lead}</p>
+        {bio.paragraphs.map((p) => <p>{p}</p>)}
       </div>
     </div>
   </section>
@@ -296,13 +296,12 @@ const collage = [
       <div class="rider">
         <div data-reveal>
           <h3 class="h3 col-title">El organizador deberá facilitar</h3>
-          <ol class="rider__list">{rider.required.map((r) => <li>{r}</li>)}</ol>
+          <ul class="rider__list">{rider.required.map((r) => <li>{r}</li>)}</ul>
           <p class="rider__note"><Icon name="zap" size={16} /> {rider.note}</p>
         </div>
         <div data-reveal style="--delay:100ms">
           <h3 class="h3 col-title">Recomendado</h3>
           <ul class="rider__list rider__list--opt">{rider.optional.map((r) => <li>{r}</li>)}</ul>
-          <a class="btn btn--ghost btn--sm" href={site.dossierPdf} download><Icon name="file" /> Rider completo en el dossier</a>
         </div>
       </div>
     </div>
@@ -317,7 +316,7 @@ const collage = [
           {
             brandGuidelines.rules.map((r, i) => (
               <li data-reveal style={`--delay:${i * 80}ms`}>
-                <span class="rules__n mono" aria-hidden="true">—</span>
+                <span class="rules__n mono" aria-hidden="true">•</span>
                 <div>
                   <h3 class="rules__title">{r.title}</h3>
                   <p>{r.text}</p>
@@ -394,9 +393,15 @@ const collage = [
   .bio {
     display: grid;
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      "photo heading"
+      "photo copy";
     gap: var(--space-xl);
     align-items: start;
   }
+  .bio__heading { grid-area: heading; }
+  .bio__photo { grid-area: photo; }
+  .bio__copy { grid-area: copy; }
   .bio__photo {
     position: sticky;
     top: calc(var(--header-h) + 1.5rem);
@@ -912,12 +917,9 @@ const collage = [
     .style-showcase__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 680px) {
-    .style-showcase__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .style-showcase__groups { grid-template-columns: 1fr; }
     .style-group__body { padding: 0.85rem; }
     .style-group h3 { font-size: clamp(1.15rem, 3.5vw, 1.6rem); }
-  }
-  @media (max-width: 380px) {
-    .style-showcase__groups { grid-template-columns: 1fr; }
   }
   .hitos-cols {
     display: grid;
@@ -1058,8 +1060,7 @@ const collage = [
   }
   .rider__list li::marker {
     color: var(--brand-hi);
-    font-family: var(--font-mono);
-    font-size: 0.85em;
+    font-size: 0.9em;
   }
   .rider__note {
     display: flex;
@@ -1087,7 +1088,7 @@ const collage = [
   }
   .rules li {
     display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr);
+    grid-template-columns: 1rem minmax(0, 1fr);
     gap: 1rem;
     padding-block: 1.25rem;
     border-bottom: 1px solid var(--line);
@@ -1250,6 +1251,19 @@ const collage = [
     .process { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 560px) {
+    .bio {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "heading"
+        "photo"
+        "copy";
+      gap: var(--space-l);
+    }
+    .gear {
+      gap: var(--space-l);
+      padding: 1.75rem 1.25rem;
+    }
+    .gear__features { grid-template-columns: 1fr; }
     .process {
       grid-template-columns: 1fr;
       grid-template-rows: repeat(6, 9rem);
