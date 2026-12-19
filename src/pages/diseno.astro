@@ -203,7 +203,11 @@ const highlights = [
           designClients.groups.map((g) => (
             <div>
               <dt>{g.label}</dt>
-              <dd>{g.items.join(' · ')}</dd>
+              <dd>
+                <ul role="list">
+                  {g.items.map((item) => <li>{item}</li>)}
+                </ul>
+              </dd>
             </div>
           ))
         }
@@ -398,6 +402,21 @@ const highlights = [
   }
   .clients__list dd {
     color: var(--text-2);
+  }
+  .clients__list dd ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+  .clients__list dd li {
+    position: relative;
+    padding-left: 0.85rem;
+  }
+  .clients__list dd li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--brand-hi);
   }
   .other {
     display: grid;
