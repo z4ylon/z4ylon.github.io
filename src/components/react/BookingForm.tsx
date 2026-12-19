@@ -146,7 +146,7 @@ export default function BookingForm({ email, roles, endpoint }: Props) {
     <form ref={formRef} className={s.form} onSubmit={onSubmit} noValidate aria-describedby={id('intro')}>
       <p id={id('intro')} className={s.intro}>
         Los campos marcados con <span aria-hidden="true">*</span>
-        <span className="sr-only">asterisco</span> son obligatorios. Si necesitas enviar documentos pesados, añade un enlace de WeTransfer o Google Drive.
+        <span className="sr-only">asterisco</span> son obligatorios.
       </p>
 
       <div className={s.grid}>
@@ -211,7 +211,7 @@ export default function BookingForm({ email, roles, endpoint }: Props) {
           <label htmlFor={id('enlaces')}>Documentos y enlaces</label>
           <input {...a11y('enlaces', true)} type="url" inputMode="url" placeholder="https://" value={f.enlaces} onChange={(e) => set('enlaces', e.target.value)} />
           <p className={s.hint} id={id('enlaces-hint')}>
-            Rider del local, cartel, referencias… Recomendado: WeTransfer o Google Drive.
+            Si necesitas enviar documentos pesados, añade un enlace de WeTransfer o Google Drive
           </p>
           {err('enlaces')}
         </div>
@@ -235,9 +235,6 @@ export default function BookingForm({ email, roles, endpoint }: Props) {
           {status === 'sending' ? 'Enviando…' : 'Solicitar contacto'}
           <Icon name="arrowRight" />
         </button>
-        <p className={s.alt}>
-          ¿Prefieres correo? <a href={`mailto:${email}`}>{email}</a>
-        </p>
       </div>
 
       <div ref={statusRef} tabIndex={-1} className={s.status} role="status" aria-live="polite">
