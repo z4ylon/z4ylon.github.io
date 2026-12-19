@@ -220,7 +220,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
           services.map((s, i) => (
             <li data-reveal style={`--delay:${i * 60}ms`}>
               <a class="service" href={s.href}>
-                <span class="service__num mono">{String(i + 1).padStart(2, '0')}</span>
+                <span class="service__num mono" aria-hidden="true">•</span>
                 <h3 class="service__title">{s.title}</h3>
                 <p class="service__text">{s.text}</p>
                 <span class="service__arrow" aria-hidden="true">
