@@ -203,11 +203,7 @@ const highlights = [
           designClients.groups.map((g) => (
             <div>
               <dt>{g.label}</dt>
-              <dd>
-                <ul role="list">
-                  {g.items.map((item) => <li>{item}</li>)}
-                </ul>
-              </dd>
+              <dd>{g.items.join(' · ')}</dd>
             </div>
           ))
         }
@@ -389,34 +385,27 @@ const highlights = [
     border-bottom: 1px solid var(--line);
   }
   .clients__list dt {
+    position: relative;
+    padding: 0.2rem 0 0 0.85rem;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: transparent;
-  background-image: linear-gradient(135deg, var(--brand-hi), var(--brand-700));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-    padding-top: 0.2rem;
+    background-image: linear-gradient(135deg, var(--brand-hi), var(--brand-700));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
-  .clients__list dd {
-    color: var(--text-2);
-  }
-  .clients__list dd ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1rem;
-  }
-  .clients__list dd li {
-    position: relative;
-    padding-left: 0.85rem;
-  }
-  .clients__list dd li::before {
+  .clients__list dt::before {
     content: '•';
     position: absolute;
     left: 0;
     color: var(--brand-hi);
+    -webkit-text-fill-color: var(--brand-hi);
+  }
+  .clients__list dd {
+    color: var(--text-2);
   }
   .other {
     display: grid;
