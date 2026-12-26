@@ -325,36 +325,41 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
   }
   .hero__claim-line {
     display: flex;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    column-gap: clamp(0.85rem, 2vw, 1.5rem);
-    row-gap: 0.15em;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    column-gap: clamp(0.65rem, 1.35vw, 1.25rem);
     max-width: 100%;
+  }
+  .hero__claim-line > .accent {
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
   .hero__xmas {
     display: inline-flex;
-    flex: 0 1 auto;
-    align-items: flex-start;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
     max-width: 100%;
     overflow: visible;
-    vertical-align: top;
+    vertical-align: baseline;
     pointer-events: none;
     color: #fff;
     font-family: 'Great Vibes', cursive;
-    font-size: clamp(2.15rem, 3.35vw, 3.45rem);
+    font-size: clamp(2rem, 3vw, 3.1rem);
     line-height: 1;
     text-transform: none;
-    transform: translateY(0.16em);
-  }
-  .hero__xmas-svg {
-    display: block;
-    width: clamp(190px, 22vw, 290px);
-    max-width: 100%;
-    height: auto;
-    overflow: visible;
+    transform: translateY(0.12em);
+    padding: 0.08em 0.12em 0.42em;
     filter:
       drop-shadow(0 9px 18px color-mix(in srgb, var(--brand-hi) 72%, transparent))
       drop-shadow(0 0 13px color-mix(in srgb, var(--brand-hi) 55%, transparent));
+  }
+  .hero__xmas-svg {
+    display: block;
+    width: clamp(165px, 17vw, 245px);
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
   }
   .hero__xmas-stroke {
     fill: none;
@@ -496,14 +501,19 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     .hero__claim-line {
       justify-content: flex-start;
       align-items: baseline;
+      flex-wrap: wrap;
       column-gap: clamp(0.85rem, 2vw, 1.5rem);
       row-gap: 0.35rem;
     }
     .hero__xmas {
-      flex-basis: 100%;
+      flex: 0 0 100%;
+      width: 100%;
+      align-self: center;
       justify-content: center;
+      text-align: center;
       transform: none;
       font-size: clamp(3rem, 11vw, 4.25rem);
+      padding: 0.08em 0.12em 0.48em;
     }
     .hero__xmas-svg {
       width: clamp(250px, 72vw, 360px);
