@@ -494,9 +494,9 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
       grid-template-columns: 1fr;
     }
     .hero__claim-line {
-      justify-content: center;
-      align-items: center;
-      column-gap: 0;
+      justify-content: flex-start;
+      align-items: baseline;
+      column-gap: clamp(0.85rem, 2vw, 1.5rem);
       row-gap: 0.35rem;
     }
     .hero__xmas {
