@@ -59,7 +59,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
         <p class="eyebrow hero__eyebrow">{site.tagline}</p>
         <h1 id="hero-title" class="hero__title">
           <Image src={logo} alt={site.name} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 44vw, 90vw" loading="eager" fetchpriority="high" class="hero__logo" layout="none" />
-          <span class="hero__claim">Música, show y diseño.<br /><span class="accent">Una sola firma.</span></span>
+          <span class="hero__claim">Música, show y diseño.<br /><span class="hero__claim-line"><span class="accent">Una sola firma.</span><span class="hero__xmas" aria-label="Merry Xmas!"><svg class="hero__xmas-svg" viewBox="0 0 330 90" role="img" aria-hidden="true" focusable="false"><text class="hero__xmas-stroke" x="4" y="69">Merry Xmas!</text><text class="hero__xmas-fill" x="4" y="69">Merry Xmas!</text></svg></span></span></span>
         </h1>
         {
           next && (
@@ -70,7 +70,6 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
                 <span class="hero__next-name">{nextLabel}</span>
                 <Icon name="arrowUpRight" size={16} />
               </a>
-              <span class="hero__xmas" aria-label="Merry Xmas!"><span class="hero__xmas-text" aria-hidden="true">Merry Xmas!</span></span>
             </div>
           )
         }
@@ -324,54 +323,58 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     padding: 0.8em 1.5em;
     font-size: 0.95rem;
   }
-  .hero__next-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    width: fit-content;
+  .hero__claim-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: clamp(0.85rem, 2vw, 1.5rem);
+    row-gap: 0.15em;
     max-width: 100%;
-    margin-top: 0.5rem;
   }
   .hero__xmas {
-    position: absolute;
-    z-index: 2;
-    left: calc(100% - 0.4rem);
-    top: 50%;
-    padding-left: 1.05rem;
-    transform: translateY(-50%);
-    white-space: nowrap;
-    color: var(--brand-hi);
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(2.1rem, 3.1vw, 3.25rem);
-    line-height: 1;
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: baseline;
+    max-width: 100%;
+    overflow: visible;
+    vertical-align: baseline;
     pointer-events: none;
-    text-shadow: 0 2px 16px rgb(7 7 10 / 0.75);
+    color: #fff;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.15rem, 3.35vw, 3.45rem);
+    line-height: 1;
+    text-transform: none;
+    filter:
+      drop-shadow(0 12px 28px rgb(255 255 255 / 0.28))
+      drop-shadow(0 0 18px rgb(255 255 255 / 0.22));
   }
-  .hero__xmas-text {
-    display: inline-block;
-    clip-path: inset(0 100% 0 0);
-    animation: xmas-write 2.4s steps(12, end) 0.65s forwards;
+  .hero__xmas-svg {
+    display: block;
+    width: clamp(190px, 22vw, 290px);
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
   }
-  .hero__xmas::after {
-    content: '';
-    position: absolute;
-    top: 0.12em;
-    right: -0.08em;
-    width: 2px;
-    height: 0.82em;
-    background: currentColor;
+  .hero__xmas-stroke {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1800;
+    stroke-dashoffset: 1800;
+    animation: xmas-pen-write 3.2s ease-in-out 0.55s forwards;
+  }
+  .hero__xmas-fill {
+    fill: #fff;
     opacity: 0;
-    animation: xmas-cursor 0.7s steps(1, end) 0.65s 4, xmas-cursor-hide 0.2s 3.45s forwards;
+    animation: xmas-ink-appear 0.35s ease-out 3.45s forwards;
   }
-  @keyframes xmas-write {
-    to { clip-path: inset(0 0 0 0); }
+  @keyframes xmas-pen-write {
+    to { stroke-dashoffset: 0; }
   }
-  @keyframes xmas-cursor {
-    0%, 49% { opacity: 1; }
-    50%, 100% { opacity: 0; }
-  }
-  @keyframes xmas-cursor-hide {
-    to { opacity: 0; }
+  @keyframes xmas-ink-appear {
+    to { opacity: 1; }
   }
   .hero__next {
     display: inline-flex;
@@ -476,12 +479,13 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero__xmas-text {
-      clip-path: none;
+    .hero__xmas-stroke {
+      stroke-dashoffset: 0;
       animation: none;
     }
-    .hero__xmas::after {
-      display: none;
+    .hero__xmas-fill {
+      opacity: 1;
+      animation: none;
     }
   }
   @media (max-width: 900px) {
