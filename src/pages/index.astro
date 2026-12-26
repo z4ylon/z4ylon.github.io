@@ -325,7 +325,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
   }
   .hero__claim-line {
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
     flex-wrap: wrap;
     column-gap: clamp(0.85rem, 2vw, 1.5rem);
     row-gap: 0.15em;
@@ -334,19 +334,17 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
   .hero__xmas {
     display: inline-flex;
     flex: 0 1 auto;
-    align-items: baseline;
+    align-items: flex-start;
     max-width: 100%;
     overflow: visible;
-    vertical-align: baseline;
+    vertical-align: top;
     pointer-events: none;
     color: #fff;
     font-family: 'Great Vibes', cursive;
     font-size: clamp(2.15rem, 3.35vw, 3.45rem);
     line-height: 1;
     text-transform: none;
-    filter:
-      drop-shadow(0 12px 28px rgb(255 255 255 / 0.28))
-      drop-shadow(0 0 18px rgb(255 255 255 / 0.22));
+    transform: translateY(0.16em);
   }
   .hero__xmas-svg {
     display: block;
@@ -354,6 +352,9 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     max-width: 100%;
     height: auto;
     overflow: visible;
+    filter:
+      drop-shadow(0 9px 18px color-mix(in srgb, var(--brand-hi) 72%, transparent))
+      drop-shadow(0 0 13px color-mix(in srgb, var(--brand-hi) 55%, transparent));
   }
   .hero__xmas-stroke {
     fill: none;
@@ -362,7 +363,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-dasharray: 1800;
-    stroke-dashoffset: 1800;
+    stroke-dashoffset: -1800;
     animation: xmas-pen-write 3.2s ease-in-out 0.55s forwards;
   }
   .hero__xmas-fill {
@@ -371,7 +372,7 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     animation: xmas-ink-appear 0.35s ease-out 3.45s forwards;
   }
   @keyframes xmas-pen-write {
-    to { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: 1800; }
   }
   @keyframes xmas-ink-appear {
     to { opacity: 1; }
@@ -492,8 +493,20 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     .hero__grid {
       grid-template-columns: 1fr;
     }
+    .hero__claim-line {
+      justify-content: center;
+      align-items: center;
+      column-gap: 0;
+      row-gap: 0.35rem;
+    }
+    .hero__xmas {
+      flex-basis: 100%;
+      justify-content: center;
+      transform: none;
+      font-size: clamp(3rem, 11vw, 4.25rem);
+    }
     .hero__xmas-svg {
-      width: clamp(165px, 38vw, 230px);
+      width: clamp(250px, 72vw, 360px);
     }
     .hero__photo {
       display: none;
