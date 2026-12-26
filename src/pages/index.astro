@@ -63,12 +63,15 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
         </h1>
         {
           next && (
-            <a class="hero__next" href={u('/shows')}>
-              <span class="hero__next-label">Próximo show</span>
-              <time class="hero__next-date" datetime={next.date}>{`${parts(next.date).day} ${parts(next.date).month}`}</time>
-              <span class="hero__next-name">{nextLabel}</span>
-              <Icon name="arrowUpRight" size={16} />
-            </a>
+            <div class="hero__next-wrap">
+              <a class="hero__next" href={u('/shows')}>
+                <span class="hero__next-label">Próximo show</span>
+                <time class="hero__next-date" datetime={next.date}>{`${parts(next.date).day} ${parts(next.date).month}`}</time>
+                <span class="hero__next-name">{nextLabel}</span>
+                <Icon name="arrowUpRight" size={16} />
+              </a>
+              <span class="hero__xmas" aria-label="Merry Xmas!"><span class="hero__xmas-text" aria-hidden="true">Merry Xmas!</span></span>
+            </div>
           )
         }
 
@@ -321,12 +324,60 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
     padding: 0.8em 1.5em;
     font-size: 0.95rem;
   }
+  .hero__next-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 0.5rem;
+  }
+  .hero__xmas {
+    position: absolute;
+    z-index: 2;
+    left: calc(100% - 0.4rem);
+    top: 50%;
+    padding-left: 1.05rem;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    color: var(--brand-hi);
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.1rem, 3.1vw, 3.25rem);
+    line-height: 1;
+    pointer-events: none;
+    text-shadow: 0 2px 16px rgb(7 7 10 / 0.75);
+  }
+  .hero__xmas-text {
+    display: inline-block;
+    clip-path: inset(0 100% 0 0);
+    animation: xmas-write 2.4s steps(12, end) 0.65s forwards;
+  }
+  .hero__xmas::after {
+    content: '';
+    position: absolute;
+    top: 0.12em;
+    right: -0.08em;
+    width: 2px;
+    height: 0.82em;
+    background: currentColor;
+    opacity: 0;
+    animation: xmas-cursor 0.7s steps(1, end) 0.65s 4, xmas-cursor-hide 0.2s 3.45s forwards;
+  }
+  @keyframes xmas-write {
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes xmas-cursor {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes xmas-cursor-hide {
+    to { opacity: 0; }
+  }
   .hero__next {
     display: inline-flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 0.6rem 0.9rem;
-    margin-top: 0.5rem;
     padding: 0.6rem 1rem;
     border: 1px solid var(--line-strong);
     border-radius: 12px;
@@ -424,9 +475,30 @@ const mixcloudUrl = socials.find((social) => social.id === 'mixcloud')!.href;
       transform: translateY(28px);
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__xmas-text {
+      clip-path: none;
+      animation: none;
+    }
+    .hero__xmas::after {
+      display: none;
+    }
+  }
   @media (max-width: 900px) {
     .hero__grid {
       grid-template-columns: 1fr;
+    }
+    .hero__next-wrap {
+      margin-top: 0.5rem;
+    }
+    .hero__xmas {
+      position: relative;
+      left: auto;
+      top: auto;
+      margin-left: -0.35rem;
+      padding-left: 0.9rem;
+      transform: none;
+      font-size: clamp(2rem, 7vw, 2.7rem);
     }
     .hero__photo {
       display: none;
