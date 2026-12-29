@@ -1,6 +1,7 @@
 ---
 import { u } from '@/lib/url';
 import { Image } from 'astro:assets';
+import musicDinnerLogo from '@/assets/design/Music&DinnerLOGO.svg?url';
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
@@ -23,6 +24,7 @@ const logos = [
   ['D!SNOKTIA', 'Logotipo de D!snoktia'],
   ['Guille Dejota', 'Logotipo de Guille Dejota'],
   ['Replika Events', 'Logotipo de Replika Events'],
+  ['Music & Dinner', 'Logotipo de Music & Dinner'],
 ];
 
 const visualAlts = [
@@ -89,6 +91,8 @@ const highlights = [
               <figure>
                 {i === 6 ? (
                   <img src="https://static.wixstatic.com/media/e9960b_28545e03a51949d1a52a8f01333aac5d~mv2.png/v1/crop/x_11,y_3,w_14047,h_3569/fill/w_544,h_138,al_c,q_95,enc_avif,quality_auto/OverloadSQVAD.png" alt={alt} loading="lazy" decoding="async" />
+                ) : i === 12 ? (
+                  <img src={musicDinnerLogo} alt={alt} loading="lazy" decoding="async" />
                 ) : (
                   <Image src={img(`design/logo-${String(i + 1).padStart(2, '0')}.png`)} alt={alt} widths={[240, 400]} sizes="(min-width: 1024px) 20vw, 40vw" />
                 )}
@@ -412,7 +416,7 @@ const highlights = [
     grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 1.5rem;
     align-items: center;
-    padding: clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(1.5rem, 2.5vw, 2.5rem);
     border-radius: var(--radius-l);
     background: linear-gradient(120deg, var(--brand-700), var(--brand-900));
   }
