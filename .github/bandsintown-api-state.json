@@ -1,14 +1,10 @@
 {
   "schemaVersion": 1,
   "source": "Bandsintown API date=past + date=upcoming",
-  "lastSuccessfulAt": "2027-01-01T00:42:31.011Z",
+  "lastSuccessfulAt": "2027-01-01T10:37:44.816Z",
   "pastCount": 12,
-  "upcomingCount": 6,
+  "upcomingCount": 5,
   "events": [
-    {
-      "id": "107730694",
-      "date": "2025-12-31T23:30:00"
-    },
     {
       "id": "108247176",
       "date": "2026-03-20T17:00:00"
